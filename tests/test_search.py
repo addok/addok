@@ -187,6 +187,7 @@ def test_should_use_intersect_if_filter_smaller_than_token(factory, config, monk
     assert city2["id"] in ids
     assert street1["id"] not in ids
     assert street2["id"] not in ids
+    assert street3["id"] not in ids
 
     # Verify that manual_scan was NOT called (intersect was used instead)
     assert not manual_scan_called, "manual_scan should not be called when filter is smaller than token"
@@ -201,19 +202,23 @@ def test_should_use_manual_scan_if_both_token_and_filter_large(factory, config, 
     config.COMMON_THRESHOLD = 2
     config.INTERSECT_LIMIT = 2  # Very low threshold
     config.BUCKET_MAX = 10
+    # This test is about how candidates are collected, not how they score:
+    # "la" alone scores too low against "La rue City1" to pass MIN_SCORE.
+    config.MIN_SCORE = 0
 
-    # Track if manual_scan was called
+    # Track if manual_scan was called, and what it returned
     manual_scan_called = []
     from addok.helpers import scripts
     original_manual_scan = scripts.manual_scan
     def mock_manual_scan(*args, **kwargs):
-        manual_scan_called.append(True)
-        return original_manual_scan(*args, **kwargs)
+        ids = original_manual_scan(*args, **kwargs)
+        manual_scan_called.append(ids)
+        return ids
     monkeypatch.setattr(scripts, 'manual_scan', mock_manual_scan)
 
     # Create items to make token "la" common but with LESS frequency than filter
     # Token "la" will have 3 occurrences
-    factory(name="La rue", city="City1", type="street")
+    la_rue = factory(name="La rue", city="City1", type="street")
     factory(name="La place", city="City2", type="locality")
     factory(name="La avenue", city="City3", type="way")
     # Create many streets (filter will be larger: 5 items)
@@ -227,8 +232,13 @@ def test_should_use_manual_scan_if_both_token_and_filter_large(factory, config, 
     # So manual scan should be used
     results = search("la", type="street")
 
+    # Only the street containing "la" matches, whatever the strategy
+    assert [r.id for r in results] == [la_rue["id"]]
+
     # Verify that manual_scan WAS called (filter larger than token)
     assert manual_scan_called, "manual_scan should be called when filter is larger than token"
+    # The results above may come from an earlier step: check the scan itself
+    assert manual_scan_called == [[f"d|{la_rue['_id']}".encode()]]
 
 
 def test_not_found_term_is_autocompleted(factory, config):
@@ -387,6 +397,7 @@ def test_multifilter_respects_max_values(factory):
     city = factory(name="Paris", type="city")
     locality = factory(name="Paris Locality", type="locality")
     municipality = factory(name="Paris Municipality", type="municipality")
+    beyond_limit = factory(name="Paris Extra", type="extra1")
 
     # Try to use 12 values (default limit is 10), only first 10 should be used
     filter_value = [
@@ -399,6 +410,10 @@ def test_multifilter_respects_max_values(factory):
     ids = {r.id for r in results}
     assert street["id"] in ids
     assert city["id"] in ids
+    assert locality["id"] in ids
+    assert municipality["id"] in ids
+    # "extra1" is the 11th value: dropped by the limit
+    assert beyond_limit["id"] not in ids
 
 def test_multifilter_case_sensitivity(factory):
     """Test that multi-filter values maintain case"""
@@ -592,7 +607,7 @@ def test_allow_to_set_result_values(factory):
 def test_should_keep_unchanged_name_as_default_label(factory):
     factory(name="Porte des Lilas")
     results = search("porte des lilas")
-    str(results[0]) == "Porte des Lilas"
+    assert str(results[0]) == "Porte des Lilas"
 
 
 def test_does_not_fail_without_usable_tokens(street):
