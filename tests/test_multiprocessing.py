@@ -177,7 +177,6 @@ def test_parallelize_uses_spawn_on_macos():
         parallelize(dummy_func, [], chunk_size=10)
 
         # Verify spawn context was requested on macOS
-        from multiprocessing import get_context
         mock_pool.assert_called_once()
         call_kwargs = mock_pool.call_args[1]
         assert 'context' in call_kwargs

@@ -97,7 +97,7 @@ class Config(dict):
                 env_key = "ADDOK_" + key
                 typ = type(value)
                 if typ in (list, tuple, set):
-                    real_type, typ = typ, lambda x: real_type(x.split(","))
+                    typ = lambda x, real_type=typ: real_type(x.split(","))
                 if env_key in os.environ:
                     self[key] = typ(os.environ[env_key])
 

@@ -227,7 +227,7 @@ class Cmd(cmd.Cmd):
 
         helper = Search(limit=limit, verbose=verbose, autocomplete=autocomplete)
         start = time.time()
-        for i in range(0, count):
+        for _ in range(0, count):
             results = helper(query, lat=lat, lon=lon, **filters)
         if bucket:  # Means we want all the bucket
             results = helper._sorted_bucket
@@ -344,7 +344,7 @@ class Cmd(cmd.Cmd):
         GEODISTANCE 772210180J 48.1234 2.9876"""
         try:
             _id, lat, lon = s.split()
-        except:
+        except ValueError:
             return self.error("Malformed query. Use: ID lat lon")
         try:
             result = Result(keys.document_key(_id))

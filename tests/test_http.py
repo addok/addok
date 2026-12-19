@@ -117,9 +117,9 @@ def test_reverse_can_be_filtered(client, factory):
 
 def test_reverse_supports_multi_value_filter(client, factory):
     """Test that reverse geocoding supports multi-value filters with OR logic"""
-    street = factory(name="rue des avions", lat=48.2345, lon=5.2354, type="street")
-    city = factory(name="Ville", lat=48.2345, lon=5.2354, type="city")
-    locality = factory(name="Lieu-dit", lat=48.2345, lon=5.2354, type="locality")
+    factory(name="rue des avions", lat=48.2345, lon=5.2354, type="street")
+    factory(name="Ville", lat=48.2345, lon=5.2354, type="city")
+    factory(name="Lieu-dit", lat=48.2345, lon=5.2354, type="locality")
     # With default separator ' ' (space), pass "street city" as value
     resp = client.get(
         "/reverse/",
@@ -158,9 +158,9 @@ def test_reverse_multi_params_without_separator(config, client, factory):
     """Test that reverse with multiple parameters works even when separator=None"""
     config.FILTERS_MULTI_VALUE_SEPARATOR = None
     
-    street = factory(name="rue Test", lat=48.2345, lon=5.2354, type="street")
-    city = factory(name="City Test", lat=48.2345, lon=5.2354, type="city")
-    locality = factory(name="Locality Test", lat=48.2345, lon=5.2354, type="locality")
+    factory(name="rue Test", lat=48.2345, lon=5.2354, type="street")
+    factory(name="City Test", lat=48.2345, lon=5.2354, type="city")
+    factory(name="Locality Test", lat=48.2345, lon=5.2354, type="locality")
     
     # Multiple parameters should still work with OR logic
     resp = client.get("/reverse/?lat=48.2345&lon=5.2354&type=street&type=city&limit=10")

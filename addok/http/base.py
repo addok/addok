@@ -147,7 +147,7 @@ class View:
         resp.text = json.dumps(content)
         resp.content_type = "application/json; charset=utf-8"
 
-    def parse_float(sel, req, *keys):
+    def parse_float(self, req, *keys):
         try:
             for key in keys:
                 val = req.get_param(key)
