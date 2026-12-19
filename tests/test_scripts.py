@@ -67,3 +67,21 @@ def test_order_by_max_score(factory):
     factory(name="Vitry", importance=0.5)
     keys = ["w|monnaie", "w|lilas", "w|vitry", "w|rue"]
     assert scripts.order_by_max_score(keys=keys)[0] == b"w|vitry"
+
+
+
+def test_order_by_frequency_breaks_ties_by_name(factory):
+    # Keys come from a set, in any order: equal frequencies must not depend on it.
+    factory(name="rue des lilas")
+    factory(name="rue des figues")
+    keys = ["w|lilas", "w|figues"]
+    assert scripts.order_by_frequency(keys=keys) == [b"w|figues", b"w|lilas"]
+    assert scripts.order_by_frequency(keys=keys[::-1]) == [b"w|figues", b"w|lilas"]
+
+
+def test_order_by_max_score_breaks_ties_by_name(factory):
+    factory(name="rue des lilas")
+    factory(name="rue des figues")
+    keys = ["w|lilas", "w|figues"]
+    assert scripts.order_by_max_score(keys=keys) == [b"w|figues", b"w|lilas"]
+    assert scripts.order_by_max_score(keys=keys[::-1]) == [b"w|figues", b"w|lilas"]
