@@ -1,0 +1,191 @@
+{"category": "costly-frequent", "search": {"query": "rue"}}
+{"category": "costly-frequent", "search": {"query": "rue", "type": "street"}}
+{"category": "costly-frequent", "search": {"query": "rue de"}}
+{"category": "costly-frequent", "search": {"query": "rue de", "type": "street"}}
+{"category": "costly-frequent", "search": {"query": "rue de la"}}
+{"category": "costly-frequent", "search": {"query": "rue de la", "type": "street"}}
+{"category": "costly-frequent", "search": {"query": "chemin"}}
+{"category": "costly-frequent", "search": {"query": "chemin", "type": "street"}}
+{"category": "costly-frequent", "search": {"query": "avenue"}}
+{"category": "costly-frequent", "search": {"query": "avenue", "type": "street"}}
+{"category": "costly-frequent", "search": {"query": "route"}}
+{"category": "costly-frequent", "search": {"query": "route", "type": "street"}}
+{"category": "costly-frequent", "search": {"query": "saint"}}
+{"category": "costly-frequent", "search": {"query": "saint", "type": "street"}}
+{"category": "costly-frequent", "search": {"query": "le"}}
+{"category": "costly-frequent", "search": {"query": "le", "type": "street"}}
+{"category": "costly-frequent", "search": {"query": "la"}}
+{"category": "costly-frequent", "search": {"query": "la", "type": "street"}}
+{"category": "costly-frequent", "search": {"query": "de"}}
+{"category": "costly-frequent", "search": {"query": "de", "type": "street"}}
+{"category": "costly-frequent", "search": {"query": "grande rue"}}
+{"category": "costly-frequent", "search": {"query": "grande rue", "type": "street"}}
+{"category": "costly-frequent", "search": {"query": "rue principale"}}
+{"category": "costly-frequent", "search": {"query": "rue principale", "type": "street"}}
+{"category": "costly-frequent", "search": {"query": "place de la mairie"}}
+{"category": "costly-frequent", "search": {"query": "place de la mairie", "type": "street"}}
+{"category": "costly-frequent", "search": {"query": "rue de l eglise"}}
+{"category": "costly-frequent", "search": {"query": "rue de l eglise", "type": "street"}}
+{"category": "costly-frequent", "search": {"query": "lotissement"}}
+{"category": "costly-frequent", "search": {"query": "lotissement", "type": "street"}}
+{"category": "costly-short-prefix", "search": {"query": "r"}}
+{"category": "costly-short-prefix", "search": {"query": "ru"}}
+{"category": "costly-short-prefix", "search": {"query": "a"}}
+{"category": "costly-short-prefix", "search": {"query": "av"}}
+{"category": "costly-short-prefix", "search": {"query": "s"}}
+{"category": "costly-short-prefix", "search": {"query": "sa"}}
+{"category": "costly-short-prefix", "search": {"query": "l"}}
+{"category": "costly-short-prefix", "search": {"query": "1"}}
+{"category": "costly-short-prefix", "search": {"query": "12"}}
+{"category": "costly-short-prefix", "search": {"query": "75"}}
+{"category": "costly-short-prefix", "search": {"query": "750"}}
+{"category": "costly-long", "search": {"query": "6 Rue Ernest Renan 18100 Vierzon 6 Rue Ernest Renan 18100 Vierzon 6 Rue Ernest Renan 18100 Vierzon 6 Rue Ernest Renan 18100 Vierzon "}}
+{"category": "costly-long", "search": {"query": "4 Rue du serre 30320 Bezouce 4 Rue du serre 30320 Bezouce 4 Rue du serre 30320 Bezouce 4 Rue du serre 30320 Bezouce "}}
+{"category": "costly-long", "search": {"query": "1 Rue des Sabotiers 56500 Radenac 1 Rue des Sabotiers 56500 Radenac 1 Rue des Sabotiers 56500 Radenac 1 Rue des Sabotiers 56500 Radenac "}}
+{"category": "costly-long", "search": {"query": "230 Lotissement du Parc 43120 Monistrol-sur-Loire 230 Lotissement du Parc 43120 Monistrol-sur-Loire 230 Lotissement du Parc 43120 Monistrol-sur-Loire 230 Lotissement du Parc 43120 Monistrol-sur-Loire "}}
+{"category": "costly-long", "search": {"query": "14 Rue du Peu 79190 Limalonges 14 Rue du Peu 79190 Limalonges 14 Rue du Peu 79190 Limalonges 14 Rue du Peu 79190 Limalonges "}}
+{"category": "costly-long", "search": {"query": "2 Allée des Carnutes 45560 Saint-Denis-en-Val 2 Allée des Carnutes 45560 Saint-Denis-en-Val 2 Allée des Carnutes 45560 Saint-Denis-en-Val 2 Allée des Carnutes 45560 Saint-Denis-en-Val "}}
+{"category": "costly-long", "search": {"query": "4274 Route d’Agen 47300 Pujols 4274 Route d’Agen 47300 Pujols 4274 Route d’Agen 47300 Pujols 4274 Route d’Agen 47300 Pujols "}}
+{"category": "costly-long", "search": {"query": "1 Kervigo 56660 Saint-Jean-Brévelay 1 Kervigo 56660 Saint-Jean-Brévelay 1 Kervigo 56660 Saint-Jean-Brévelay 1 Kervigo 56660 Saint-Jean-Brévelay "}}
+{"category": "costly-long", "search": {"query": "23 Residence les Mesanges 60640 Guiscard 23 Residence les Mesanges 60640 Guiscard 23 Residence les Mesanges 60640 Guiscard 23 Residence les Mesanges 60640 Guiscard "}}
+{"category": "costly-long", "search": {"query": "2 Rue de la Chapelle 25620 Mamirolle 2 Rue de la Chapelle 25620 Mamirolle 2 Rue de la Chapelle 25620 Mamirolle 2 Rue de la Chapelle 25620 Mamirolle "}}
+{"category": "costly-long", "search": {"query": "117 Impasse Joualle de Paulin 33750 Beychac-et-Caillau 117 Impasse Joualle de Paulin 33750 Beychac-et-Caillau 117 Impasse Joualle de Paulin 33750 Beychac-et-Caillau 117 Impasse Joualle de Paulin 33750 Beychac-et-Caillau "}}
+{"category": "costly-long", "search": {"query": "27 Voie Herbesace 10100 Romilly-sur-Seine 27 Voie Herbesace 10100 Romilly-sur-Seine 27 Voie Herbesace 10100 Romilly-sur-Seine 27 Voie Herbesace 10100 Romilly-sur-Seine "}}
+{"category": "costly-long", "search": {"query": "7 Place de la Villa 35680 Bais 7 Place de la Villa 35680 Bais 7 Place de la Villa 35680 Bais 7 Place de la Villa 35680 Bais "}}
+{"category": "costly-long", "search": {"query": "90a Les Fourneaux 28480 Saintigny 90a Les Fourneaux 28480 Saintigny 90a Les Fourneaux 28480 Saintigny 90a Les Fourneaux 28480 Saintigny "}}
+{"category": "costly-long", "search": {"query": "18 Rue de la Butte aux Bergers 91200 Athis-Mons 18 Rue de la Butte aux Bergers 91200 Athis-Mons 18 Rue de la Butte aux Bergers 91200 Athis-Mons 18 Rue de la Butte aux Bergers 91200 Athis-Mons "}}
+{"category": "costly-long", "search": {"query": "15 Rue d'Arromanches 34500 Béziers 15 Rue d'Arromanches 34500 Béziers 15 Rue d'Arromanches 34500 Béziers 15 Rue d'Arromanches 34500 Béziers "}}
+{"category": "costly-long", "search": {"query": "15bis Rue de Béhen BIENFAY 80870 Moyenneville 15bis Rue de Béhen BIENFAY 80870 Moyenneville 15bis Rue de Béhen BIENFAY 80870 Moyenneville 15bis Rue de Béhen BIENFAY 80870 Moyenneville "}}
+{"category": "costly-long", "search": {"query": "20 Rue de Stalingrad 31000 Toulouse 20 Rue de Stalingrad 31000 Toulouse 20 Rue de Stalingrad 31000 Toulouse 20 Rue de Stalingrad 31000 Toulouse "}}
+{"category": "costly-long", "search": {"query": "7 Place de l’Eglise 07210 Saint-Lager-Bressac 7 Place de l’Eglise 07210 Saint-Lager-Bressac 7 Place de l’Eglise 07210 Saint-Lager-Bressac 7 Place de l’Eglise 07210 Saint-Lager-Bressac "}}
+{"category": "costly-long", "search": {"query": "56 Route de la Jonchère 87240 Saint-Laurent-les-Églises 56 Route de la Jonchère 87240 Saint-Laurent-les-Églises 56 Route de la Jonchère 87240 Saint-Laurent-les-Églises 56 Route de la Jonchère 87240 Saint-Laurent-les-Églises "}}
+{"category": "costly-long", "search": {"query": "40 Rue des Cardeurs 84700 Sorgues 40 Rue des Cardeurs 84700 Sorgues 40 Rue des Cardeurs 84700 Sorgues 40 Rue des Cardeurs 84700 Sorgues "}}
+{"category": "costly-long", "search": {"query": "36 Rue du Groupe Bleu et Jonquille 51000 Châlons-en-Champagne 36 Rue du Groupe Bleu et Jonquille 51000 Châlons-en-Champagne 36 Rue du Groupe Bleu et Jonquille 51000 Châlons-en-Champagne 36 Rue du Groupe Bleu et Jonquille 51000 Châlons-en-Champagne "}}
+{"category": "costly-long", "search": {"query": "119 Rue des Bucherons 77000 Vaux-le-Pénil 119 Rue des Bucherons 77000 Vaux-le-Pénil 119 Rue des Bucherons 77000 Vaux-le-Pénil 119 Rue des Bucherons 77000 Vaux-le-Pénil "}}
+{"category": "costly-long", "search": {"query": "12 Rue du Parc 67450 Lampertheim 12 Rue du Parc 67450 Lampertheim 12 Rue du Parc 67450 Lampertheim 12 Rue du Parc 67450 Lampertheim "}}
+{"category": "costly-long", "search": {"query": "17 les Bordes 89150 Jouy 17 les Bordes 89150 Jouy 17 les Bordes 89150 Jouy 17 les Bordes 89150 Jouy "}}
+{"category": "costly-long", "search": {"query": "109 Impasse de la Madeleine 46300 Gourdon 109 Impasse de la Madeleine 46300 Gourdon 109 Impasse de la Madeleine 46300 Gourdon 109 Impasse de la Madeleine 46300 Gourdon "}}
+{"category": "costly-long", "search": {"query": "3 Rue du Village Blessé 02160 Vendresse-Beaulne 3 Rue du Village Blessé 02160 Vendresse-Beaulne 3 Rue du Village Blessé 02160 Vendresse-Beaulne 3 Rue du Village Blessé 02160 Vendresse-Beaulne "}}
+{"category": "costly-long", "search": {"query": "176 Route de Lezan 30350 Canaules-et-Argentières 176 Route de Lezan 30350 Canaules-et-Argentières 176 Route de Lezan 30350 Canaules-et-Argentières 176 Route de Lezan 30350 Canaules-et-Argentières "}}
+{"category": "costly-long", "search": {"query": "14 Rue des Jardins du Soleil 26120 Montvendre 14 Rue des Jardins du Soleil 26120 Montvendre 14 Rue des Jardins du Soleil 26120 Montvendre 14 Rue des Jardins du Soleil 26120 Montvendre "}}
+{"category": "costly-long", "search": {"query": "25 Avenue du 41ème Régiment d'Infanterie 35000 Rennes 25 Avenue du 41ème Régiment d'Infanterie 35000 Rennes 25 Avenue du 41ème Régiment d'Infanterie 35000 Rennes 25 Avenue du 41ème Régiment d'Infanterie 35000 Rennes "}}
+{"category": "costly-long", "search": {"query": "18 Rue Désiré Picard 45210 Ferrières-en-Gâtinais 18 Rue Désiré Picard 45210 Ferrières-en-Gâtinais 18 Rue Désiré Picard 45210 Ferrières-en-Gâtinais 18 Rue Désiré Picard 45210 Ferrières-en-Gâtinais "}}
+{"category": "costly-long", "search": {"query": "325 Route de Quintel 07000 Saint-Julien-en-Saint-Alban 325 Route de Quintel 07000 Saint-Julien-en-Saint-Alban 325 Route de Quintel 07000 Saint-Julien-en-Saint-Alban 325 Route de Quintel 07000 Saint-Julien-en-Saint-Alban "}}
+{"category": "costly-long", "search": {"query": "6 Rue des Hêtres 42800 Rive-de-Gier 6 Rue des Hêtres 42800 Rive-de-Gier 6 Rue des Hêtres 42800 Rive-de-Gier 6 Rue des Hêtres 42800 Rive-de-Gier "}}
+{"category": "costly-long", "search": {"query": "176 Rue André Malraux 76360 Barentin 176 Rue André Malraux 76360 Barentin 176 Rue André Malraux 76360 Barentin 176 Rue André Malraux 76360 Barentin "}}
+{"category": "costly-long", "search": {"query": "14 Passage des Augustins 68100 Mulhouse 14 Passage des Augustins 68100 Mulhouse 14 Passage des Augustins 68100 Mulhouse 14 Passage des Augustins 68100 Mulhouse "}}
+{"category": "costly-long", "search": {"query": "27 Rue du Moulin 91430 Igny 27 Rue du Moulin 91430 Igny 27 Rue du Moulin 91430 Igny 27 Rue du Moulin 91430 Igny "}}
+{"category": "costly-long", "search": {"query": "3 Lieu Dit La Brunetterie 86160 Magné 3 Lieu Dit La Brunetterie 86160 Magné 3 Lieu Dit La Brunetterie 86160 Magné 3 Lieu Dit La Brunetterie 86160 Magné "}}
+{"category": "costly-long", "search": {"query": "1 Rue des Anciens Combattants 63290 Châteldon 1 Rue des Anciens Combattants 63290 Châteldon 1 Rue des Anciens Combattants 63290 Châteldon 1 Rue des Anciens Combattants 63290 Châteldon "}}
+{"category": "costly-long", "search": {"query": "6 Impasse des rainettes 44119 Treillières 6 Impasse des rainettes 44119 Treillières 6 Impasse des rainettes 44119 Treillières 6 Impasse des rainettes 44119 Treillières "}}
+{"category": "costly-long", "search": {"query": "2 Impasse Georges Brassens 16110 La Rochefoucauld-en-Angoumois 2 Impasse Georges Brassens 16110 La Rochefoucauld-en-Angoumois 2 Impasse Georges Brassens 16110 La Rochefoucauld-en-Angoumois 2 Impasse Georges Brassens 16110 La Rochefoucauld-en-Angoumois "}}
+{"category": "costly-long", "search": {"query": "20 Rue des Bleuets 31180 Castelmaurou 20 Rue des Bleuets 31180 Castelmaurou 20 Rue des Bleuets 31180 Castelmaurou 20 Rue des Bleuets 31180 Castelmaurou "}}
+{"category": "costly-long", "search": {"query": "14 Servitude Afarerii 98714 Papeete 14 Servitude Afarerii 98714 Papeete 14 Servitude Afarerii 98714 Papeete 14 Servitude Afarerii 98714 Papeete "}}
+{"category": "costly-long", "search": {"query": "2 Ruelle Centrale 06420 Isola 2 Ruelle Centrale 06420 Isola 2 Ruelle Centrale 06420 Isola 2 Ruelle Centrale 06420 Isola "}}
+{"category": "costly-long", "search": {"query": "26 Impasse du Ruisseau 53500 Saint-Denis-de-Gastines 26 Impasse du Ruisseau 53500 Saint-Denis-de-Gastines 26 Impasse du Ruisseau 53500 Saint-Denis-de-Gastines 26 Impasse du Ruisseau 53500 Saint-Denis-de-Gastines "}}
+{"category": "costly-long", "search": {"query": "4 Chemin de Pépiron 17320 Saint-Just-Luzac 4 Chemin de Pépiron 17320 Saint-Just-Luzac 4 Chemin de Pépiron 17320 Saint-Just-Luzac 4 Chemin de Pépiron 17320 Saint-Just-Luzac "}}
+{"category": "costly-long", "search": {"query": "9 Rue Emile Chartier 61000 Alençon 9 Rue Emile Chartier 61000 Alençon 9 Rue Emile Chartier 61000 Alençon 9 Rue Emile Chartier 61000 Alençon "}}
+{"category": "costly-long", "search": {"query": "21 Rue Henri Talpin 03230 Beaulon 21 Rue Henri Talpin 03230 Beaulon 21 Rue Henri Talpin 03230 Beaulon 21 Rue Henri Talpin 03230 Beaulon "}}
+{"category": "costly-long", "search": {"query": "1 saint-roch 41800 Villedieu-le-Château 1 saint-roch 41800 Villedieu-le-Château 1 saint-roch 41800 Villedieu-le-Château 1 saint-roch 41800 Villedieu-le-Château "}}
+{"category": "costly-long", "search": {"query": "1bis Rue Evariste Galois 78500 Sartrouville 1bis Rue Evariste Galois 78500 Sartrouville 1bis Rue Evariste Galois 78500 Sartrouville 1bis Rue Evariste Galois 78500 Sartrouville "}}
+{"category": "costly-long", "search": {"query": "28 Rue des Jacinthes 42230 Roche-la-Molière 28 Rue des Jacinthes 42230 Roche-la-Molière 28 Rue des Jacinthes 42230 Roche-la-Molière 28 Rue des Jacinthes 42230 Roche-la-Molière "}}
+{"category": "costly-nonsense", "search": {"query": "ysj zrfiuj klbjzfnz"}}
+{"category": "costly-digits", "search": {"query": "47900"}}
+{"category": "costly-nonsense", "search": {"query": "depmvwsf ks ayzebqxo"}}
+{"category": "costly-digits", "search": {"query": "6060"}}
+{"category": "costly-nonsense", "search": {"query": "pmwokopm lcg qzp"}}
+{"category": "costly-digits", "search": {"query": "91983"}}
+{"category": "costly-nonsense", "search": {"query": "clujv bqjsftfh mbjia"}}
+{"category": "costly-digits", "search": {"query": "3872"}}
+{"category": "costly-nonsense", "search": {"query": "dgafkdko jxqm aelxczvr"}}
+{"category": "costly-digits", "search": {"query": "77798"}}
+{"category": "costly-nonsense", "search": {"query": "mf twrttnoa jorkanv"}}
+{"category": "costly-digits", "search": {"query": "35577"}}
+{"category": "costly-nonsense", "search": {"query": "bflqopa fuauld czb"}}
+{"category": "costly-digits", "search": {"query": "83908"}}
+{"category": "costly-nonsense", "search": {"query": "owklvunn sbkteq xoyf"}}
+{"category": "costly-digits", "search": {"query": "18806"}}
+{"category": "costly-nonsense", "search": {"query": "gsxmkkew kktbnjc dwcvub"}}
+{"category": "costly-digits", "search": {"query": "65231"}}
+{"category": "costly-nonsense", "search": {"query": "neviisap fcq snsyovxq"}}
+{"category": "costly-digits", "search": {"query": "7812"}}
+{"category": "costly-nonsense", "search": {"query": "pmcwdouv pyeklg hhaz"}}
+{"category": "costly-digits", "search": {"query": "70285"}}
+{"category": "costly-nonsense", "search": {"query": "tjbkig tkjegaw vsaqkw"}}
+{"category": "costly-digits", "search": {"query": "98610"}}
+{"category": "costly-nonsense", "search": {"query": "kea ej gr"}}
+{"category": "costly-digits", "search": {"query": "78564"}}
+{"category": "costly-nonsense", "search": {"query": "rv etw lfnokfp"}}
+{"category": "costly-digits", "search": {"query": "96417"}}
+{"category": "costly-nonsense", "search": {"query": "yjzonba gquqjlp lmxzvshl"}}
+{"category": "costly-digits", "search": {"query": "1384"}}
+{"category": "costly-nonsense", "search": {"query": "urc rawn ovta"}}
+{"category": "costly-digits", "search": {"query": "67768"}}
+{"category": "costly-nonsense", "search": {"query": "qhoh sfkvxjfl avankn"}}
+{"category": "costly-digits", "search": {"query": "76137"}}
+{"category": "costly-nonsense", "search": {"query": "yabvq iyknak mix"}}
+{"category": "costly-digits", "search": {"query": "44161"}}
+{"category": "costly-nonsense", "search": {"query": "omv kh bbpd"}}
+{"category": "costly-digits", "search": {"query": "97433"}}
+{"category": "costly-nonsense", "search": {"query": "do aqusspx wt"}}
+{"category": "costly-digits", "search": {"query": "67512"}}
+{"category": "costly-nonsense", "search": {"query": "pkwoeo on doenqoc"}}
+{"category": "costly-digits", "search": {"query": "13222"}}
+{"category": "costly-nonsense", "search": {"query": "tysqn uhojlwt xg"}}
+{"category": "costly-digits", "search": {"query": "827"}}
+{"category": "costly-nonsense", "search": {"query": "gse xkdfumwi qdpn"}}
+{"category": "costly-digits", "search": {"query": "77303"}}
+{"category": "costly-nonsense", "search": {"query": "yjh jvjnwtfs yha"}}
+{"category": "costly-digits", "search": {"query": "55458"}}
+{"category": "costly-nonsense", "search": {"query": "wyklid fsmhq dyfek"}}
+{"category": "costly-digits", "search": {"query": "29096"}}
+{"category": "costly-nonsense", "search": {"query": "jrti oniss dquy"}}
+{"category": "costly-digits", "search": {"query": "96146"}}
+{"category": "costly-nonsense", "search": {"query": "aggkxp supvgp jnivpb"}}
+{"category": "costly-digits", "search": {"query": "65606"}}
+{"category": "costly-nonsense", "search": {"query": "ztlo lmu qwipn"}}
+{"category": "costly-digits", "search": {"query": "40168"}}
+{"category": "costly-nonsense", "search": {"query": "ygcps yh kym"}}
+{"category": "costly-digits", "search": {"query": "49788"}}
+{"category": "costly-nonsense", "search": {"query": "omq osazevyh ht"}}
+{"category": "costly-digits", "search": {"query": "30702"}}
+{"category": "costly-nonsense", "search": {"query": "ccjyros qyqr lgvygj"}}
+{"category": "costly-digits", "search": {"query": "61661"}}
+{"category": "costly-nonsense", "search": {"query": "oxab iz kkq"}}
+{"category": "costly-digits", "search": {"query": "87798"}}
+{"category": "costly-nonsense", "search": {"query": "juwguvkj jwu vb"}}
+{"category": "costly-digits", "search": {"query": "89462"}}
+{"category": "costly-nonsense", "search": {"query": "ce rciptylc ywjbkch"}}
+{"category": "costly-digits", "search": {"query": "50645"}}
+{"category": "costly-nonsense", "search": {"query": "ogivl lkr khu"}}
+{"category": "costly-digits", "search": {"query": "66950"}}
+{"category": "costly-nonsense", "search": {"query": "bz rbp drzrx"}}
+{"category": "costly-digits", "search": {"query": "4673"}}
+{"category": "costly-nonsense", "search": {"query": "dlj shdeazpf zgcezxfo"}}
+{"category": "costly-digits", "search": {"query": "8362"}}
+{"category": "costly-nonsense", "search": {"query": "al qt hmkbxr"}}
+{"category": "costly-digits", "search": {"query": "51732"}}
+{"category": "costly-nonsense", "search": {"query": "fyabpfgf shcb wncgzmr"}}
+{"category": "costly-digits", "search": {"query": "95871"}}
+{"category": "costly-nonsense", "search": {"query": "iysvmkzd dh gc"}}
+{"category": "costly-digits", "search": {"query": "50120"}}
+{"category": "costly-nonsense", "search": {"query": "wtmfnvo dgz sa"}}
+{"category": "costly-digits", "search": {"query": "60363"}}
+{"category": "costly-nonsense", "search": {"query": "oadqdngk vfnbzqbs dk"}}
+{"category": "costly-digits", "search": {"query": "43968"}}
+{"category": "costly-nonsense", "search": {"query": "plrwxgxm ukjdgvzm ntqffz"}}
+{"category": "costly-digits", "search": {"query": "4480"}}
+{"category": "costly-nonsense", "search": {"query": "rs xfohfmm ptnx"}}
+{"category": "costly-digits", "search": {"query": "88893"}}
+{"category": "costly-nonsense", "search": {"query": "xlxyv aovcxvq xypzjq"}}
+{"category": "costly-digits", "search": {"query": "12461"}}
+{"category": "costly-nonsense", "search": {"query": "oeidv qmcygqqm guib"}}
+{"category": "costly-digits", "search": {"query": "5828"}}
+{"category": "costly-nonsense", "search": {"query": "tptux cxuoaw ekogj"}}
+{"category": "costly-digits", "search": {"query": "54024"}}
+{"category": "costly-nonsense", "search": {"query": "lqvm pfmzidcn niz"}}
+{"category": "costly-digits", "search": {"query": "32881"}}
+{"category": "costly-nonsense", "search": {"query": "cdlfx wsc mam"}}
+{"category": "costly-digits", "search": {"query": "84062"}}
+{"category": "costly-nonsense", "search": {"query": "vrw nvkx uuss"}}
+{"category": "costly-digits", "search": {"query": "18912"}}
