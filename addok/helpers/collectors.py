@@ -3,6 +3,7 @@ from itertools import product
 
 from addok.config import config
 from addok.db import DB
+from addok.helpers import keys as dbkeys
 from addok.helpers import scripts
 from addok.pairs import pair_key
 
@@ -132,7 +133,7 @@ def extend_results_reducing_tokens(helper):
         for token in helper.meaningful:
             keys = helper.keys[:]
             keys.remove(token.db_key)
-            helper.add_to_bucket(keys)
+            _add_to_bucket_with_some_token(helper, keys)
             if helper.bucket_overflow:
                 break
 
@@ -143,9 +144,24 @@ def extend_results_reducing_tokens(helper):
                     keys = helper.keys[:]
                     keys.remove(token.db_key)
                     keys.remove(token2.db_key)
-                    helper.add_to_bucket(keys)
+                    _add_to_bucket_with_some_token(helper, keys)
                     if helper.bucket_overflow:
                         break
+
+
+def _add_to_bucket_with_some_token(helper, keys):
+    """Keys left once meaningful tokens are dropped can hold filters only
+    (helper.keys carries the filters too): a filter alone fills the bucket with
+    documents unrelated to the query. Try the common tokens along with the
+    filters first, and only fall back to the filters alone if that finds
+    nothing (an extra common word in the query, for instance)."""
+    if keys and helper.common and not any(k.startswith(dbkeys.TOKEN_PREFIX) for k in keys):
+        found = len(helper.bucket)
+        helper.add_to_bucket([t.db_key for t in helper.common] + keys)
+        if len(helper.bucket) > found:
+            return
+        helper.debug("Nothing with common tokens, filters only.")
+    helper.add_to_bucket(keys)
 
 
 def extend_results_extrapoling_relations(helper):

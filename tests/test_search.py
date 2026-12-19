@@ -712,3 +712,43 @@ def test_equal_scores_are_ordered_by_id(factory):
     for _id in ("c", "a", "b"):
         factory(_id=_id, name="rue des lilas", city="Paris")
     assert [r._id for r in search("rue des lilas paris", limit=3)] == ["a", "b", "c"]
+
+
+def test_dropped_meaningful_word_leaves_common_words_with_filters(factory, config):
+    # When the only meaningful word ("mairie") is dropped, the filter alone
+    # used to fill the bucket with documents unrelated to the query.
+    config.COMMON_THRESHOLD = 2
+    for name in ("place de la mairie", "place de la gare", "place de la paix"):
+        factory(name=name, postcode="22222")
+    square = factory(name="place de la fontaine", postcode="11111")
+    unrelated = factory(name="allee de la prairie", postcode="11111")
+    ids = [r.id for r in search("place de la mairie", postcode="11111")]
+    assert square["id"] in ids
+    assert unrelated["id"] not in ids
+
+
+def test_dropped_meaningful_word_still_finds_a_name_of_common_words(factory, config):
+    # A street named only with common words, with an extra word that exists
+    # elsewhere: once that word is dropped, the common words and the filter
+    # must still find it.
+    config.COMMON_THRESHOLD = 2
+    for postcode in ("22222", "33333", "44444"):
+        factory(name="route du moulin", postcode=postcode)
+    factory(name="chemin de bellevue", postcode="22222")
+    street = factory(name="route du moulin", postcode="11111")
+    ids = [r.id for r in search("route du moulin bellevue", postcode="11111")]
+    assert street["id"] in ids
+
+
+def test_dropped_meaningful_word_falls_back_to_filters(factory, config):
+    # Every word is common, the extra one ("moulin") too: it is promoted to
+    # meaningful then dropped, and no document holds all the common words, so
+    # the filter alone is still used to find the street.
+    config.COMMON_THRESHOLD = 2
+    for postcode in ("22222", "33333", "44444"):
+        factory(name="impasse du bois", postcode=postcode)
+        factory(name="route du moulin", postcode=postcode)
+    factory(name="impasse du bois", postcode="55555")
+    street = factory(name="impasse du bois", postcode="11111")
+    ids = [r.id for r in search("impasse du bois moulin", postcode="11111")]
+    assert street["id"] in ids
