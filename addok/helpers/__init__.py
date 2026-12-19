@@ -168,12 +168,24 @@ class ChunkedPool(Pool):
         result = IMapUnorderedIterator(
             self if PYTHON_VERSION >= (3, 8) else self._cache
         )
-        tasks = (
-            (result._job, i, func, chunk, {})
-            for i, (_, chunk) in enumerate(task_batches)
-        )
-        self._taskqueue.put((tasks, result._set_length))
+
+        def tasks():
+            # As Pool._guarded_task_generation does for imap_unordered: an
+            # error while reading the input is sent as a task that raises it,
+            # so that it reaches the caller instead of leaving it waiting.
+            i = -1
+            try:
+                for i, (_, chunk) in enumerate(task_batches):
+                    yield (result._job, i, func, chunk, {})
+            except Exception as e:
+                yield (result._job, i + 1, _raise, (e,), {})
+
+        self._taskqueue.put((tasks(), result._set_length))
         return result
+
+
+def _raise(error):
+    raise error
 
 
 def _get_config_overrides():

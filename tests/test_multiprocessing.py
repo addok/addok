@@ -1,6 +1,8 @@
 """Tests for multiprocessing helpers."""
 import os
+import subprocess
 import sys
+import textwrap
 from unittest.mock import MagicMock, patch
 
 import pytest
@@ -206,3 +208,26 @@ def test_parallelize_uses_fork_on_linux():
         assert 'context' in call_kwargs
         # Context should be fork on Linux
         assert call_kwargs['context']._name == 'fork'
+
+
+
+def test_chunked_pool_passes_on_errors_from_the_input():
+    """An error while reading the input must reach the caller, as with
+    Pool.imap_unordered, instead of leaving it waiting forever. Run in a
+    subprocess, so that a regression fails on the timeout instead of hanging
+    the test suite."""
+    script = textwrap.dedent("""
+        from multiprocessing import get_context
+        from addok.helpers import ChunkedPool
+
+        def unreadable_input():
+            yield "a"
+            raise ValueError("unreadable input")
+
+        with ChunkedPool(processes=1, context=get_context("spawn")) as pool:
+            list(pool.imap_unordered(str.upper, unreadable_input(), 1))
+    """)
+    run = subprocess.run([sys.executable, "-c", script], capture_output=True,
+                         text=True, timeout=60)
+    assert run.returncode != 0
+    assert "ValueError: unreadable input" in run.stderr
