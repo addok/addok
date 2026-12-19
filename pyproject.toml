@@ -48,6 +48,7 @@ dev = [
     "build~=1.2",
     "twine==6.1.0",
     "hiredis==3.3.0",
+    "ruff~=0.17.8",
 ]
 
 [project.urls]
@@ -76,6 +77,20 @@ exclude = [
 [tool.pytest.ini_options]
 norecursedirs = ["debian"]
 addopts = "-x"
+
+[tool.ruff]
+# Invalid on purpose: used to test config loading errors.
+extend-exclude = ["tests/invalid_config.py"]
+
+[tool.ruff.lint]
+# Errors only, no style rules: pyflakes, bugbear, syntax errors and bare
+# excepts.
+select = ["F", "B", "E9", "E722"]
+ignore = [
+    "B028",  # warnings.warn without stacklevel: no caller to point to
+    "B904",  # raise without from inside except: only changes tracebacks
+    "B905",  # zip() without strict=: needs Python 3.10
+]
 
 [tool.coverage.run]
 source = ["addok"]
