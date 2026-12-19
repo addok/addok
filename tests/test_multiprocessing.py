@@ -9,21 +9,16 @@ from addok.config import config
 from addok.helpers import _get_config_overrides, _worker_init
 
 
-def test_get_config_overrides_detects_changed_values():
+def test_get_config_overrides_detects_changed_values(config):
     """Test that _get_config_overrides detects configuration changes."""
     # Modify a config value
-    original_value = config.MIN_EDGE_NGRAMS
     config.MIN_EDGE_NGRAMS = 99
 
-    try:
-        overrides = _get_config_overrides()
+    overrides = _get_config_overrides()
 
-        # Should detect the change
-        assert 'MIN_EDGE_NGRAMS' in overrides
-        assert overrides['MIN_EDGE_NGRAMS'] == 99
-    finally:
-        # Restore original value
-        config.MIN_EDGE_NGRAMS = original_value
+    # Should detect the change
+    assert 'MIN_EDGE_NGRAMS' in overrides
+    assert overrides['MIN_EDGE_NGRAMS'] == 99
 
 
 def test_get_config_overrides_skips_unchanged_values():
@@ -38,66 +33,56 @@ def test_get_config_overrides_skips_unchanged_values():
         assert 'BUCKET_MIN' not in overrides
 
 
-def test_get_config_overrides_skips_functions():
+def test_get_config_overrides_skips_functions(monkeypatch):
     """Test that functions are filtered out from overrides."""
     # Set a function as a config value
     def dummy_func():
         pass
 
-    config.TEST_FUNCTION = dummy_func
+    # A new key: setitem removes it afterwards, whereas the `config` fixture
+    # would leave it behind set to None (Config.__getattr__ never raises).
+    monkeypatch.setitem(config, "TEST_FUNCTION", dummy_func)
 
     # Functions should be filtered out
     overrides = _get_config_overrides()
     assert 'TEST_FUNCTION' not in overrides
 
-    # Clean up
-    del config['TEST_FUNCTION']
 
-
-def test_get_config_overrides_skips_classes():
+def test_get_config_overrides_skips_classes(monkeypatch):
     """Test that classes are filtered out from overrides."""
     class DummyClass:
         pass
 
-    config.TEST_CLASS = DummyClass
+    monkeypatch.setitem(config, "TEST_CLASS", DummyClass)
 
     # Classes should be filtered out
     overrides = _get_config_overrides()
     assert 'TEST_CLASS' not in overrides
 
-    # Clean up
-    del config['TEST_CLASS']
 
-
-def test_get_config_overrides_includes_serializable_values():
+def test_get_config_overrides_includes_serializable_values(monkeypatch):
     """Test that serializable values are included."""
-    config.TEST_STRING = "test_value"
-    config.TEST_INT = 42
-    config.TEST_BOOL = True
-    config.TEST_LIST = [1, 2, 3]
-    config.TEST_DICT = {"key": "value"}
+    monkeypatch.setitem(config, "TEST_STRING", "test_value")
+    monkeypatch.setitem(config, "TEST_INT", 42)
+    monkeypatch.setitem(config, "TEST_BOOL", True)
+    monkeypatch.setitem(config, "TEST_LIST", [1, 2, 3])
+    monkeypatch.setitem(config, "TEST_DICT", {"key": "value"})
 
-    try:
-        overrides = _get_config_overrides()
+    overrides = _get_config_overrides()
 
-        # All these should be included (if different from defaults)
-        from addok.config import default as default_config
+    # All these should be included (if different from defaults)
+    from addok.config import default as default_config
 
-        if not hasattr(default_config, 'TEST_STRING'):
-            assert overrides.get('TEST_STRING') == "test_value"
-        if not hasattr(default_config, 'TEST_INT'):
-            assert overrides.get('TEST_INT') == 42
-        if not hasattr(default_config, 'TEST_BOOL'):
-            assert overrides.get('TEST_BOOL') is True
-        if not hasattr(default_config, 'TEST_LIST'):
-            assert overrides.get('TEST_LIST') == [1, 2, 3]
-        if not hasattr(default_config, 'TEST_DICT'):
-            assert overrides.get('TEST_DICT') == {"key": "value"}
-    finally:
-        # Clean up
-        for key in ['TEST_STRING', 'TEST_INT', 'TEST_BOOL', 'TEST_LIST', 'TEST_DICT']:
-            if key in config:
-                del config[key]
+    if not hasattr(default_config, 'TEST_STRING'):
+        assert overrides.get('TEST_STRING') == "test_value"
+    if not hasattr(default_config, 'TEST_INT'):
+        assert overrides.get('TEST_INT') == 42
+    if not hasattr(default_config, 'TEST_BOOL'):
+        assert overrides.get('TEST_BOOL') is True
+    if not hasattr(default_config, 'TEST_LIST'):
+        assert overrides.get('TEST_LIST') == [1, 2, 3]
+    if not hasattr(default_config, 'TEST_DICT'):
+        assert overrides.get('TEST_DICT') == {"key": "value"}
 
 
 @patch('addok.helpers.os.environ', {})
@@ -117,7 +102,7 @@ def test_worker_init_sets_environment_variables():
         mock_connect.assert_called_once()
 
 
-def test_worker_init_applies_config_overrides():
+def test_worker_init_applies_config_overrides(monkeypatch):
     """Test that _worker_init applies configuration overrides."""
     redis_params = {
         'indexes': {'host': 'localhost', 'port': 6379, 'db': 0},
@@ -126,17 +111,15 @@ def test_worker_init_applies_config_overrides():
     }
     overrides = {'MIN_EDGE_NGRAMS': 99}
 
-    original_value = config.MIN_EDGE_NGRAMS
+    # _worker_init writes to the global config itself: record the current
+    # value so that monkeypatch restores it afterwards.
+    monkeypatch.setitem(config, "MIN_EDGE_NGRAMS", config.MIN_EDGE_NGRAMS)
 
-    try:
-        with patch('addok.db.DB.connect'):
-            _worker_init(redis_params, config_overrides=overrides)
+    with patch('addok.db.DB.connect'):
+        _worker_init(redis_params, config_overrides=overrides)
 
-            # Config should be updated
-            assert config.MIN_EDGE_NGRAMS == 99
-    finally:
-        # Restore
-        config.MIN_EDGE_NGRAMS = original_value
+        # Config should be updated
+        assert config.MIN_EDGE_NGRAMS == 99
 
 
 def test_worker_init_connects_to_redis():

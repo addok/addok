@@ -9,8 +9,11 @@ class TestShellFilterParsing:
     def cmd(self):
         """Create a single Cmd instance for all tests in this class."""
         from addok.config import config
-        config.FILTERS = ["type", "postcode"]
-        return Cmd()
+        # The `config` fixture is function-scoped: patch by hand, so that
+        # FILTERS is restored once the class is done.
+        with pytest.MonkeyPatch.context() as mp:
+            mp.setitem(config, "FILTERS", ["type", "postcode"])
+            yield Cmd()
 
     def test_parse_single_filter(self, cmd):
         """Test parsing a single filter value."""
