@@ -157,11 +157,14 @@ class MonkeyPatchWrapper(object):
     def __getattr__(self, attr):
         return getattr(self.wrapped_object, attr)
 
+    # Config is a dict whose __getattr__ returns None instead of raising: go
+    # through its items, so that monkeypatch removes a key the test added
+    # (setattr would restore it as None) and can delete one.
     def __setattr__(self, attr, value):
-        self.monkeypatch.setattr(self.wrapped_object, attr, value, raising=False)
+        self.monkeypatch.setitem(self.wrapped_object, attr, value)
 
     def __delattr__(self, attr):
-        self.monkeypatch.delattr(self.wrapped_object, attr)
+        self.monkeypatch.delitem(self.wrapped_object, attr)
 
 
 @pytest.fixture()

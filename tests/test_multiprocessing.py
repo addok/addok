@@ -33,40 +33,38 @@ def test_get_config_overrides_skips_unchanged_values():
         assert 'BUCKET_MIN' not in overrides
 
 
-def test_get_config_overrides_skips_functions(monkeypatch):
+def test_get_config_overrides_skips_functions(config):
     """Test that functions are filtered out from overrides."""
     # Set a function as a config value
     def dummy_func():
         pass
 
-    # A new key: setitem removes it afterwards, whereas the `config` fixture
-    # would leave it behind set to None (Config.__getattr__ never raises).
-    monkeypatch.setitem(config, "TEST_FUNCTION", dummy_func)
+    config.TEST_FUNCTION = dummy_func
 
     # Functions should be filtered out
     overrides = _get_config_overrides()
     assert 'TEST_FUNCTION' not in overrides
 
 
-def test_get_config_overrides_skips_classes(monkeypatch):
+def test_get_config_overrides_skips_classes(config):
     """Test that classes are filtered out from overrides."""
     class DummyClass:
         pass
 
-    monkeypatch.setitem(config, "TEST_CLASS", DummyClass)
+    config.TEST_CLASS = DummyClass
 
     # Classes should be filtered out
     overrides = _get_config_overrides()
     assert 'TEST_CLASS' not in overrides
 
 
-def test_get_config_overrides_includes_serializable_values(monkeypatch):
+def test_get_config_overrides_includes_serializable_values(config):
     """Test that serializable values are included."""
-    monkeypatch.setitem(config, "TEST_STRING", "test_value")
-    monkeypatch.setitem(config, "TEST_INT", 42)
-    monkeypatch.setitem(config, "TEST_BOOL", True)
-    monkeypatch.setitem(config, "TEST_LIST", [1, 2, 3])
-    monkeypatch.setitem(config, "TEST_DICT", {"key": "value"})
+    config.TEST_STRING = "test_value"
+    config.TEST_INT = 42
+    config.TEST_BOOL = True
+    config.TEST_LIST = [1, 2, 3]
+    config.TEST_DICT = {"key": "value"}
 
     overrides = _get_config_overrides()
 
@@ -102,7 +100,7 @@ def test_worker_init_sets_environment_variables():
         mock_connect.assert_called_once()
 
 
-def test_worker_init_applies_config_overrides(monkeypatch):
+def test_worker_init_applies_config_overrides(config):
     """Test that _worker_init applies configuration overrides."""
     redis_params = {
         'indexes': {'host': 'localhost', 'port': 6379, 'db': 0},
@@ -111,9 +109,9 @@ def test_worker_init_applies_config_overrides(monkeypatch):
     }
     overrides = {'MIN_EDGE_NGRAMS': 99}
 
-    # _worker_init writes to the global config itself: record the current
-    # value so that monkeypatch restores it afterwards.
-    monkeypatch.setitem(config, "MIN_EDGE_NGRAMS", config.MIN_EDGE_NGRAMS)
+    # _worker_init writes to the global config itself: patch the current
+    # value first, so that the fixture restores it afterwards.
+    config.MIN_EDGE_NGRAMS = config.MIN_EDGE_NGRAMS
 
     with patch('addok.db.DB.connect'):
         _worker_init(redis_params, config_overrides=overrides)
