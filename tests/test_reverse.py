@@ -122,3 +122,10 @@ def test_reverse_only_housenumber_not_enforced_with_multivalue_filter(factory):
     results = reverse(lat=48.234544, lon=5.235444, type=["housenumber", "street"])
     # Should return street since it's at the exact coordinates
     assert results[0].type == "street"
+
+
+def test_equal_scores_are_ordered_by_id(factory):
+    for _id in ("c", "a", "b"):
+        factory(_id=_id, lat=48.234545, lon=5.235445)
+    results = reverse(lat=48.234545, lon=5.235445, limit=3)
+    assert [r._id for r in results] == ["a", "b", "c"]

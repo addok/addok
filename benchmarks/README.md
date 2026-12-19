@@ -55,9 +55,13 @@ installed.
 
 Things to know when reading a comparison:
 
-- Two runs of the same version are never identical. Results with the same
-  score come in an undefined order (see #927): the report shows them apart as
-  "ties only". A few other results can also change between two processes.
+- On the same index, two runs of the same code give the same results: equal
+  scores are ordered by `_id`, and autocomplete candidates of equal frequency
+  by name. As `_id` is given at import, the order of equal scores changes
+  between two indexes of the same data. With older versions of addok, it was
+  undefined even on the same index (see #927), and a few other results changed
+  between two processes. The report shows the results whose only change is the
+  order of equal scores apart, as "ties only".
 - Measure on an index reloaded from its save, as `index` leaves it: right after
   an import, Redis is noticeably slower.
 

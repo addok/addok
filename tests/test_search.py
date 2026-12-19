@@ -705,3 +705,10 @@ def test_extend_results_reducing_tokens_should_remove_two_tokens(factory, config
     # the search string, but it's not in the searched document.
     results = search("quai jules verne saint cyprie plage")
     assert results[0].name == "quai jules verne"
+
+
+def test_equal_scores_are_ordered_by_id(factory):
+    # The bucket is a set: without a rule, equal scores came in any order.
+    for _id in ("c", "a", "b"):
+        factory(_id=_id, name="rue des lilas", city="Paris")
+    assert [r._id for r in search("rue des lilas paris", limit=3)] == ["a", "b", "c"]

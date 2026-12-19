@@ -326,7 +326,8 @@ class Search(BaseHelper):
     def render(self):
         self.convert()
         self._sorted_bucket = list(self.results.values())
-        self._sorted_bucket.sort(key=lambda r: r.score, reverse=True)
+        # Equal scores by _id: the bucket is a set, its order is not defined.
+        self._sorted_bucket.sort(key=lambda r: (-r.score, r._id))
         for result in self._sorted_bucket[: self.wanted]:
             if result.score < config.MIN_SCORE:
                 self.debug("Score too low (%s), removing `%s`", result.score, result)
@@ -481,7 +482,8 @@ class Reverse(BaseHelper):
             else:
                 self.results.append(result)
                 self.debug(result, result.distance, result.score)
-        self.results.sort(key=lambda r: r.score, reverse=True)
+        # Equal scores by _id: candidates come from sets, in no defined order.
+        self.results.sort(key=lambda r: (-r.score, r._id))
         return self.results[: self.wanted]
 
 
