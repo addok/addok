@@ -4,8 +4,6 @@
 
 By default, Addok expect a [line delimited JSON stream](http://en.wikipedia.org/wiki/JSON_Streaming)
 as input file. This means *one JSON object per line*.
-Optionally, it's possible to use msgpack (for that, install `msgpack-python`
-and adapt the value of the `BATCH_FILE_LOADER_PYPATH` configuration key) or csv.
 
 
 #### Keys

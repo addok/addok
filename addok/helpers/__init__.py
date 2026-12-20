@@ -1,4 +1,3 @@
-import csv
 import os
 import pickle
 import sys
@@ -20,22 +19,6 @@ def load_file(filepath):
     with open(filepath) as f:
         for line in f:
             yield line
-
-
-def load_msgpack_file(filepath):
-    import msgpack  # We don't want to make it a required dependency.
-
-    with open(filepath, mode="rb") as f:
-        for line in msgpack.Unpacker(f, encoding="utf-8"):
-            yield line
-
-
-def load_csv_file(filepath):
-    with open(filepath, newline="") as csvfile:
-        dialect = csv.Sniffer().sniff(csvfile.read(1024))
-        csvfile.seek(0)
-        reader = csv.DictReader(csvfile, dialect=dialect)
-        yield from reader
 
 
 def iter_pipe(pipe, processors):
