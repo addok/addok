@@ -66,6 +66,21 @@ def test_config_on_load_consume_env_vars(monkeypatch):
     assert config.BATCH_WORKERS == 13
 
 
+@pytest.mark.parametrize("cpus,expected", [(None, 1), (1, 1), (8, 7)])
+def test_batch_workers_default_follows_the_cpu_count(monkeypatch, cpus, expected):
+    import importlib
+    import os
+
+    from addok.config import default
+
+    monkeypatch.setattr(os, "cpu_count", lambda: cpus)
+    try:
+        assert importlib.reload(default).BATCH_WORKERS == expected
+    finally:
+        monkeypatch.undo()
+        importlib.reload(default)
+
+
 @pytest.mark.parametrize(
     "value,expected",
     [
