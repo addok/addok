@@ -1,3 +1,5 @@
+import pytest
+
 from addok.http import View
 
 
@@ -290,6 +292,26 @@ def test_search_should_catch_out_of_range_lon(client):
     assert resp.status_code == 400
     assert resp.json == {
         "description": 'The "lon" parameter is invalid. out of range',
+        "title": "Invalid parameter",
+    }
+
+
+@pytest.mark.parametrize("limit", ["0", "-1", "101"])
+def test_search_should_refuse_a_limit_out_of_range(client, limit):
+    resp = client.get("/search", query_string={"q": "blah", "limit": limit})
+    assert resp.status_code == 400
+    assert resp.json == {
+        "description": 'The "limit" parameter is invalid. out of range (1..100)',
+        "title": "Invalid parameter",
+    }
+
+
+@pytest.mark.parametrize("limit", ["0", "-1", "101"])
+def test_reverse_should_refuse_a_limit_out_of_range(client, limit):
+    resp = client.get("/reverse", query_string={"lat": "44", "lon": "4", "limit": limit})
+    assert resp.status_code == 400
+    assert resp.json == {
+        "description": 'The "limit" parameter is invalid. out of range (1..100)',
         "title": "Invalid parameter",
     }
 

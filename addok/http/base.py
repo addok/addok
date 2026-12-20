@@ -173,7 +173,7 @@ class Search(View):
         query = req.get_param("q")
         if not query:
             raise falcon.HTTPMissingParam("q")
-        limit = req.get_param_as_int("limit") or 5  # use config
+        limit = req.get_param_as_int("limit", default=5)  # use config
         if limit < 1 or limit > 100:
             raise falcon.HTTPInvalidParam("out of range (1..100)", "limit")
         autocomplete = req.get_param_as_bool("autocomplete")
@@ -216,7 +216,9 @@ class Reverse(View):
             raise falcon.HTTPMissingParam("lon")
         if lat is None:
             raise falcon.HTTPMissingParam("lat")
-        limit = req.get_param_as_int("limit") or 1
+        limit = req.get_param_as_int("limit", default=1)
+        if limit < 1 or limit > 100:
+            raise falcon.HTTPInvalidParam("out of range (1..100)", "limit")
         filters = self.match_filters(req)
         results = reverse(lat=lat, lon=lon, limit=limit, **filters)
         self.render(req, resp, results, filters=filters, limit=limit)
