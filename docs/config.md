@@ -84,12 +84,15 @@ To use Redis through a Unix socket, use `unix_socket_path` key.
 
 
 #### LOG_DIR (path)
-Path to the directory Addok will write its log and history files. Can also
-be overridden from the environment variable `ADDOK_LOG_DIR`.
+Path to the directory Addok will write its log files to (see `LOG_QUERIES`,
+`LOG_NOT_FOUND` and `SLOW_QUERIES`). Can also be overridden from the
+environment variable `ADDOK_LOG_DIR`.
 
     LOG_DIR = 'path/to/dir'
 
-This setting defaults to the root folder of the addok package.
+This setting defaults to the directory containing the addok package: the
+`site-packages` directory of the Python environment addok is installed in, or
+the root of the repository for an editable install.
 
 
 ## Basic settings
