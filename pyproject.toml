@@ -42,7 +42,7 @@ perf = [
 ]
 dev = [
     "pytest~=9.2",
-    "pytest-cov~=6.1",
+    "pytest-cov~=7.1",
     "mkdocs==1.4.3",
     "build~=1.2",
     "twine==6.1.0",
@@ -93,6 +93,7 @@ ignore = [
 
 [tool.coverage.run]
 source = ["addok"]
+patch = ["subprocess"]
 omit = [
     "addok/__init__.py",
     "addok/shell.py",
