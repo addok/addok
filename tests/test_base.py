@@ -118,3 +118,30 @@ def test_registering_a_blocked_plugin_names_it(capsys, monkeypatch):
     hooks.register(object(), name="some_plugin")
     assert "plugin some_plugin but this plugin is blocked" in capsys.readouterr().out
     assert hooks.plugins == {}
+
+
+def test_hook_skips_a_plugin_without_it(monkeypatch):
+    from types import SimpleNamespace
+
+    from addok import hooks
+
+    calls = []
+    monkeypatch.setattr(hooks, "plugins", {})
+    hooks.register(SimpleNamespace(), name="without")
+    hooks.register(SimpleNamespace(configure=calls.append), name="with")
+    hooks.configure("config")
+    assert calls == ["config"]
+
+
+def test_hook_lets_an_attribute_error_of_the_plugin_through(monkeypatch):
+    from types import SimpleNamespace
+
+    from addok import hooks
+
+    def configure(config):
+        config.SETTING = config.missing
+
+    monkeypatch.setattr(hooks, "plugins", {})
+    hooks.register(SimpleNamespace(configure=configure), name="broken")
+    with pytest.raises(AttributeError):
+        hooks.configure(SimpleNamespace())

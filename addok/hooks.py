@@ -32,10 +32,9 @@ def register(module, name=None):
 def spec(func):
     def caller(*args, **kwargs):
         for plugin in plugins.copy().values():
-            try:
-                getattr(plugin, func.__name__)(*args, **kwargs)
-            except AttributeError:
-                pass
+            hook = getattr(plugin, func.__name__, None)
+            if hook is not None:
+                hook(*args, **kwargs)
 
     return caller
 
