@@ -32,7 +32,7 @@ dependencies = [
     "ngram==4.0.3",
     "progressist==0.1.0",
     "python-geohash==0.8.5",
-    "redis==6.4.0",
+    "redis>=7.4.1,<8",
     "unidecode==1.4.0",
     "gnureadline==8.2.13; sys_platform == 'darwin'",
 ]
