@@ -2,7 +2,7 @@
 
 ## Dependencies
 
-- Redis >= 7.2 <= 8.0
+- Redis >= 7.2
 - python >= 3.10 <= 3.15
 
 ## Install using a virtualenv
