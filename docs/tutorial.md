@@ -49,7 +49,7 @@ you will need to run again this last line.
     pip install addok[perf] addok-fr addok-france
 
 Note: 
-- The `[perf]` extra installs `hiredis` for better Redis performance. It's optional but recommended for production.
+- The `[perf]` extra installs `hiredis`, which makes imports a little faster. It is optional.
 - If you want batch CSV support on the HTTP API, also install the plugin `addok-csv`.
 
 Check that the installation is successful so far by running this command:
