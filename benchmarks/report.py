@@ -74,7 +74,7 @@ def heaviest_steps(steps, count=3):
             timed.append((float(line[1:line.index("]")]), line[line.index("]") + 2:]))
         except ValueError:
             continue
-    gaps = [(b[0] - a[0], b[1]) for a, b in zip(timed, timed[1:])]
+    gaps = [(b[0] - a[0], b[1]) for a, b in zip(timed, timed[1:], strict=False)]
     return "; ".join(f"{ms:.0f} ms → {msg[:70]}" for ms, msg in sorted(gaps, reverse=True)[:count])
 
 
