@@ -481,7 +481,7 @@ class Reverse(BaseHelper):
                     break
             else:
                 self.results.append(result)
-                self.debug(result, result.distance, result.score)
+                self.debug("%s (distance %s, score %s)", result, result.distance, result.score)
         # Equal scores by _id: candidates come from sets, in no defined order.
         self.results.sort(key=lambda r: (-r.score, r._id))
         return self.results[: self.wanted]

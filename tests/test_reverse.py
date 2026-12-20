@@ -7,6 +7,11 @@ def test_reverse_return_closer_point(factory):
     assert reverse(lat=48.234545, lon=5.235445)[0].id == good["id"]
 
 
+def test_reverse_can_be_verbose(factory):
+    good = factory(lat=48.234545, lon=5.235445)
+    assert reverse(lat=48.234545, lon=5.235445, verbose=True)[0].id == good["id"]
+
+
 def test_reverse_return_housenumber(factory):
     factory(housenumbers={"24": {"lat": 48.234545, "lon": 5.235445, "key": "value"}})
     results = reverse(lat=48.234545, lon=5.235445)
