@@ -6,7 +6,8 @@ class TestShellFilterParsing:
     """Tests for shell filter parsing (_parse_filters method)."""
 
     @pytest.fixture(scope="class")
-    def cmd(self):
+    @classmethod
+    def cmd(cls):
         """Create a single Cmd instance for all tests in this class."""
         from addok.config import config
         # The `config` fixture is function-scoped: patch by hand, so that

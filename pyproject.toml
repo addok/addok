@@ -41,7 +41,7 @@ perf = [
     "hiredis==3.3.0",
 ]
 dev = [
-    "pytest~=8.3",
+    "pytest~=9.2",
     "pytest-cov~=6.1",
     "mkdocs==1.4.3",
     "build~=1.2",
