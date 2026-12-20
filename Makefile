@@ -4,6 +4,8 @@ test:
 	python -m pytest
 testcoverage:
 	python -m pytest --cov-report lcov --cov=addok/
+lint:
+	ruff check addok tests
 testall:
 	python -m pytest --quiet
 	cd ../addok-france && python -m pytest --quiet

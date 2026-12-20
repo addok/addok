@@ -10,11 +10,26 @@ from addok.helpers import iter_pipe, parallelize, yielder
 
 
 def run(args):
-    if args.filepath:
-        for path in args.filepath:
-            process_file(path)
-    elif not sys.stdin.isatty():  # Any better way to check for stdin?
-        process_stdin(sys.stdin)
+    try:
+        if args.filepath:
+            for path in args.filepath:
+                process_file(path)
+        elif not sys.stdin.isatty():  # Any better way to check for stdin?
+            process_stdin(sys.stdin)
+    finally:
+        # Even after a failure: part of the documents may have been written.
+        clear_filters_cache()
+
+
+def clear_filters_cache():
+    """Delete the sets that searches compute and keep for filters with several
+    values (f|type|locality|street) and for combined filters (combined:…):
+    they do not follow the documents just imported."""
+    # A filter key has two "|" (f|type|street), a multi-value one at least three.
+    for pattern in ("f|*|*|*", "combined:*"):
+        keys = list(DB.scan_iter(pattern, count=10000))
+        if keys:
+            DB.unlink(*keys)
 
 
 def reset(args):

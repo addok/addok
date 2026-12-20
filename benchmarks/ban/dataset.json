@@ -1,0 +1,29 @@
+{
+  "description": "French addresses of the Base Adresse Nationale (BAN), whole France, in its addok export.",
+  "source": {
+    "url": "https://adresse.data.gouv.fr/data/ban/adresses/2026-12-16/addok/adresses-addok-france.ndjson.gz",
+    "sha256": "5df062f2e68930e9b654cabd6bab47858ab09fd61fcb37150fa048a43d4097e4",
+    "license": "Licence Ouverte 2.0 (Etalab). Series queries are derived from this data.",
+    "page": "https://www.data.gouv.fr/datasets/base-adresse-nationale"
+  },
+  "plugins": ["addok-fr", "addok-france"],
+  "series": {
+    "complete": "Full addresses (number, street, postcode, city), and without postcode, from housenumbers drawn uniformly from the export.",
+    "degraded": "Addresses with a typo, in upper case without accents, abbreviated (r, av, bd, st…), city first, or with extra words (company, building, CEDEX…).",
+    "generic": "Street, locality and municipality names alone, many shared by several places; street names with a postcode.",
+    "filters": "Filters matching the query (street name with type=street, full address with housenumber, locality name with locality), several types at once, citycode, postcode.",
+    "frequent-filters": "Frequent words (rue, chemin, saint, le, la…) with type, citycode and postcode filters, smaller or larger than the words.",
+    "reverse": "Points within about 50 m of housenumbers, and housenumber positions with a type filter.",
+    "costly": "Forms known to be costly: frequent words alone, short prefixes, very long queries, nonsense words, numbers alone.",
+    "common-names": "Streets and localities whose name is made only of common words (Route du Moulin, La Fontaine…), with their citycode, with an extra word that exists elsewhere or not at all (with and without citycode), with their city, or with a misspelled city."
+  },
+  "load_mix": {
+    "complete:typing": 40,
+    "complete": 25,
+    "degraded": 15,
+    "generic": 10,
+    "costly": 5,
+    "filters": 2.5,
+    "reverse": 2.5
+  }
+}

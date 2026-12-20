@@ -89,11 +89,15 @@ def try_fuzzy(helper, tokens, include_common=True):
         if len(keys):
             # Only retain tokens that have been seen in the index at least
             # once with the other tokens.
-            DB.sadd(helper.pid, *neighbors)
             interkeys = [pair_key(k[2:]) for k in keys]
             interkeys.append(helper.pid)
-            fuzzy_words = DB.sinter(interkeys)
-            DB.delete(helper.pid)
+            # In one transaction: helper.pid is shared by all the requests of
+            # the process, which may run in threads.
+            pipe = DB.pipeline()
+            pipe.sadd(helper.pid, *neighbors)
+            pipe.sinter(interkeys)
+            pipe.delete(helper.pid)
+            fuzzy_words = pipe.execute()[1]
             # Keep the priority we gave in building fuzzy terms (inversion
             # first, then substitution, etc.).
             fuzzy_words = [w.decode() for w in fuzzy_words]

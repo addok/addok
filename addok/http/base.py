@@ -147,7 +147,7 @@ class View:
         resp.text = json.dumps(content)
         resp.content_type = "application/json; charset=utf-8"
 
-    def parse_float(sel, req, *keys):
+    def parse_float(self, req, *keys):
         try:
             for key in keys:
                 val = req.get_param(key)
@@ -173,7 +173,7 @@ class Search(View):
         query = req.get_param("q")
         if not query:
             raise falcon.HTTPMissingParam("q")
-        limit = req.get_param_as_int("limit") or 5  # use config
+        limit = req.get_param_as_int("limit", default=5)  # use config
         if limit < 1 or limit > 100:
             raise falcon.HTTPInvalidParam("out of range (1..100)", "limit")
         autocomplete = req.get_param_as_bool("autocomplete")
@@ -183,7 +183,7 @@ class Search(View):
             autocomplete = True
         lon, lat = self.parse_lon_lat(req)
         center = None
-        if lon and lat:
+        if lon is not None and lat is not None:
             center = (lon, lat)
         filters = self.match_filters(req)
         timer = time.perf_counter()
@@ -216,7 +216,9 @@ class Reverse(View):
             raise falcon.HTTPMissingParam("lon")
         if lat is None:
             raise falcon.HTTPMissingParam("lat")
-        limit = req.get_param_as_int("limit") or 1
+        limit = req.get_param_as_int("limit", default=1)
+        if limit < 1 or limit > 100:
+            raise falcon.HTTPInvalidParam("out of range (1..100)", "limit")
         filters = self.match_filters(req)
         results = reverse(lat=lat, lon=lon, limit=limit, **filters)
         self.render(req, resp, results, filters=filters, limit=limit)

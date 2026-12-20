@@ -1,3 +1,7 @@
+from concurrent.futures import ThreadPoolExecutor
+
+import pytest
+
 from addok.core import Result, search
 from addok.helpers import collectors
 
@@ -71,6 +75,18 @@ def test_fuzzy_should_work_with_inversion(city):
 def test_fuzzy_should_match_with_removal(city):
     city.update(name="Andrésy")
     assert search("andressy")
+
+
+def test_fuzzy_searches_can_run_in_threads(factory):
+    # The fuzzy lookup goes through a Redis key shared by all the requests of
+    # the process: concurrent ones used to mix their words and fail.
+    factory(name="rue de la gare")
+    factory(name="rue des lilas")
+    queries = ["rue gaare", "rue lials"]
+    expected = [[r.id for r in search(q)] for q in queries]
+    with ThreadPoolExecutor(8) as pool:
+        got = list(pool.map(lambda q: [r.id for r in search(q)], queries * 50))
+    assert got == expected * 50
 
 
 def test_should_give_priority_to_housenumber_if_match(housenumber):
@@ -187,6 +203,7 @@ def test_should_use_intersect_if_filter_smaller_than_token(factory, config, monk
     assert city2["id"] in ids
     assert street1["id"] not in ids
     assert street2["id"] not in ids
+    assert street3["id"] not in ids
 
     # Verify that manual_scan was NOT called (intersect was used instead)
     assert not manual_scan_called, "manual_scan should not be called when filter is smaller than token"
@@ -201,19 +218,23 @@ def test_should_use_manual_scan_if_both_token_and_filter_large(factory, config, 
     config.COMMON_THRESHOLD = 2
     config.INTERSECT_LIMIT = 2  # Very low threshold
     config.BUCKET_MAX = 10
+    # This test is about how candidates are collected, not how they score:
+    # "la" alone scores too low against "La rue City1" to pass MIN_SCORE.
+    config.MIN_SCORE = 0
 
-    # Track if manual_scan was called
+    # Track if manual_scan was called, and what it returned
     manual_scan_called = []
     from addok.helpers import scripts
     original_manual_scan = scripts.manual_scan
     def mock_manual_scan(*args, **kwargs):
-        manual_scan_called.append(True)
-        return original_manual_scan(*args, **kwargs)
+        ids = original_manual_scan(*args, **kwargs)
+        manual_scan_called.append(ids)
+        return ids
     monkeypatch.setattr(scripts, 'manual_scan', mock_manual_scan)
 
     # Create items to make token "la" common but with LESS frequency than filter
     # Token "la" will have 3 occurrences
-    factory(name="La rue", city="City1", type="street")
+    la_rue = factory(name="La rue", city="City1", type="street")
     factory(name="La place", city="City2", type="locality")
     factory(name="La avenue", city="City3", type="way")
     # Create many streets (filter will be larger: 5 items)
@@ -227,8 +248,13 @@ def test_should_use_manual_scan_if_both_token_and_filter_large(factory, config, 
     # So manual scan should be used
     results = search("la", type="street")
 
+    # Only the street containing "la" matches, whatever the strategy
+    assert [r.id for r in results] == [la_rue["id"]]
+
     # Verify that manual_scan WAS called (filter larger than token)
     assert manual_scan_called, "manual_scan should be called when filter is larger than token"
+    # The results above may come from an earlier step: check the scan itself
+    assert manual_scan_called == [[f"d|{la_rue['_id']}".encode()]]
 
 
 def test_not_found_term_is_autocompleted(factory, config):
@@ -311,6 +337,18 @@ def test_nearby_should_be_included_even_in_overflow(factory, config):
     assert expected["id"] in ids
 
 
+@pytest.mark.parametrize("lat,lon", [(48.1, 0), (0, 2.2)])
+def test_nearby_should_be_included_with_a_zero_coordinate(factory, config, lat, lon):
+    config.BUCKET_MAX = 3
+    config.BUCKET_MIN = 2
+    expected = factory(name="Le Bourg", lat=lat, lon=lon, importance=0.09)
+    factory(name="Le Bourg", lat=-48.1, lon=-2.2, importance=0.1)
+    factory(name="Le Bourg", lat=8.1, lon=42.2, importance=0.1)
+    factory(name="Le Bourg", lat=10, lon=20, importance=0.1)
+    results = search("bourg", lat=lat, lon=lon, limit=3)
+    assert expected["id"] in [r.id for r in results]
+
+
 def test_autocomplete_should_give_priority_to_nearby(factory, config):
     config.BUCKET_MAX = 3
     config.BUCKET_MIN = 2
@@ -387,6 +425,7 @@ def test_multifilter_respects_max_values(factory):
     city = factory(name="Paris", type="city")
     locality = factory(name="Paris Locality", type="locality")
     municipality = factory(name="Paris Municipality", type="municipality")
+    beyond_limit = factory(name="Paris Extra", type="extra1")
 
     # Try to use 12 values (default limit is 10), only first 10 should be used
     filter_value = [
@@ -399,6 +438,10 @@ def test_multifilter_respects_max_values(factory):
     ids = {r.id for r in results}
     assert street["id"] in ids
     assert city["id"] in ids
+    assert locality["id"] in ids
+    assert municipality["id"] in ids
+    # "extra1" is the 11th value: dropped by the limit
+    assert beyond_limit["id"] not in ids
 
 def test_multifilter_case_sensitivity(factory):
     """Test that multi-filter values maintain case"""
@@ -592,7 +635,7 @@ def test_allow_to_set_result_values(factory):
 def test_should_keep_unchanged_name_as_default_label(factory):
     factory(name="Porte des Lilas")
     results = search("porte des lilas")
-    str(results[0]) == "Porte des Lilas"
+    assert str(results[0]) == "Porte des Lilas"
 
 
 def test_does_not_fail_without_usable_tokens(street):
@@ -690,3 +733,50 @@ def test_extend_results_reducing_tokens_should_remove_two_tokens(factory, config
     # the search string, but it's not in the searched document.
     results = search("quai jules verne saint cyprie plage")
     assert results[0].name == "quai jules verne"
+
+
+def test_equal_scores_are_ordered_by_id(factory):
+    # The bucket is a set: without a rule, equal scores came in any order.
+    for _id in ("c", "a", "b"):
+        factory(_id=_id, name="rue des lilas", city="Paris")
+    assert [r._id for r in search("rue des lilas paris", limit=3)] == ["a", "b", "c"]
+
+
+def test_dropped_meaningful_word_leaves_common_words_with_filters(factory, config):
+    # When the only meaningful word ("mairie") is dropped, the filter alone
+    # used to fill the bucket with documents unrelated to the query.
+    config.COMMON_THRESHOLD = 2
+    for name in ("place de la mairie", "place de la gare", "place de la paix"):
+        factory(name=name, postcode="22222")
+    square = factory(name="place de la fontaine", postcode="11111")
+    unrelated = factory(name="allee de la prairie", postcode="11111")
+    ids = [r.id for r in search("place de la mairie", postcode="11111")]
+    assert square["id"] in ids
+    assert unrelated["id"] not in ids
+
+
+def test_dropped_meaningful_word_still_finds_a_name_of_common_words(factory, config):
+    # A street named only with common words, with an extra word that exists
+    # elsewhere: once that word is dropped, the common words and the filter
+    # must still find it.
+    config.COMMON_THRESHOLD = 2
+    for postcode in ("22222", "33333", "44444"):
+        factory(name="route du moulin", postcode=postcode)
+    factory(name="chemin de bellevue", postcode="22222")
+    street = factory(name="route du moulin", postcode="11111")
+    ids = [r.id for r in search("route du moulin bellevue", postcode="11111")]
+    assert street["id"] in ids
+
+
+def test_dropped_meaningful_word_falls_back_to_filters(factory, config):
+    # Every word is common, the extra one ("moulin") too: it is promoted to
+    # meaningful then dropped, and no document holds all the common words, so
+    # the filter alone is still used to find the street.
+    config.COMMON_THRESHOLD = 2
+    for postcode in ("22222", "33333", "44444"):
+        factory(name="impasse du bois", postcode=postcode)
+        factory(name="route du moulin", postcode=postcode)
+    factory(name="impasse du bois", postcode="55555")
+    street = factory(name="impasse du bois", postcode="11111")
+    ids = [r.id for r in search("impasse du bois moulin", postcode="11111")]
+    assert street["id"] in ids

@@ -30,6 +30,10 @@ something like this:
 
     ADDOK_BATCH_WORKERS=12 addok batch
 
+A setting that defaults to `True` or `False` takes `true` or `false`, `yes` or
+`no`, `on` or `off` (in any case), or a number: `ADDOK_SLOW_QUERIES=500`. Any
+other value stops addok at startup.
+
 ## Environment settings
 
 Some settings are used to define how addok will deal with the system it's
@@ -80,12 +84,13 @@ To use Redis through a Unix socket, use `unix_socket_path` key.
 
 
 #### LOG_DIR (path)
-Path to the directory Addok will write its log and history files. Can also
-be overridden from the environment variable `ADDOK_LOG_DIR`.
+Path to the directory Addok will write its log files to (see `LOG_QUERIES`,
+`LOG_NOT_FOUND` and `SLOW_QUERIES`). Can also be overridden from the
+environment variable `ADDOK_LOG_DIR`.
 
     LOG_DIR = 'path/to/dir'
 
-This setting defaults to the root folder of the addok package.
+This setting defaults to the current directory, where addok is started.
 
 
 ## Basic settings
@@ -209,11 +214,6 @@ Python path to a callable which will be responsible of loading file on
 import and return an iterable.
 
     BATCH_FILE_LOADER_PYPATH = 'addok.helpers.load_file'
-
-Addok provides three loaders: `load_file`, `load_msgpack_file`
-(needs `msgpack-python`) and `load_csv_file`. But you can pass any path to
-a loadable function. This function will take a `filepath` as argument, and
-should yield dicts.
 
 #### BATCH_PROCESSORS_PYPATHS (iterable of Python paths)
 All methods called during the batch process.

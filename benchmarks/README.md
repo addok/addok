@@ -1,0 +1,97 @@
+# Benchmarks
+
+Measure addok's response times and results on a real dataset, to spot
+regressions and slow queries when addok, its plugins or its configuration
+change. There is no expected answer: a run is compared to another run, for
+example the last release against a branch.
+
+It runs locally, on demand: a whole country takes several GB of memory in Redis.
+
+## Requirements
+
+- `redis-server` and `redis-cli`: the bench starts its own Redis, on port 6390.
+- One virtualenv per addok version to measure, with the plugins the dataset
+  needs (listed in its `dataset.json`) and `addok-sqlite-store` to store
+  documents in SQLite. The bench measures the addok of the Python it runs with.
+
+## Usage
+
+```sh
+python benchmarks/bench.py ban fetch                       # download, check the sha256
+python benchmarks/bench.py ban index ref                   # or --store sqlite
+python benchmarks/bench.py ban run --name ref --index ref  # all series
+python benchmarks/bench.py ban run --name ref-off --index ref --autocomplete off
+python benchmarks/bench.py ban run --name ref-typing --index ref --typing complete degraded
+/path/to/other/venv/bin/python benchmarks/bench.py ban run --name my-branch --index ref complete reverse
+python benchmarks/bench.py ban report ref my-branch        # Markdown, on the series both runs have
+python benchmarks/bench.py ban load --index ref            # 1, 2, 4, 8 processes
+```
+
+`ban` is the dataset, a folder next to `bench.py`. Index and run names (`ref`,
+`my-branch`, etc. above) are free labels: `index NAME` saves an index under
+`DATASET/indexes/NAME/` and `run --name NAME` its results under
+`DATASET/results/NAME/`, then `--index` and `report` refer to them by these
+names. Pick names that say what was measured, such as the reference version
+and the branch compared to it: both record the versions of the packages
+installed.
+
+- An index is built once, saved, and served again by `run` and `load`
+  (Redis restarts on it when needed, without persistence). Indexing the same
+  data with another addok is only needed when indexing itself changed.
+- `run` goes through the corpus `--repeat` times (3 by default) and keeps the
+  fastest time of each query. For queries above 100 ms, it records the timed
+  steps of addok's verbose mode. Results go to `DATASET/results/NAME/`.
+- Search has two modes, autocomplete on or off: `--autocomplete on|off`,
+  `on` by default as in the HTTP API. Runs in both modes compare directly,
+  query by query.
+- `--typing` sends every prefix of the searches instead of the whole query,
+  as typed in a search field (with autocomplete on, by default), on 100
+  queries per category (`--sample` changes it, and also works without
+  `--typing`). Reverse queries are skipped. `complete` and `degraded` give
+  about 21,000 prefixes, all series about 62,000, so pick the series.
+- `report` on one run lists times per category, slowest queries with their
+  longest steps, Redis commands and errors. On two runs, it lists the queries
+  whose time changed (at least x1.5 and 2 ms) and those whose results changed.
+
+Things to know when reading a comparison:
+
+- On the same index, two runs of the same code give the same results: equal
+  scores are ordered by `_id`, and autocomplete candidates of equal frequency
+  by name. As `_id` is given at import, the order of equal scores changes
+  between two indexes of the same data. With older versions of addok, it was
+  undefined even on the same index (see #927), and a few other results changed
+  between two processes. The report shows the results whose only change is the
+  order of equal scores apart, as "ties only".
+- Measure on an index reloaded from its save, as `index` leaves it: right after
+  an import, Redis is noticeably slower.
+
+## Datasets and series
+
+Each dataset is a folder next to `bench.py`:
+
+- `dataset.json`: source file (url, sha256, license), plugins, one line of
+  description per series, mix of the load test;
+- `addok.conf`: addok configuration for this data, Redis on port 6390;
+- `series/*.jsonl`: one query per line, the arguments of `addok.core.search()`
+  or `addok.core.reverse()`: what the user means to type and its filters.
+  How it is played is the run's choice: no `autocomplete` here, and searches
+  get `limit` 5 unless the line sets it.
+
+```json
+{"category": "degraded-typo", "search": {"query": "52 Avenue Pierre Curiie Draveil"}}
+{"category": "reverse-type", "reverse": {"lat": 47.2295, "lon": 0.2503, "type": "street"}}
+```
+
+A query is identified by its content, so adding or editing lines leaves the
+other queries comparable. Parameters the installed addok does not know make the
+query fail instead of being taken as filters.
+
+To make addok more reliable on your own data, add a dataset folder, or add
+queries to an existing series. Keep series small: what matters is the variety
+of cases, not the number of lines, and every query adds to the run time. Add
+new cases rather than more of the same, and never rewrite a series in bulk:
+git keeps every version.
+
+`ban/` uses the French addresses of the Base Adresse Nationale (Licence
+Ouverte 2.0), with addok-fr and addok-france. Its series are derived from that
+data.

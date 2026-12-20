@@ -1,3 +1,5 @@
+import pytest
+
 from addok.http import View
 
 
@@ -77,6 +79,12 @@ def test_centered_search_should_return_center(client, factory):
     assert resp.json["center"] == [4, 44]
 
 
+def test_centered_search_should_return_a_zero_coordinate_center(client, factory):
+    factory(name="rue de Paris", type="street")
+    resp = client.get("/search/", query_string={"q": "paris", "lat": "44", "lon": "0"})
+    assert resp.json["center"] == [0, 44]
+
+
 def test_reverse_should_return_geojson(client, factory):
     factory(name="rue des avions", lat=44, lon=4)
     resp = client.get("/reverse/", query_string={"lat": "44", "lon": "4"})
@@ -117,9 +125,9 @@ def test_reverse_can_be_filtered(client, factory):
 
 def test_reverse_supports_multi_value_filter(client, factory):
     """Test that reverse geocoding supports multi-value filters with OR logic"""
-    street = factory(name="rue des avions", lat=48.2345, lon=5.2354, type="street")
-    city = factory(name="Ville", lat=48.2345, lon=5.2354, type="city")
-    locality = factory(name="Lieu-dit", lat=48.2345, lon=5.2354, type="locality")
+    factory(name="rue des avions", lat=48.2345, lon=5.2354, type="street")
+    factory(name="Ville", lat=48.2345, lon=5.2354, type="city")
+    factory(name="Lieu-dit", lat=48.2345, lon=5.2354, type="locality")
     # With default separator ' ' (space), pass "street city" as value
     resp = client.get(
         "/reverse/",
@@ -158,9 +166,9 @@ def test_reverse_multi_params_without_separator(config, client, factory):
     """Test that reverse with multiple parameters works even when separator=None"""
     config.FILTERS_MULTI_VALUE_SEPARATOR = None
     
-    street = factory(name="rue Test", lat=48.2345, lon=5.2354, type="street")
-    city = factory(name="City Test", lat=48.2345, lon=5.2354, type="city")
-    locality = factory(name="Locality Test", lat=48.2345, lon=5.2354, type="locality")
+    factory(name="rue Test", lat=48.2345, lon=5.2354, type="street")
+    factory(name="City Test", lat=48.2345, lon=5.2354, type="city")
+    factory(name="Locality Test", lat=48.2345, lon=5.2354, type="locality")
     
     # Multiple parameters should still work with OR logic
     resp = client.get("/reverse/?lat=48.2345&lon=5.2354&type=street&type=city&limit=10")
@@ -287,6 +295,26 @@ def test_search_should_catch_out_of_range_lon(client):
         "title": "Invalid parameter",
     }
 
+
+@pytest.mark.parametrize("limit", ["0", "-1", "101"])
+def test_search_should_refuse_a_limit_out_of_range(client, limit):
+    resp = client.get("/search", query_string={"q": "blah", "limit": limit})
+    assert resp.status_code == 400
+    assert resp.json == {
+        "description": 'The "limit" parameter is invalid. out of range (1..100)',
+        "title": "Invalid parameter",
+    }
+
+
+@pytest.mark.parametrize("limit", ["0", "-1", "101"])
+def test_reverse_should_refuse_a_limit_out_of_range(client, limit):
+    resp = client.get("/reverse", query_string={"lat": "44", "lon": "4", "limit": limit})
+    assert resp.status_code == 400
+    assert resp.json == {
+        "description": 'The "limit" parameter is invalid. out of range (1..100)',
+        "title": "Invalid parameter",
+    }
+
 def test_health_should_return_ok(client):
     resp = client.get("/health")
     assert resp.status_code == 200
@@ -400,3 +428,17 @@ def test_multi_mixed(config, client, factory):
     assert len(resp.json["features"]) == 3
     types = {f["properties"]["type"] for f in resp.json["features"]}
     assert types == {"street", "city", "boulevard"}
+
+
+def test_logs_go_to_the_current_directory_by_default(monkeypatch, tmp_path):
+    from addok.http.base import get_logger
+
+    monkeypatch.chdir(tmp_path)
+    logger = get_logger("test-log-dir")
+    try:
+        logger.info("a query")
+        assert (tmp_path / "test-log-dir.log").read_text() == "a query\n"
+    finally:
+        for handler in logger.handlers[:]:
+            handler.close()
+            logger.removeHandler(handler)

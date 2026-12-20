@@ -1,5 +1,4 @@
 import os
-from pathlib import Path
 
 REDIS = {
     "host": os.environ.get("REDIS_HOST") or "localhost",
@@ -74,7 +73,7 @@ BATCH_FILE_LOADER_PYPATH = "addok.helpers.load_file"
 BATCH_CHUNK_SIZE = 1000
 # During imports, workers are consuming RAM;
 # let one process free for Redis by default.
-BATCH_WORKERS = max(os.cpu_count() - 1, 1)
+BATCH_WORKERS = max((os.cpu_count() or 1) - 1, 1)  # cpu_count() may be None.
 RESULTS_COLLECTORS_PYPATHS = [
     "addok.autocomplete.only_commons_but_geohash_try_autocomplete_collector",
     "addok.helpers.collectors.no_tokens_but_housenumbers_and_geohash",
@@ -161,7 +160,7 @@ LICENCE = "ODbL"
 # Available filters (remember that every filter means bigger index)
 FILTERS = ["type", "postcode"]
 
-LOG_DIR = os.environ.get("ADDOK_LOG_DIR", Path(__file__).parent.parent.parent)
+LOG_DIR = os.environ.get("ADDOK_LOG_DIR", ".")  # Where addok is started.
 
 LOG_QUERIES = False
 LOG_NOT_FOUND = False

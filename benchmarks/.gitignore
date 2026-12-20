@@ -1,0 +1,5 @@
+# Per dataset: downloaded data, built indexes, measures.
+*/data/
+*/indexes/
+*/results/
+__pycache__/

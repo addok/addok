@@ -1,6 +1,34 @@
 ## Unreleased
 
-Empty for now.
+### Breaking changes
+
+- Python 3.9 is no longer supported (end of life since October 2025).
+- `LOG_DIR` now defaults to the current directory instead of the directory of the addok package (`site-packages`). addok stops at startup if it cannot write there while `LOG_QUERIES`, `LOG_NOT_FOUND` or `SLOW_QUERIES` is on.
+
+### Removed
+
+- msgpack and CSV file loaders, which did not work with the default import chain.
+
+### Fixes
+
+- Boolean settings set by environment variables take `true`/`false`, `yes`/`no` or `on`/`off` (`ADDOK_LOG_QUERIES=False` turned the logs on); other words stop addok at startup.
+- `addok batch` clears the cache of multi-value and combined filters when done, so they see the imported documents.
+- Fuzzy searches running at the same time in one process (threads, gevent) could fail.
+- Every process returns results of equal score in the same order (#[927](https://github.com/addok/addok/issues/927)).
+- A filtered search whose meaningful words find nothing tries its common words within the filters before the filters alone.
+- A latitude or longitude of 0 is taken into account.
+- `/search` and `/reverse` answer 400 to a `limit` outside 1..100.
+- Reverse no longer fails in verbose mode.
+- An `AttributeError` raised in a plugin's hook is no longer swallowed.
+- The blocked plugin message names the plugin.
+- `addok batch` exits instead of hanging when its input cannot be read.
+- addok starts when the number of CPUs is unknown.
+- pytest plugin: the `config` fixture removes the settings a test adds and supports `del`.
+
+### Development
+
+- Benchmark tool in `benchmarks/`.
+- CI lints with ruff.
 
 ## 1.3.2 (2025-11-27)
 

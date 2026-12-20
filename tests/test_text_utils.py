@@ -514,7 +514,10 @@ def test_ascii_should_cache_cleaned_string(monkeypatch):
     assert s._cache
 
     def do_not_call_me(x):
-        assert False
+        raise AssertionError("ascii() should reuse the cached value")
+
+    monkeypatch.setattr("addok.helpers.text.unidecode", do_not_call_me)
+    assert ascii(s) is s
 
 
 def test_ngrams_should_cache():

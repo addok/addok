@@ -6,15 +6,7 @@ blocked_plugins = set([])
 
 def load():
     try:
-        eps = entry_points()
-        # Python ≥ 3.10: entry_points() returns an object with select() method
-        # Python 3.9: entry_points() returns a dict-like object
-        # In Python 3.14, the old dict-like API has been removed
-        if hasattr(eps, "select"):
-            selected = eps.select(group="addok.ext")
-        else:  # Python 3.9
-            selected = eps.get("addok.ext", [])
-        for ep in selected:
+        for ep in entry_points(group="addok.ext"):
             register(ep.load(), ep.name)
     except PackageNotFoundError:
         pass
@@ -24,7 +16,7 @@ def register(module, name=None):
     if name is None:
         name = module.__name__
     if name in blocked_plugins:
-        print("Requested registration of plugin {name} but this plugin is blocked")
+        print(f"Requested registration of plugin {name} but this plugin is blocked")
         return
     plugins[name] = module
 
@@ -32,10 +24,9 @@ def register(module, name=None):
 def spec(func):
     def caller(*args, **kwargs):
         for plugin in plugins.copy().values():
-            try:
-                getattr(plugin, func.__name__)(*args, **kwargs)
-            except AttributeError:
-                pass
+            hook = getattr(plugin, func.__name__, None)
+            if hook is not None:
+                hook(*args, **kwargs)
 
     return caller
 

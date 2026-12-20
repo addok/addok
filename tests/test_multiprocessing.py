@@ -1,6 +1,8 @@
 """Tests for multiprocessing helpers."""
 import os
+import subprocess
 import sys
+import textwrap
 from unittest.mock import MagicMock, patch
 
 import pytest
@@ -9,21 +11,16 @@ from addok.config import config
 from addok.helpers import _get_config_overrides, _worker_init
 
 
-def test_get_config_overrides_detects_changed_values():
+def test_get_config_overrides_detects_changed_values(config):
     """Test that _get_config_overrides detects configuration changes."""
     # Modify a config value
-    original_value = config.MIN_EDGE_NGRAMS
     config.MIN_EDGE_NGRAMS = 99
 
-    try:
-        overrides = _get_config_overrides()
+    overrides = _get_config_overrides()
 
-        # Should detect the change
-        assert 'MIN_EDGE_NGRAMS' in overrides
-        assert overrides['MIN_EDGE_NGRAMS'] == 99
-    finally:
-        # Restore original value
-        config.MIN_EDGE_NGRAMS = original_value
+    # Should detect the change
+    assert 'MIN_EDGE_NGRAMS' in overrides
+    assert overrides['MIN_EDGE_NGRAMS'] == 99
 
 
 def test_get_config_overrides_skips_unchanged_values():
@@ -38,7 +35,7 @@ def test_get_config_overrides_skips_unchanged_values():
         assert 'BUCKET_MIN' not in overrides
 
 
-def test_get_config_overrides_skips_functions():
+def test_get_config_overrides_skips_functions(config):
     """Test that functions are filtered out from overrides."""
     # Set a function as a config value
     def dummy_func():
@@ -50,11 +47,8 @@ def test_get_config_overrides_skips_functions():
     overrides = _get_config_overrides()
     assert 'TEST_FUNCTION' not in overrides
 
-    # Clean up
-    del config['TEST_FUNCTION']
 
-
-def test_get_config_overrides_skips_classes():
+def test_get_config_overrides_skips_classes(config):
     """Test that classes are filtered out from overrides."""
     class DummyClass:
         pass
@@ -65,11 +59,8 @@ def test_get_config_overrides_skips_classes():
     overrides = _get_config_overrides()
     assert 'TEST_CLASS' not in overrides
 
-    # Clean up
-    del config['TEST_CLASS']
 
-
-def test_get_config_overrides_includes_serializable_values():
+def test_get_config_overrides_includes_serializable_values(config):
     """Test that serializable values are included."""
     config.TEST_STRING = "test_value"
     config.TEST_INT = 42
@@ -77,27 +68,21 @@ def test_get_config_overrides_includes_serializable_values():
     config.TEST_LIST = [1, 2, 3]
     config.TEST_DICT = {"key": "value"}
 
-    try:
-        overrides = _get_config_overrides()
+    overrides = _get_config_overrides()
 
-        # All these should be included (if different from defaults)
-        from addok.config import default as default_config
+    # All these should be included (if different from defaults)
+    from addok.config import default as default_config
 
-        if not hasattr(default_config, 'TEST_STRING'):
-            assert overrides.get('TEST_STRING') == "test_value"
-        if not hasattr(default_config, 'TEST_INT'):
-            assert overrides.get('TEST_INT') == 42
-        if not hasattr(default_config, 'TEST_BOOL'):
-            assert overrides.get('TEST_BOOL') is True
-        if not hasattr(default_config, 'TEST_LIST'):
-            assert overrides.get('TEST_LIST') == [1, 2, 3]
-        if not hasattr(default_config, 'TEST_DICT'):
-            assert overrides.get('TEST_DICT') == {"key": "value"}
-    finally:
-        # Clean up
-        for key in ['TEST_STRING', 'TEST_INT', 'TEST_BOOL', 'TEST_LIST', 'TEST_DICT']:
-            if key in config:
-                del config[key]
+    if not hasattr(default_config, 'TEST_STRING'):
+        assert overrides.get('TEST_STRING') == "test_value"
+    if not hasattr(default_config, 'TEST_INT'):
+        assert overrides.get('TEST_INT') == 42
+    if not hasattr(default_config, 'TEST_BOOL'):
+        assert overrides.get('TEST_BOOL') is True
+    if not hasattr(default_config, 'TEST_LIST'):
+        assert overrides.get('TEST_LIST') == [1, 2, 3]
+    if not hasattr(default_config, 'TEST_DICT'):
+        assert overrides.get('TEST_DICT') == {"key": "value"}
 
 
 @patch('addok.helpers.os.environ', {})
@@ -117,7 +102,7 @@ def test_worker_init_sets_environment_variables():
         mock_connect.assert_called_once()
 
 
-def test_worker_init_applies_config_overrides():
+def test_worker_init_applies_config_overrides(config):
     """Test that _worker_init applies configuration overrides."""
     redis_params = {
         'indexes': {'host': 'localhost', 'port': 6379, 'db': 0},
@@ -126,17 +111,15 @@ def test_worker_init_applies_config_overrides():
     }
     overrides = {'MIN_EDGE_NGRAMS': 99}
 
-    original_value = config.MIN_EDGE_NGRAMS
+    # _worker_init writes to the global config itself: patch the current
+    # value first, so that the fixture restores it afterwards.
+    config.MIN_EDGE_NGRAMS = config.MIN_EDGE_NGRAMS
 
-    try:
-        with patch('addok.db.DB.connect'):
-            _worker_init(redis_params, config_overrides=overrides)
+    with patch('addok.db.DB.connect'):
+        _worker_init(redis_params, config_overrides=overrides)
 
-            # Config should be updated
-            assert config.MIN_EDGE_NGRAMS == 99
-    finally:
-        # Restore
-        config.MIN_EDGE_NGRAMS = original_value
+        # Config should be updated
+        assert config.MIN_EDGE_NGRAMS == 99
 
 
 def test_worker_init_connects_to_redis():
@@ -196,7 +179,6 @@ def test_parallelize_uses_spawn_on_macos():
         parallelize(dummy_func, [], chunk_size=10)
 
         # Verify spawn context was requested on macOS
-        from multiprocessing import get_context
         mock_pool.assert_called_once()
         call_kwargs = mock_pool.call_args[1]
         assert 'context' in call_kwargs
@@ -226,3 +208,26 @@ def test_parallelize_uses_fork_on_linux():
         assert 'context' in call_kwargs
         # Context should be fork on Linux
         assert call_kwargs['context']._name == 'fork'
+
+
+
+def test_chunked_pool_passes_on_errors_from_the_input():
+    """An error while reading the input must reach the caller, as with
+    Pool.imap_unordered, instead of leaving it waiting forever. Run in a
+    subprocess, so that a regression fails on the timeout instead of hanging
+    the test suite."""
+    script = textwrap.dedent("""
+        from multiprocessing import get_context
+        from addok.helpers import ChunkedPool
+
+        def unreadable_input():
+            yield "a"
+            raise ValueError("unreadable input")
+
+        with ChunkedPool(processes=1, context=get_context("spawn")) as pool:
+            list(pool.imap_unordered(str.upper, unreadable_input(), 1))
+    """)
+    run = subprocess.run([sys.executable, "-c", script], capture_output=True,
+                         text=True, timeout=60)
+    assert run.returncode != 0
+    assert "ValueError: unreadable input" in run.stderr

@@ -11,6 +11,22 @@ from addok import hooks, VERSION
 from . import default
 
 
+def bool_from_env(value):
+    """bool("False") is True: read the words instead. A number is kept as
+    such, since some of these settings also take one (SLOW_QUERIES is False or
+    a time in ms)."""
+    if value.lower() in ("true", "yes", "on"):
+        return True
+    if value.lower() in ("false", "no", "off", ""):
+        return False
+    try:
+        return int(value)
+    except ValueError:
+        raise ValueError(
+            f"{value!r} is not a boolean (true/false, yes/no, on/off) nor a number"
+        ) from None
+
+
 class Config(dict):
 
     TESTING = False
@@ -97,7 +113,9 @@ class Config(dict):
                 env_key = "ADDOK_" + key
                 typ = type(value)
                 if typ in (list, tuple, set):
-                    real_type, typ = typ, lambda x: real_type(x.split(","))
+                    typ = lambda x, real_type=typ: real_type(x.split(","))
+                elif typ is bool:
+                    typ = bool_from_env
                 if env_key in os.environ:
                     self[key] = typ(os.environ[env_key])
 

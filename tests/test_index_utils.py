@@ -1,6 +1,4 @@
 import json
-import sys
-import pytest
 
 from addok import ds
 from addok.autocomplete import create_edge_ngrams, index_edge_ngrams

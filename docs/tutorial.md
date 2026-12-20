@@ -10,7 +10,7 @@ You need sudo grants on this server, and it must be connected to Internet.
     sudo apt update
     sudo apt install redis-server python3 python3-dev python3-venv build-essential git wget nginx uwsgi uwsgi-plugin-python3 bzip2
 
-Note: Python 3.9 or higher is required.
+Note: Python 3.10 or higher is required.
 
 ## Create a Unix user
 
