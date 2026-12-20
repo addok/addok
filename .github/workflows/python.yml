@@ -24,6 +24,8 @@ jobs:
         run: |
           make lint
   build:
+    # Jobs against the latest Redis keep the names required on main.
+    name: "build (${{ matrix.python-version }}${{ matrix.redis-version != 'latest' && format(', Redis {0}', matrix.redis-version) || '' }})"
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
@@ -35,9 +37,15 @@ jobs:
           - "3.13"
           - "3.14"
           - "3.15"
+        redis-version:
+          - "latest"
+        include:
+          # Oldest supported Redis.
+          - python-version: "3.13"
+            redis-version: "7.2"
     services:
       redis:
-        image: redis
+        image: redis:${{ matrix.redis-version }}
         options:
           --health-cmd "redis-cli ping" --health-interval 10s --health-timeout 5s
           --health-retries 5
