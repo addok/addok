@@ -183,7 +183,7 @@ class Search(View):
             autocomplete = True
         lon, lat = self.parse_lon_lat(req)
         center = None
-        if lon and lat:
+        if lon is not None and lat is not None:
             center = (lon, lat)
         filters = self.match_filters(req)
         timer = time.perf_counter()

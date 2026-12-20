@@ -1,3 +1,5 @@
+import pytest
+
 from addok.core import Result, search
 from addok.helpers import collectors
 
@@ -319,6 +321,18 @@ def test_nearby_should_be_included_even_in_overflow(factory, config):
     assert len(results) == 3
     ids = [r.id for r in results]
     assert expected["id"] in ids
+
+
+@pytest.mark.parametrize("lat,lon", [(48.1, 0), (0, 2.2)])
+def test_nearby_should_be_included_with_a_zero_coordinate(factory, config, lat, lon):
+    config.BUCKET_MAX = 3
+    config.BUCKET_MIN = 2
+    expected = factory(name="Le Bourg", lat=lat, lon=lon, importance=0.09)
+    factory(name="Le Bourg", lat=-48.1, lon=-2.2, importance=0.1)
+    factory(name="Le Bourg", lat=8.1, lon=42.2, importance=0.1)
+    factory(name="Le Bourg", lat=10, lon=20, importance=0.1)
+    results = search("bourg", lat=lat, lon=lon, limit=3)
+    assert expected["id"] in [r.id for r in results]
 
 
 def test_autocomplete_should_give_priority_to_nearby(factory, config):

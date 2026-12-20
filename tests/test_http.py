@@ -77,6 +77,12 @@ def test_centered_search_should_return_center(client, factory):
     assert resp.json["center"] == [4, 44]
 
 
+def test_centered_search_should_return_a_zero_coordinate_center(client, factory):
+    factory(name="rue de Paris", type="street")
+    resp = client.get("/search/", query_string={"q": "paris", "lat": "44", "lon": "0"})
+    assert resp.json["center"] == [0, 44]
+
+
 def test_reverse_should_return_geojson(client, factory):
     factory(name="rue des avions", lat=44, lon=4)
     resp = client.get("/reverse/", query_string={"lat": "44", "lon": "4"})

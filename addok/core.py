@@ -314,7 +314,7 @@ class Search(BaseHelper):
 
     @property
     def geohash_key(self):
-        if self.lat and self.lon and self._geohash_key is None:
+        if self.lat is not None and self.lon is not None and self._geohash_key is None:
             geoh = geohash.encode(self.lat, self.lon, config.GEOHASH_PRECISION)
             self._geohash_key = compute_geohash_key(geoh)
             if self._geohash_key:
