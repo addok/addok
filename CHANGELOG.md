@@ -2,6 +2,7 @@
 
 ### Breaking changes
 
+- Python 3.9 is no longer supported (end of life since October 2025).
 - `LOG_DIR` now defaults to the current directory instead of the directory of the addok package (`site-packages`). addok stops at startup if it cannot write there while `LOG_QUERIES`, `LOG_NOT_FOUND` or `SLOW_QUERIES` is on.
 
 ### Removed
