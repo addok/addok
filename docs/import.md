@@ -36,6 +36,11 @@ following values:
 - `update`: will first deindex document
 - `delete`: will deindex document; only key `id` is required then
 
+**Warning:** while an import runs on an index in service, searches with several
+values for a filter (`type=housenumber street`) or with several filters
+(`type=street&postcode=75001`) may not reflect the documents added or changed
+by the import until it ends.
+
 #### Tuning Redis
 
 Make sure to check the [Redis tuning tips](redis.md).
