@@ -5,6 +5,12 @@
 - Python 3.9 is no longer supported (end of life since October 2025).
 - `LOG_DIR` now defaults to the current directory instead of the directory of the addok package (`site-packages`). addok stops at startup if it cannot write there while `LOG_QUERIES`, `LOG_NOT_FOUND` or `SLOW_QUERIES` is on.
 
+### Changes
+
+- Python 3.15 is supported, and Redis 7.2 or later (was documented up to 8.0).
+- Accepted versions: falcon 4.0.2 to 5 excluded, redis-py 7.4.1 to 8 excluded (was 6.4.0), hiredis 3.4.1 to 4 excluded in the `perf` extra.
+- The temporary `setuptools < 81` build pin is removed; building requires setuptools 77 or later.
+
 ### Removed
 
 - msgpack and CSV file loaders, which did not work with the default import chain.

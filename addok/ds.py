@@ -8,7 +8,7 @@ class RedisStore:
         pipe = _DB.pipeline(transaction=False)
         for key in keys:
             pipe.get(key)
-        for key, doc in zip(keys, pipe.execute()):
+        for key, doc in zip(keys, pipe.execute(), strict=True):
             if doc is not None:
                 yield key, doc
 

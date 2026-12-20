@@ -12,8 +12,6 @@ from progressist import ProgressBar
 
 from addok.config import config
 
-PYTHON_VERSION = sys.version_info
-
 
 def load_file(filepath):
     with open(filepath) as f:
@@ -148,9 +146,7 @@ class ChunkedPool(Pool):
         """
         assert self._state == RUN
         task_batches = Pool._get_tasks(func, iterable, chunksize)
-        result = IMapUnorderedIterator(
-            self if PYTHON_VERSION >= (3, 8) else self._cache
-        )
+        result = IMapUnorderedIterator(self)
 
         def tasks():
             # As Pool._guarded_task_generation does for imap_unordered: an

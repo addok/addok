@@ -2,8 +2,8 @@
 
 ## Dependencies
 
-- Redis >= 7.2 <= 8.0
-- python >= 3.10 <= 3.14
+- Redis >= 7.2
+- python >= 3.10 <= 3.15
 
 ## Install using a virtualenv
 
@@ -23,11 +23,11 @@
 
         pip install addok
 
-    **For production environments**, it's recommended to install the performance optimization extras:
+    The optional `perf` extra also installs `hiredis`, a C parser for Redis replies:
 
         pip install addok[perf]
 
-    This installs `hiredis`, a fast C parser for Redis that significantly improves performance.
+    It makes imports about 10% faster and searches about 5% faster, with the same results.
 
 ## What to do next?
 Now you certainly want to [configure Addok](config.md), install

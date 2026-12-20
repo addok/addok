@@ -96,7 +96,7 @@ class Result:
     def score(self):
         if self._score != "":
             return float(self._score)
-        score, _max = zip(*self._scores.values())
+        score, _max = zip(*self._scores.values(), strict=True)
         return sum(score) / sum(_max)
 
     @score.setter
