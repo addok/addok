@@ -107,3 +107,14 @@ def test_config_refuses_an_env_var_that_is_neither_boolean_nor_number(monkeypatc
     config = Config()
     with pytest.raises(ValueError, match="'maybe' is not a boolean"):
         config.load_from_env()
+
+
+def test_registering_a_blocked_plugin_names_it(capsys, monkeypatch):
+    from addok import hooks
+
+    monkeypatch.setattr(hooks, "blocked_plugins", set())
+    monkeypatch.setattr(hooks, "plugins", {})
+    hooks.block("some_plugin")
+    hooks.register(object(), name="some_plugin")
+    assert "plugin some_plugin but this plugin is blocked" in capsys.readouterr().out
+    assert hooks.plugins == {}

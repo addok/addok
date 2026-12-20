@@ -24,7 +24,7 @@ def register(module, name=None):
     if name is None:
         name = module.__name__
     if name in blocked_plugins:
-        print("Requested registration of plugin {name} but this plugin is blocked")
+        print(f"Requested registration of plugin {name} but this plugin is blocked")
         return
     plugins[name] = module
 
