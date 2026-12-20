@@ -428,3 +428,17 @@ def test_multi_mixed(config, client, factory):
     assert len(resp.json["features"]) == 3
     types = {f["properties"]["type"] for f in resp.json["features"]}
     assert types == {"street", "city", "boulevard"}
+
+
+def test_logs_go_to_the_current_directory_by_default(monkeypatch, tmp_path):
+    from addok.http.base import get_logger
+
+    monkeypatch.chdir(tmp_path)
+    logger = get_logger("test-log-dir")
+    try:
+        logger.info("a query")
+        assert (tmp_path / "test-log-dir.log").read_text() == "a query\n"
+    finally:
+        for handler in logger.handlers[:]:
+            handler.close()
+            logger.removeHandler(handler)

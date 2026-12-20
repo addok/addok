@@ -90,9 +90,7 @@ environment variable `ADDOK_LOG_DIR`.
 
     LOG_DIR = 'path/to/dir'
 
-This setting defaults to the directory containing the addok package: the
-`site-packages` directory of the Python environment addok is installed in, or
-the root of the repository for an editable install.
+This setting defaults to the current directory, where addok is started.
 
 
 ## Basic settings

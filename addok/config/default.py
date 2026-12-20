@@ -1,5 +1,4 @@
 import os
-from pathlib import Path
 
 REDIS = {
     "host": os.environ.get("REDIS_HOST") or "localhost",
@@ -161,7 +160,7 @@ LICENCE = "ODbL"
 # Available filters (remember that every filter means bigger index)
 FILTERS = ["type", "postcode"]
 
-LOG_DIR = os.environ.get("ADDOK_LOG_DIR", Path(__file__).parent.parent.parent)
+LOG_DIR = os.environ.get("ADDOK_LOG_DIR", ".")  # Where addok is started.
 
 LOG_QUERIES = False
 LOG_NOT_FOUND = False
