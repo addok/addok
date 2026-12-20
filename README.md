@@ -7,7 +7,7 @@ Addok is a powerful geocoding engine that indexes your address data and exposes 
 [![PyPi version](https://img.shields.io/pypi/v/addok.svg)](https://pypi.python.org/pypi/addok/)
 [![Coverage Status](https://coveralls.io/repos/addok/addok/badge.svg?branch=main&service=github)](https://coveralls.io/github/addok/addok?branch=main)
 
-**Requirements:** Python 3.10–3.14 • Redis 7.2–8.0
+**Requirements:** Python 3.10–3.15 • Redis 7.2–8.0
 
 ---
 
