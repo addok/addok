@@ -1,3 +1,5 @@
+from concurrent.futures import ThreadPoolExecutor
+
 import pytest
 
 from addok.core import Result, search
@@ -73,6 +75,18 @@ def test_fuzzy_should_work_with_inversion(city):
 def test_fuzzy_should_match_with_removal(city):
     city.update(name="Andrésy")
     assert search("andressy")
+
+
+def test_fuzzy_searches_can_run_in_threads(factory):
+    # The fuzzy lookup goes through a Redis key shared by all the requests of
+    # the process: concurrent ones used to mix their words and fail.
+    factory(name="rue de la gare")
+    factory(name="rue des lilas")
+    queries = ["rue gaare", "rue lials"]
+    expected = [[r.id for r in search(q)] for q in queries]
+    with ThreadPoolExecutor(8) as pool:
+        got = list(pool.map(lambda q: [r.id for r in search(q)], queries * 50))
+    assert got == expected * 50
 
 
 def test_should_give_priority_to_housenumber_if_match(housenumber):
