@@ -30,6 +30,10 @@ something like this:
 
     ADDOK_BATCH_WORKERS=12 addok batch
 
+A setting that defaults to `True` or `False` takes `true` or `false`, `yes` or
+`no`, `on` or `off` (in any case), or a number: `ADDOK_SLOW_QUERIES=500`. Any
+other value stops addok at startup.
+
 ## Environment settings
 
 Some settings are used to define how addok will deal with the system it's

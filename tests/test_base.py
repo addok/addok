@@ -64,3 +64,46 @@ def test_config_on_load_consume_env_vars(monkeypatch):
 
     config.load()
     assert config.BATCH_WORKERS == 13
+
+
+@pytest.mark.parametrize(
+    "value,expected",
+    [
+        ("False", False),
+        ("false", False),
+        ("no", False),
+        ("off", False),
+        ("", False),
+        ("0", 0),
+        ("True", True),
+        ("yes", True),
+        ("ON", True),
+        ("1", 1),
+    ],
+)
+def test_config_reads_booleans_from_env_vars(monkeypatch, value, expected):
+    from addok.config import Config
+
+    monkeypatch.setenv("ADDOK_LOG_QUERIES", value)
+    config = Config()
+    config.load_from_env()
+    assert config.LOG_QUERIES == expected
+    assert bool(config.LOG_QUERIES) is bool(expected)
+
+
+def test_config_reads_a_number_for_a_setting_that_defaults_to_false(monkeypatch):
+    from addok.config import Config
+
+    monkeypatch.setenv("ADDOK_SLOW_QUERIES", "500")
+    config = Config()
+    config.load_from_env()
+    assert config.SLOW_QUERIES == 500
+
+
+def test_config_refuses_an_env_var_that_is_neither_boolean_nor_number(monkeypatch):
+    from addok.config import Config
+
+    monkeypatch.setenv("ADDOK_LOG_QUERIES", "maybe")
+    config = Config()
+    with pytest.raises(ValueError, match="'maybe' is not a boolean"):
+        config.load_from_env()
