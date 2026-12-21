@@ -390,6 +390,7 @@ Additional processors that are run only at query time. By default, only
 Addok will try each of those in the given order for searching matching results.
 
     RESULTS_COLLECTORS_PYPATHS = [
+        'addok.helpers.collectors.housenumber_type_but_no_housenumber_abort',
         'addok.autocomplete.only_commons_but_geohash_try_autocomplete_collector',
         'addok.helpers.collectors.no_tokens_but_housenumbers_and_geohash',
         'addok.helpers.collectors.no_available_tokens_abort',
