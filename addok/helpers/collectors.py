@@ -172,7 +172,10 @@ def extend_results_extrapoling_relations(helper):
     if not helper.bucket_dry:
         return  # No need.
 
-    tokens = set(helper.meaningful + helper.common)
+    # Without duplicates, in the order of the lists: the relations found
+    # depend on it, and a set would iterate in an order that changes with
+    # the process (Python randomizes the hashing of str).
+    tokens = list(dict.fromkeys(helper.meaningful + helper.common))
 
     # Sort by average frequency. Needed since we are going to break the loop and we want determinism.
     relations = sorted(

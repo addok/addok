@@ -1,4 +1,9 @@
-from addok.helpers.collectors import _extract_manytomany_relations
+import pytest
+
+from addok.helpers.collectors import (
+    _extract_manytomany_relations,
+    extend_results_extrapoling_relations,
+)
 from addok.helpers.text import Token
 
 
@@ -65,3 +70,45 @@ def test_extract_manytomany_relations_3(factory, config):
     assert groups == [
         {Token("lattre"), Token("aignan"), Token("76130"), Token("mont")},
     ]
+
+
+class RelationsHelper:
+    bucket_dry = True
+
+    def __init__(self, meaningful):
+        self.meaningful = meaningful
+        self.common = []
+        self.tried = []
+
+    @property
+    def bucket_overflow(self):
+        return bool(self.tried)  # Stop after the first relation.
+
+    def add_to_bucket(self, keys):
+        self.tried.append(sorted(keys))
+
+    def debug(self, *args):
+        pass
+
+
+@pytest.mark.parametrize(
+    "words,first",
+    [
+        ("mesnil harfleur octeville", ["w|harfleur", "w|mesnil"]),
+        ("mesnil octeville harfleur", ["w|mesnil", "w|octeville"]),
+    ],
+)
+def test_extend_results_extrapoling_relations_follows_the_order_of_tokens(
+    factory, config, words, first
+):
+    # {mesnil, harfleur} and {mesnil, octeville} have the same average
+    # frequency: the order of the tokens decides, whatever the process.
+    config.COMMON_THRESHOLD = 10
+    factory(name="rue mesnil", city="harfleur")
+    factory(name="rue mesnil", city="octeville")
+    tokens = [Token(s) for s in words.split()]
+    for token in tokens:
+        token.search()
+    helper = RelationsHelper(tokens)
+    extend_results_extrapoling_relations(helper)
+    assert helper.tried == [first]
