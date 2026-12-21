@@ -476,6 +476,20 @@ def test_housenumber_type_should_enforce_housenumber_match(factory):
     assert with_wrong_housenumber["id"] not in ids
 
 
+def test_housenumber_type_without_housenumber_in_query_does_not_search(
+    factory, monkeypatch
+):
+    factory(name="rue de Paris", housenumbers={"11": {"lat": "48.32", "lon": "2.25"}})
+    assert search("11 paris", type="housenumber")[0].housenumber == "11"
+
+    def do_not_call_me(*args, **kwargs):
+        raise AssertionError("should not search the index")
+
+    monkeypatch.setattr("addok.core.Search.intersect", do_not_call_me)
+    assert search("rue de paris", type="housenumber") == []
+    assert search("rue de paris", type=["housenumber"]) == []
+
+
 def test_filter_indexes_multiple_values(factory):
     city = factory(name="Paris", type=["city", "municipality"])
     results = search("paris", type="city")

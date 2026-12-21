@@ -8,6 +8,13 @@ from addok.helpers import scripts
 from addok.pairs import pair_key
 
 
+def housenumber_type_but_no_housenumber_abort(helper):
+    # Only housenumbers are wanted and the query has none: no result can
+    # match (see match_housenumber), so do not search.
+    if helper.only_housenumber and not helper.housenumbers:
+        return True  # Stop processing.
+
+
 def no_tokens_but_housenumbers_and_geohash(helper):
     if not helper.tokens and helper.housenumbers and helper.geohash_key:
         helper.new_bucket([helper.geohash_key], config.BUCKET_MIN)

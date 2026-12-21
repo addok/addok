@@ -12,6 +12,7 @@
 - The ngram library is no longer a dependency.
 - The temporary `setuptools < 81` build pin is removed; building requires setuptools 77 or later.
 - Searches use less CPU, in addok and in Redis, with the same results.
+- A search with `type=housenumber` and no housenumber in the query returns at once.
 
 ### Removed
 
