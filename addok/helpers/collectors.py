@@ -77,11 +77,9 @@ def bucket_with_meaningful(helper):
                 break  # We want only one more.
     helper.keys = [t.db_key for t in helper.meaningful]
     if helper.bucket_empty:
-        helper.new_bucket(helper.keys, config.BUCKET_MIN)
-        if len(helper.bucket) == config.BUCKET_MIN:
-            # Do not rerun if bucket with limit 10 has returned less
-            # than 10 results.
-            helper.new_bucket(helper.keys)
+        # One pass with the full limit: zinter.lua computes the whole
+        # intersection whatever the limit.
+        helper.new_bucket(helper.keys)
         if (
             not helper.autocomplete
             and helper.has_cream()
