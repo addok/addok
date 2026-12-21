@@ -85,3 +85,17 @@ def test_order_by_max_score_breaks_ties_by_name(factory):
     keys = ["w|lilas", "w|figues"]
     assert scripts.order_by_max_score(keys=keys) == [b"w|figues", b"w|lilas"]
     assert scripts.order_by_max_score(keys=keys[::-1]) == [b"w|figues", b"w|lilas"]
+
+
+def test_order_by_frequency_breaks_ties_byte_by_byte():
+    # Lua compares strings with the locale of the Redis server, where "a" may
+    # come before "B". Absent keys all have a frequency of 0.
+    keys = ["w|a", "w|f", "w|é", "w|B"]
+    expected = [b"w|B", b"w|a", b"w|f", "w|é".encode()]
+    assert scripts.order_by_frequency(keys=keys) == expected
+
+
+def test_order_by_max_score_breaks_ties_byte_by_byte():
+    keys = ["w|a", "w|f", "w|é", "w|B"]
+    expected = [b"w|B", b"w|a", b"w|f", "w|é".encode()]
+    assert scripts.order_by_max_score(keys=keys) == expected
