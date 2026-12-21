@@ -472,8 +472,9 @@ class Reverse(BaseHelper):
         self.keys.update(keys)
 
     def convert(self):
-        for _id in self.keys:
-            result = Result(_id)
+        # As in Search.convert, a document missing from the store is skipped.
+        for _id, doc in get_documents(*self.keys):
+            result = Result(doc)
             for processor in config.REVERSE_RESULT_PROCESSORS:
                 valid = processor(self, result)
                 if valid is False:
