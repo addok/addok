@@ -348,7 +348,14 @@ class Search(BaseHelper):
                 else:
                     ids = DB.smembers(key)
             else:
-                ids = scripts.zinter(keys=set(keys), args=[self.pid, limit])
+                keys = set(keys)
+                words = [k for k in keys if k.startswith(dbkeys.TOKEN_PREFIX)]
+                if len(words) == 1:
+                    # One word and filters (sets): see zinter_top.lua.
+                    keys = words + list(keys - set(words))
+                    ids = scripts.zinter_top(keys=keys, args=[self.pid, limit])
+                else:
+                    ids = scripts.zinter(keys=keys, args=[self.pid, limit])
         return set(ids)
 
     def add_to_bucket(self, keys, limit=None):
