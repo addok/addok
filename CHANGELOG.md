@@ -9,7 +9,9 @@
 
 - Python 3.15 is supported, and Redis 7.2 or later (was documented up to 8.0).
 - Accepted versions: falcon 4.0.2 to 5 excluded, redis-py 7.4.1 to 8 excluded (was 6.4.0), hiredis 3.4.1 to 4 excluded in the `perf` extra.
+- The ngram library is no longer a dependency.
 - The temporary `setuptools < 81` build pin is removed; building requires setuptools 77 or later.
+- Searches use less CPU, in addok and in Redis, with the same results.
 
 ### Removed
 
@@ -21,10 +23,12 @@
 - `addok batch` clears the cache of multi-value and combined filters when done, so they see the imported documents.
 - Fuzzy searches running at the same time in one process (threads, gevent) could fail.
 - Every process returns results of equal score in the same order (#[927](https://github.com/addok/addok/issues/927)).
+- Every process returns the same results when a search falls back on groups of related words of the query.
 - A filtered search whose meaningful words find nothing tries its common words within the filters before the filters alone.
 - A latitude or longitude of 0 is taken into account.
 - `/search` and `/reverse` answer 400 to a `limit` outside 1..100.
 - Reverse no longer fails in verbose mode.
+- Reverse skips a candidate whose document is missing, as search does, instead of failing.
 - An `AttributeError` raised in a plugin's hook is no longer swallowed.
 - The blocked plugin message names the plugin.
 - `addok batch` exits instead of hanging when its input cannot be read.

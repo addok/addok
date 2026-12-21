@@ -6,6 +6,7 @@ from addok.helpers.text import (
     _tokenize,
     alphanumerize,
     ascii,
+    compare_ngrams,
     compare_str,
     compute_edge_ngrams,
     contains,
@@ -523,3 +524,50 @@ def test_ascii_should_cache_cleaned_string(monkeypatch):
 def test_ngrams_should_cache():
     ngrams("test")
     assert ngrams.cache_info() is not None
+
+
+# Scores given by NGram.compare of the ngram library, which addok used
+# before: they must not change.
+@pytest.mark.parametrize(
+    "left,right,expected",
+    [
+        ("rue de la monnaie", "rue de la monnaie", 1),
+        ("rue de la monnaie", "rue de la monnaye", 7 / 9),
+        ("rue des lilas paris", "lilas", 2 / 9),
+        ("aaaa", "aa", 1 / 3),
+        ("abab", "baba", 1 / 2),
+        ("ab", "cd", 0),
+        ("Saint-Étienne", "saint etienne", 1),
+        ("a", "ab", 0),
+        ("12 rue", "12", 1 / 5),
+    ],
+)
+def test_compare_ngrams(left, right, expected):
+    assert compare_ngrams(left, right) == expected
+    assert compare_ngrams(right, left) == expected
+
+
+@pytest.mark.parametrize(
+    "left,right,N,pad_len,expected",
+    [
+        ("rue de la monnaie", "rue de la monnaye", 1, 0, 8 / 9),
+        ("rue de la monnaie", "rue de la monnaye", 2, 1, 4 / 5),
+        ("rue de la monnaie", "rue de la monnaye", 3, 0, 13 / 17),
+        ("rue de la monnaie", "rue de la monnaye", 3, 2, 8 / 11),
+        ("rue de la monnaie", "rue de la monnaye", 2, None, 4 / 5),
+        ("aaaa", "aa", 1, 0, 1 / 2),
+        ("aaaa", "aa", 2, 1, 3 / 5),
+        ("aaaa", "aa", 3, 0, 0),
+        ("aaaa", "aa", 3, 2, 2 / 3),
+        ("aaaa", "aa", 2, None, 3 / 5),
+    ],
+)
+def test_compare_ngrams_with_other_n_and_padding(left, right, N, pad_len, expected):
+    assert compare_ngrams(left, right, N=N, pad_len=pad_len) == expected
+    assert compare_ngrams(right, left, N=N, pad_len=pad_len) == expected
+
+
+@pytest.mark.parametrize("N,pad_len", [(2, 2), (2, -1), (0, 0)])
+def test_compare_ngrams_rejects_an_out_of_range_padding(N, pad_len):
+    with pytest.raises(ValueError):
+        compare_ngrams("ab", "abc", N=N, pad_len=pad_len)

@@ -3,7 +3,6 @@ from functools import lru_cache
 from pathlib import Path
 
 import editdistance
-from ngram import NGram
 from unidecode import unidecode
 
 from addok.config import config
@@ -162,6 +161,17 @@ def ngrams(text, n=3):
     return set([text[i : i + n] for i in range(0, len(text) - (n - 1))])
 
 
+@lru_cache(maxsize=4096)
+def _ngram_counts(text, N, pad_len):
+    """N-grams of text padded with "$", with their number of occurrences."""
+    text = "$" * pad_len + text + "$" * pad_len
+    counts = {}
+    for i in range(len(text) - N + 1):
+        gram = text[i : i + N]
+        counts[gram] = counts.get(gram, 0) + 1
+    return counts
+
+
 def compare_ngrams(left, right, N=2, pad_len=0):
     left = ascii(left)
     right = ascii(right)
@@ -169,7 +179,26 @@ def compare_ngrams(left, right, N=2, pad_len=0):
         # NGram.compare returns 0.0 for 1 letter comparison, even if letters
         # are equal.
         return 1.0 if left == right else 0.0
-    return NGram.compare(left, right, N=N, pad_len=pad_len)
+    if pad_len is None:
+        pad_len = N - 1
+    if not 0 <= pad_len < N:
+        raise ValueError("pad_len out of range: {!r}".format(pad_len))
+    # Same result as NGram.compare(left, right, N=N, pad_len=pad_len) of the
+    # ngram library, which addok used before: n-grams shared by both strings
+    # over all n-grams of both, a shared n-gram being counted once.
+    left_grams = _ngram_counts(left, N, pad_len)
+    right_grams = _ngram_counts(right, N, pad_len)
+    if len(left_grams) > len(right_grams):
+        left_grams, right_grams = right_grams, left_grams
+    same = 0
+    for gram, count in left_grams.items():
+        other = right_grams.get(gram)
+        if other:
+            same += count if count < other else other
+    if not same:
+        return 0.0
+    padded = len(left) + len(right) + 4 * pad_len
+    return float(same) / (padded - 2 * N + 2 - same)
 
 
 def compare_str(left, right):

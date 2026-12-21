@@ -1,3 +1,8 @@
+import random
+
+import pytest
+
+from addok.db import DB
 from addok.helpers import scripts
 
 
@@ -85,3 +90,147 @@ def test_order_by_max_score_breaks_ties_by_name(factory):
     keys = ["w|lilas", "w|figues"]
     assert scripts.order_by_max_score(keys=keys) == [b"w|figues", b"w|lilas"]
     assert scripts.order_by_max_score(keys=keys[::-1]) == [b"w|figues", b"w|lilas"]
+
+
+def test_order_by_frequency_breaks_ties_byte_by_byte():
+    # Lua compares strings with the locale of the Redis server, where "a" may
+    # come before "B". Absent keys all have a frequency of 0.
+    keys = ["w|a", "w|f", "w|é", "w|B"]
+    expected = [b"w|B", b"w|a", b"w|f", "w|é".encode()]
+    assert scripts.order_by_frequency(keys=keys) == expected
+
+
+def test_order_by_max_score_breaks_ties_byte_by_byte():
+    keys = ["w|a", "w|f", "w|é", "w|B"]
+    expected = [b"w|B", b"w|a", b"w|f", "w|é".encode()]
+    assert scripts.order_by_max_score(keys=keys) == expected
+
+
+# zinter_top.lua must return what zinter.lua returns. Its arguments 3 to 5
+# (SMALL, BUDGET, CHUNK) let it walk small sets: SMALL 0 takes the walk
+# whenever it may, a small CHUNK crosses many chunk boundaries, a small BUDGET
+# makes it give up and fall back to ZINTERSTORE.
+WALK = ["0", "1000000", "2"]
+
+
+def zinter_both(keys, limit, *overrides):
+    expected = scripts.zinter(keys=keys, args=["tmp", limit])
+    return expected, scripts.zinter_top(keys=keys, args=["tmp", limit, *overrides])
+
+
+def test_zinter_top_gives_the_zinter_result_on_random_sets():
+    rng = random.Random(927)
+    letters = ["a", "B", "b", "é", "0", "z"]
+    for trial in range(400):
+        DB.flushdb()
+        size = rng.randint(1, 60)
+        names = {
+            "d|" + "".join(rng.choices(letters, k=rng.randint(1, 3)))
+            for _ in range(size)
+        }
+        kind = rng.choice(["ties", "floats", "signed", "tenths"])
+        scores = {
+            "ties": lambda: float(rng.randint(0, 3)),
+            "floats": lambda: rng.random(),
+            "signed": lambda: rng.uniform(-2, 2) if rng.random() < 0.8 else 0.0,
+            "tenths": lambda: rng.randint(0, 9) / 10,
+        }[kind]
+        DB.zadd("w|word", {name: scores() for name in names})
+        filters = []
+        for i in range(rng.randint(1, 3)):
+            members = [n for n in names if rng.random() < rng.random()]
+            members += ["x|{}".format(j) for j in range(rng.randint(0, 2 * size))]
+            if members:
+                DB.sadd("f|{}".format(i), *members)
+            filters.append("f|{}".format(i))
+        limit = rng.randint(1, len(names) + 3)
+        budget = rng.choice(["1000000", str(rng.randint(1, 40))])
+        chunk = str(rng.randint(1, 8))
+        expected, got = zinter_both(["w|word"] + filters, limit, "0", budget, chunk)
+        assert got == expected, (trial, kind, limit, budget, chunk)
+
+
+def test_zinter_top_breaks_ties_byte_by_byte():
+    names = ["d|a", "d|B", "d|é", "d|b", "d|A", "d|0"]
+    DB.zadd("w|word", {name: 1.0 for name in names})
+    DB.sadd("f|filter", *names, "x|1", "x|2")
+    expected, got = zinter_both(["w|word", "f|filter"], 3, *WALK)
+    highest = sorted(names, key=str.encode, reverse=True)[:3]
+    assert got == expected == [n.encode() for n in highest]
+
+
+# Two scores one step apart, for which the order of the additions matters:
+# (1 + z) + 1 ties where 2 + z does not (A), or the other way round (B).
+A = (0.3376810485944316, 0.33768104859443177)
+B = (0.08701568485084421, 0.08701568485084424)
+SMALL = ["d|a", "d|b"]
+LARGE = ["d|a", "d|b", "d|c", "x|1", "x|2"]
+
+
+@pytest.mark.parametrize(
+    "scores,filters,winner",
+    [
+        # Filters of 2 and 5 around the word (3): ZINTERSTORE adds 1, the
+        # word, then 1.
+        (A, {"f|small": SMALL, "f|large": LARGE}, b"d|b"),  # Tie, by name.
+        (B, {"f|small": SMALL, "f|large": LARGE}, b"d|a"),
+        # Two filters of 2, smaller than the word: 1, 1, then the word.
+        (A, {"f|one": SMALL, "f|two": SMALL}, b"d|a"),
+        (B, {"f|one": SMALL, "f|two": SMALL}, b"d|b"),  # Tie, by name.
+    ],
+)
+def test_zinter_top_adds_scores_in_the_order_of_zinterstore(scores, filters, winner):
+    low, high = scores
+    DB.zadd("w|word", {"d|b": low, "d|a": high, "d|c": 0})
+    for key, members in filters.items():
+        DB.sadd(key, *members)
+    keys = ["w|word"] + list(filters)
+    for chunk in ("1", "2", "3"):
+        # Chunks of 1: "d|a" is read alone first, and a tie with "d|b" must
+        # not stop the walk.
+        expected, got = zinter_both(keys, 1, "0", "1000000", chunk)
+        assert got == expected == [winner], chunk
+
+
+def test_zinter_top_with_a_missing_key():
+    DB.zadd("w|word", {"d|a": 1, "d|b": 2})
+    DB.sadd("f|filter", "d|a", "d|b", "x|1")
+    for keys in (["w|word", "f|missing"], ["w|missing", "f|filter"]):
+        expected, got = zinter_both(keys, 10, *WALK)
+        assert got == expected == []
+
+
+def test_zinter_top_falls_back_on_a_filter_that_is_not_a_set():
+    DB.zadd("w|word", {"d|a": 1, "d|b": 2, "d|c": 3})
+    DB.zadd("w|other", {"d|a": 5, "d|b": 1})
+    expected, got = zinter_both(["w|word", "w|other"], 10, *WALK)
+    assert got == expected == [b"d|a", b"d|b"]
+
+
+def test_zinter_top_with_a_filter_of_the_size_of_the_word():
+    DB.zadd("w|word", {"d|a": 1, "d|b": 2, "d|c": 3})
+    DB.sadd("f|filter", "d|a", "d|c", "x|1")
+    expected, got = zinter_both(["w|word", "f|filter"], 10, *WALK)
+    assert got == expected == [b"d|c", b"d|a"]
+
+
+def test_zinter_top_with_a_filter_of_the_size_of_the_word_among_others():
+    # With two filters, the order of the additions matters: d|a or d|b comes
+    # first depending on it, and zinterstore does not define it when the word
+    # and a filter have the same size.
+    DB.zadd("w|word", {"d|b": 0.3376810485944316, "d|a": 0.33768104859443177})
+    DB.zadd("w|word", {"d|z": -5})
+    DB.sadd("f|same", "d|a", "d|b", "x|1")
+    DB.sadd("f|other", "d|a", "d|b")
+    keys = ["w|word", "f|same", "f|other"]
+    expected, got = zinter_both(keys, 1, *WALK)
+    assert got == expected
+
+
+def test_zinter_top_with_infinite_scores():
+    inf = float("inf")
+    DB.zadd("w|word", {"d|a": inf, "d|b": inf, "d|c": -inf, "d|d": 0})
+    DB.sadd("f|filter", "d|a", "d|b", "d|c", "d|d", "x|1")
+    for limit in (1, 2, 3, 10):
+        expected, got = zinter_both(["w|word", "f|filter"], limit, *WALK)
+        assert got == expected

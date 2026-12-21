@@ -104,12 +104,14 @@ def try_fuzzy(helper, tokens, include_common=True):
             fuzzy_words.sort(key=lambda x: neighbors.index(x))
         else:
             # The token we are considering is alone.
-            fuzzy_words = []
+            # One round trip for all the neighbors.
+            pipe = DB.pipeline(transaction=False)
             for neighbor in neighbors:
-                key = dbkeys.token_key(neighbor)
-                count = DB.zcard(key)
-                if count:
-                    fuzzy_words.append(neighbor)
+                pipe.zcard(dbkeys.token_key(neighbor))
+            counts = pipe.execute()
+            fuzzy_words = [
+                n for n, count in zip(neighbors, counts, strict=True) if count
+            ]
         if fuzzy_words:
             helper.debug("Found fuzzy candidates %s", fuzzy_words)
             fuzzy_keys = [dbkeys.token_key(w) for w in fuzzy_words]
