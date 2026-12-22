@@ -129,8 +129,8 @@ def adjust_scores(helper, result):
 
 
 def load_closer(helper, result):
-    if not helper.check_housenumber:
-        return
+    if result.housenumber or not helper.check_housenumber:
+        return  # Reverse already gives each housenumber as a result.
 
     def sort(h):
         return haversine_distance(

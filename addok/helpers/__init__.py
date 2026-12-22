@@ -12,6 +12,8 @@ from progressist import ProgressBar
 
 from addok.config import config
 
+EARTH_RADIUS = 6367  # In km.
+
 
 def load_file(filepath):
     with open(filepath) as f:
@@ -68,8 +70,7 @@ def haversine_distance(point1, point2):
     a = sin(dlat / 2) ** 2 + cos(lat1) * cos(lat2) * sin(dlon / 2) ** 2
     c = 2 * asin(sqrt(a))
 
-    # 6367 km is the radius of the Earth.
-    km = 6367 * c
+    km = EARTH_RADIUS * c
     return km
 
 
