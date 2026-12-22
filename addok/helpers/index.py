@@ -5,7 +5,7 @@ from addok.config import config
 from addok.db import DB
 from addok.ds import get_document
 
-from . import iter_pipe, keys, yielder
+from . import cells, iter_pipe, keys, yielder
 
 VALUE_SEPARATOR = "|~|"
 
@@ -92,20 +92,26 @@ def deindex_document(doc, **kwargs):
         indexer.deindex(DB, key, doc, tokens, **kwargs)
 
 
-def index_geohash(pipe, key, lat, lon):
-    lat = float(lat)
-    lon = float(lon)
-    geoh = geohash.encode(lat, lon, config.GEOHASH_PRECISION)
-    geok = keys.geohash_key(geoh)
-    pipe.sadd(geok, key)
+def geohash_keys(points):
+    """Keys of the cells holding these points, each one once: the points of a
+    document often share their cells, above all the coarse ones."""
+    found = set()
+    for point in points:
+        lat, lon = float(point["lat"]), float(point["lon"])
+        geoh = geohash.encode(lat, lon, config.GEOHASH_PRECISION)
+        # A shorter geohash is the cell around.
+        found.update(keys.geohash_key(geoh[:p]) for p in cells.precisions())
+    return found
 
 
-def deindex_geohash(key, lat, lon):
-    lat = float(lat)
-    lon = float(lon)
-    geoh = geohash.encode(lat, lon, config.GEOHASH_PRECISION)
-    geok = keys.geohash_key(geoh)
-    DB.srem(geok, key)
+def index_geohash(pipe, key, points):
+    for geok in geohash_keys(points):
+        pipe.sadd(geok, key)
+
+
+def deindex_geohash(key, points):
+    for geok in geohash_keys(points):
+        DB.srem(geok, key)
 
 
 def check_type_and_transform_to_array(name, values):
@@ -156,25 +162,23 @@ class FieldsIndexer:
 class GeohashIndexer:
     @staticmethod
     def index(pipe, key, doc, tokens, **kwargs):
-        index_geohash(pipe, key, doc["lat"], doc["lon"])
+        index_geohash(pipe, key, [doc])
 
     @staticmethod
     def deindex(db, key, doc, tokens, **kwargs):
-        deindex_geohash(key, doc["lat"], doc["lon"])
+        deindex_geohash(key, [doc])
 
 
 class HousenumbersIndexer:
     @staticmethod
     def index(pipe, key, doc, tokens, **kwargs):
         housenumbers = doc.get("housenumbers", {})
-        for _number, data in housenumbers.items():
-            index_geohash(pipe, key, data["lat"], data["lon"])
+        index_geohash(pipe, key, housenumbers.values())
 
     @staticmethod
     def deindex(db, key, doc, tokens, **kwargs):
         housenumbers = doc.get("housenumbers", {})
-        for _token, data in housenumbers.items():
-            deindex_geohash(key, data["lat"], data["lon"])
+        deindex_geohash(key, housenumbers.values())
 
 
 class FiltersIndexer:

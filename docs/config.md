@@ -266,6 +266,14 @@ See [Geohash on Wikipedia](http://en.wikipedia.org/wiki/Geohash).
 
     GEOHASH_PRECISION = 8
 
+#### GEOHASH_COARSE_PRECISIONS (list of ints)
+Wider geohashes, also indexed, that `/reverse/` uses to look farther when there
+is nothing near the point. They must be lower than `GEOHASH_PRECISION`, and at
+most one can be skipped between two precisions. Changing them requires
+reindexing the documents.
+
+    GEOHASH_COARSE_PRECISIONS = [6, 5, 4]
+
 #### IMPORTANCE_WEIGHT (float)
 The max inherent score of a document in the final score.
 

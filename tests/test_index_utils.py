@@ -61,6 +61,9 @@ def test_index_document():
     assert b"andresy" in DB.smembers("p|lilas")
     assert DB.exists("g|u09dgm7")
     assert b"d|yyyy" in DB.smembers("g|u09dgm7")
+    assert b"d|yyyy" in DB.smembers("g|u09dgm")
+    assert b"d|yyyy" in DB.smembers("g|u09dg")
+    assert b"d|yyyy" in DB.smembers("g|u09d")
     assert DB.exists("n|lil")
     assert DB.exists("n|lila")
     assert DB.exists("n|and")
@@ -76,7 +79,7 @@ def test_index_document():
     assert b"d|yyyy" in DB.smembers("f|type|street")
     assert DB.exists("f|type|housenumber")
     assert b"d|yyyy" in DB.smembers("f|type|housenumber")
-    assert len(DB.keys()) == 17
+    assert len(DB.keys()) == 20
     assert len(ds._DB.keys()) == 1
 
 
@@ -161,7 +164,7 @@ def test_deindex_document_should_not_affect_other_docs():
     assert b"d|yyyy2" in DB.smembers("f|type|street")
     assert DB.exists("f|type|housenumber")
     assert b"d|yyyy2" in DB.smembers("f|type|housenumber")
-    assert len(DB.keys()) == 16
+    assert len(DB.keys()) == 22
     assert len(ds._DB.keys()) == 1
 
 
@@ -319,7 +322,7 @@ def test_create_edge_ngrams(config):
     assert DB.exists("n|pa")
     assert DB.exists("n|par")
     assert not DB.exists("n|28")
-    assert len(DB.keys()) == 13
+    assert len(DB.keys()) == 16
     assert len(ds._DB.keys()) == 1
 
 
