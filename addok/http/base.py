@@ -9,7 +9,7 @@ import falcon
 from addok.config import config
 from addok.core import reverse, search
 from addok.db import DB
-from addok.helpers import cells
+from addok.helpers import cells, is_latitude, is_longitude
 from addok.helpers.text import EntityTooLarge
 
 notfound_logger = None
@@ -162,9 +162,9 @@ class View:
         lat = self.parse_float(req, "lat", "latitude")
         lon = self.parse_float(req, "lon", "lng", "long", "longitude")
 
-        if lon and (lon > 180 or lon < -180):
+        if lon is not None and not is_longitude(lon):
             raise falcon.HTTPInvalidParam("out of range", "lon")
-        elif lat and (lat > 90 or lat < -90):
+        elif lat is not None and not is_latitude(lat):
             raise falcon.HTTPInvalidParam("out of range", "lat")
         return lon, lat
 

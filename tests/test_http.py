@@ -296,6 +296,39 @@ def test_search_should_catch_out_of_range_lon(client):
     }
 
 
+@pytest.mark.parametrize("path", ["/search?q=blah", "/reverse?limit=1"])
+@pytest.mark.parametrize(
+    "lat, lon, name",
+    [
+        ("90", "2", "lat"),
+        ("91", "2", "lat"),
+        ("-91", "2", "lat"),
+        ("nan", "2", "lat"),
+        ("inf", "2", "lat"),
+        ("48", "181", "lon"),
+        ("48", "-181", "lon"),
+        ("48", "nan", "lon"),
+        ("48", "-inf", "lon"),
+    ],
+)
+def test_invalid_coordinates_should_return_400(client, path, lat, lon, name):
+    resp = client.get(f"{path}&lat={lat}&lon={lon}")
+    assert resp.status_code == 400
+    assert resp.json == {
+        "description": f'The "{name}" parameter is invalid. out of range',
+        "title": "Invalid parameter",
+    }
+
+
+@pytest.mark.parametrize("path", ["/search?q=blah", "/reverse?limit=1"])
+@pytest.mark.parametrize(
+    "lat, lon", [("0", "0"), ("-90", "2"), ("89.99", "2"), ("48", "180"), ("48", "-180")]
+)
+def test_extreme_coordinates_should_be_accepted(client, path, lat, lon):
+    resp = client.get(f"{path}&lat={lat}&lon={lon}")
+    assert resp.status_code == 200
+
+
 @pytest.mark.parametrize("limit", ["0", "-1", "101"])
 def test_search_should_refuse_a_limit_out_of_range(client, limit):
     resp = client.get("/search", query_string={"q": "blah", "limit": limit})

@@ -5,7 +5,7 @@ from addok.config import config
 from addok.db import DB
 from addok.ds import DS, get_document
 
-from . import cells, iter_pipe, keys, yielder
+from . import cells, is_latitude, is_longitude, iter_pipe, keys, yielder
 
 VALUE_SEPARATOR = "|~|"
 
@@ -125,8 +125,7 @@ def geohash_keys(points):
 def check_coordinates(point):
     lat, lon = point.get("lat"), point.get("lon")
     try:
-        # A latitude of 90 has no geohash.
-        valid = -90 <= float(lat) < 90 and -180 <= float(lon) <= 180
+        valid = is_latitude(float(lat)) and is_longitude(float(lon))
     except (TypeError, ValueError):
         valid = False
     if not valid:

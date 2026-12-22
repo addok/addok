@@ -53,6 +53,14 @@ def yielder(func):
     return wrapper
 
 
+def is_latitude(value):
+    return -90 <= value < 90  # python-geohash refuses 90.
+
+
+def is_longitude(value):
+    return -180 <= value <= 180
+
+
 def haversine_distance(point1, point2):
     """
     Calculate the great circle distance between two points
