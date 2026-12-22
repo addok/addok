@@ -3,7 +3,7 @@ import redis
 
 from addok.config import config
 from addok.db import DB
-from addok.ds import get_document
+from addok.ds import DS, get_document
 
 from . import cells, iter_pipe, keys, yielder
 
@@ -56,17 +56,30 @@ def deindex_token(key, token):
 
 def index_documents(docs):
     pipe = DB.pipeline(transaction=False)
+    accepted = {}  # Last accepted version in this batch, None if deleted.
+    refused = {}  # Version to keep if there is none in the batch.
     for doc in docs:
         if not doc:
             continue
-        if doc.get("_action") in ["delete", "update"]:
-            key = keys.document_key(doc[config.ID_FIELD]).encode()
-            known_doc = get_document(key)
-            if known_doc:
-                deindex_document(known_doc)
-        if doc.get("_action") in ["index", "update", None]:
-            index_document(pipe, doc)
+        key = keys.document_key(doc[config.ID_FIELD])
+        action = doc.get("_action")
+        to_index = action in ["index", "update", None]
+        if to_index and not index_document(pipe, doc):
+            refused.setdefault(key, get_document(key.encode()))
+        elif to_index or action == "delete":
+            if action in ["delete", "update"]:
+                known_doc = get_document(key.encode())
+                if known_doc:
+                    deindex_document(known_doc)
+            accepted[key] = doc if to_index else None
         yield doc
+    # The store has been given the refused versions too: put back the right one.
+    for key, previous in refused.items():
+        kept = accepted.get(key, previous)
+        if kept:
+            DS.upsert((key, config.DOCUMENT_SERIALIZER.dumps(kept)))
+        else:
+            DS.remove(key)
     try:
         pipe.execute()
     except redis.RedisError as e:
@@ -75,14 +88,19 @@ def index_documents(docs):
 
 
 def index_document(pipe, doc, **kwargs):
+    """Return False, and add nothing to the pipe, if an indexer refuses the
+    document."""
     key = keys.document_key(doc[config.ID_FIELD])
     tokens = {}
+    already_queued = len(pipe)
     for indexer in config.INDEXERS:
         try:
             indexer.index(pipe, key, doc, tokens, **kwargs)
         except ValueError as e:
             print(e)
-            return  # Do not index.
+            del pipe.command_stack[already_queued:]
+            return False
+    return True
 
 
 def deindex_document(doc, **kwargs):
@@ -104,7 +122,20 @@ def geohash_keys(points):
     return found
 
 
+def check_coordinates(point):
+    lat, lon = point.get("lat"), point.get("lon")
+    try:
+        # A latitude of 90 has no geohash.
+        valid = -90 <= float(lat) < 90 and -180 <= float(lon) <= 180
+    except (TypeError, ValueError):
+        valid = False
+    if not valid:
+        raise ValueError(f"Invalid coordinates: lat={lat!r}, lon={lon!r}")
+
+
 def index_geohash(pipe, key, points):
+    for point in points:
+        check_coordinates(point)
     for geok in geohash_keys(points):
         pipe.sadd(geok, key)
 

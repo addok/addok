@@ -1,5 +1,7 @@
 import json
 
+import pytest
+
 from addok import ds
 from addok.autocomplete import create_edge_ngrams, index_edge_ngrams
 from addok.batch import process_documents
@@ -166,6 +168,92 @@ def test_deindex_document_should_not_affect_other_docs():
     assert b"d|yyyy2" in DB.smembers("f|type|housenumber")
     assert len(DB.keys()) == 22
     assert len(ds._DB.keys()) == 1
+
+
+@pytest.mark.parametrize("wrong", [{"lat": ""}, {"name": None}, {"city": [["Paris"]]}], ids=str)
+def test_refused_document_leaves_nothing(wrong):
+    # Refused by the last indexer (lat) or one in the middle.
+    refused = {**json.loads(json.dumps(DOC)), "_id": "refused", **wrong}
+    process_documents(json.dumps(refused))
+    assert DB.keys() == []
+    assert ds._DB.keys() == []
+
+
+def test_refused_document_does_not_prevent_from_indexing_the_others():
+    index_document(DOC.copy())
+    expected = {key: DB.type(key) for key in DB.keys()}
+    DB.flushdb()
+    ds._DB.flushdb()
+    refused = {**json.loads(json.dumps(DOC)), "_id": "refused", "lat": ""}
+    other = json.dumps({**DOC, "_id": "zzzz"})
+    process_documents(json.dumps(DOC), json.dumps(refused), other)
+    assert {key: DB.type(key) for key in DB.keys()} == expected
+    assert DB.smembers("g|u09dgm7") == {b"d|yyyy", b"d|zzzz"}
+    assert set(ds._DB.keys()) == {b"d|yyyy", b"d|zzzz"}
+
+
+@pytest.mark.parametrize(
+    "wrong",
+    [{"lat": None}, {"lat": "abc"}, {"lat": 200}, {"lon": 500}, {"lon": "nan"}],
+    ids=str,
+)
+@pytest.mark.parametrize("on_housenumber", [False, True])
+def test_document_with_invalid_coordinates_is_refused(wrong, on_housenumber, capsys):
+    refused = {**json.loads(json.dumps(DOC)), "_id": "refused"}
+    (refused["housenumbers"]["1"] if on_housenumber else refused).update(wrong)
+    process_documents(json.dumps(refused), json.dumps(DOC))
+    assert capsys.readouterr().out
+    assert set(ds._DB.keys()) == {b"d|yyyy"}
+    assert DB.smembers("f|type|street") == {b"d|yyyy"}
+
+
+def test_document_without_coordinates_is_refused():
+    refused = json.loads(json.dumps(DOC))
+    del refused["lat"]
+    process_documents(json.dumps(refused))
+    assert DB.keys() == []
+    assert ds._DB.keys() == []
+
+
+def snapshot():
+    """Everything in the index and in the store."""
+    read = {b"set": DB.smembers, b"zset": lambda key: DB.zrange(key, 0, -1, True)}
+    index = {key: read[DB.type(key)](key) for key in DB.keys()}
+    documents = {key: ds.get_document(key) for key in ds._DB.keys()}
+    return index, documents
+
+
+OLD = {**DOC, "name": "rue des Roses"}
+NEW = {**DOC, "name": "rue des Tulipes"}
+REFUSED = {**DOC, "name": "rue des Orties", "lat": ""}
+UPDATE = {"_action": "update"}
+DELETE = {"_id": DOC["_id"], "_action": "delete"}
+
+
+@pytest.mark.parametrize(
+    "batches, same_as",
+    [
+        ([[REFUSED]], []),
+        ([[REFUSED, NEW]], [[NEW]]),
+        ([[NEW, REFUSED]], [[NEW]]),
+        ([[OLD], [REFUSED]], [[OLD]]),
+        ([[OLD], [{**REFUSED, **UPDATE}]], [[OLD]]),
+        ([[OLD], [{**NEW, **UPDATE}, REFUSED]], [[OLD], [{**NEW, **UPDATE}]]),
+        ([[OLD], [REFUSED, {**NEW, **UPDATE}]], [[OLD], [{**NEW, **UPDATE}]]),
+        ([[OLD], [DELETE, REFUSED]], []),
+        ([[OLD], [REFUSED, DELETE]], []),
+    ],
+)
+def test_refused_version_leaves_the_index_as_it_was(batches, same_as):
+    def import_(batches):
+        for batch in batches:
+            process_documents(*[json.dumps(doc) for doc in batch])
+        return snapshot()
+
+    result = import_(batches)
+    DB.flushdb()
+    ds._DB.flushdb()
+    assert result == import_(same_as)
 
 
 def test_allow_list_values():
