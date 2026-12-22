@@ -7,7 +7,7 @@ import geohash
 from .config import config
 from .db import DB
 from .ds import get_document, get_documents
-from .helpers import cells, haversine_distance, keys as dbkeys, scripts
+from .helpers import haversine_distance, keys as dbkeys, scripts
 from .helpers.nearest import Nearest
 from .helpers.text import ascii
 
@@ -436,7 +436,8 @@ class Search(BaseHelper):
 
 
 class Reverse(BaseHelper):
-    def __call__(self, lat, lon, limit=1, **filters):
+    def __call__(self, lat, lon, limit=1, max_distance=None, **filters):
+        """max_distance is in meters."""
         self.lat = lat
         self.lon = lon
         self.results = []
@@ -446,7 +447,9 @@ class Reverse(BaseHelper):
         # Build filter keys with normalized multi-value support
         self.filters = self._build_filters(filters)
         self.debug('Filters: %s', [f'{k}={v}' for k, v in filters.items()])
-        nearest = Nearest(lat, lon, self.filters, self.get_points, cells.reach())
+        if max_distance is None:
+            max_distance = config.REVERSE_MAX_DISTANCE
+        nearest = Nearest(lat, lon, self.filters, self.get_points, max_distance / 1000)
         for doc, housenumber in nearest:
             self.add_result(doc, housenumber)
             if len(self.results) >= self.wanted:
@@ -505,6 +508,6 @@ def search(
     return helper(query, lat=lat, lon=lon, **filters)
 
 
-def reverse(lat, lon, limit=1, verbose=False, **filters):
+def reverse(lat, lon, limit=1, verbose=False, max_distance=None, **filters):
     helper = Reverse(verbose=verbose)
-    return helper(lat, lon, limit, **filters)
+    return helper(lat, lon, limit, max_distance, **filters)

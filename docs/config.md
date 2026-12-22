@@ -394,6 +394,13 @@ Additional processors that are run only at query time. By default, only
         'addok.helpers.text.check_query_length',
     )
 
+#### REVERSE_MAX_DISTANCE (int)
+Distance, in meters, beyond which `/reverse/` returns nothing, unless the
+request gives its own `max_distance`. The widest of `GEOHASH_COARSE_PRECISIONS`
+sets the highest value allowed: 19533 with 4, 4883 with 5.
+
+    REVERSE_MAX_DISTANCE = 10000
+
 #### RESULTS_COLLECTORS_PYPATHS (iterable of Python paths)
 Addok will try each of those in the given order for searching matching results.
 

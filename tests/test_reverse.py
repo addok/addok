@@ -5,7 +5,7 @@ import pytest
 from addok.core import reverse
 from addok.db import DB
 from addok.ds import DS
-from addok.helpers import cells, haversine_distance, nearest
+from addok.helpers import haversine_distance, nearest
 from addok.helpers.results import score_by_importance
 
 
@@ -208,6 +208,15 @@ def test_reverse_looks_for_the_nearest_farther_and_farther(factory):
     assert names(reverse(lat=48.24, lon=5.235)) == [("near", None)]
 
 
+def test_reverse_returns_nothing_beyond_the_maximum_distance(factory, config):
+    factory(name="far", lat=48.29, lon=5.235)  # 5.6 km away.
+    assert not reverse(lat=48.24, lon=5.235, max_distance=5000)
+    assert reverse(lat=48.24, lon=5.235, max_distance=6000)
+    config.REVERSE_MAX_DISTANCE = 5000
+    assert not reverse(lat=48.24, lon=5.235)
+    assert reverse(lat=48.24, lon=5.235, max_distance=6000)
+
+
 def test_reverse_does_not_load_a_whole_town_to_find_its_nearest_street(
     factory, monkeypatch
 ):
@@ -289,7 +298,7 @@ def test_reverse_works_across_the_180th_meridian(factory):
 def test_reverse_reads_more_cells_far_from_the_equator(factory):
     # 19 km east: five cells of precision 4 away, instead of one in France.
     factory(name="far", lat=84, lon=1.6346)
-    assert names(reverse(lat=84, lon=0)) == [("far", None)]
+    assert names(reverse(lat=84, lon=0, max_distance=19500)) == [("far", None)]
 
 
 def test_reverse_works_on_an_index_without_coarse_cells(factory):
@@ -327,7 +336,7 @@ def test_reverse_is_the_same_as_reading_everything(factory, config, coarse):
         doc = factory(name=str(i), type=type_, housenumbers=numbers, **around(spread))
         points.append((doc, type_, numbers))
 
-    def expected(center, type_, limit):
+    def expected(center, type_, limit, max_distance):
         def distance(point):
             return haversine_distance((point["lat"], point["lon"]), center)
 
@@ -341,13 +350,13 @@ def test_reverse_is_the_same_as_reading_everything(factory, config, coarse):
                 if not own or away < min(own)[0]:
                     own.append((away, doc["name"], None))
             found.extend(own)
-        found = sorted(f for f in found if f[0] <= cells.reach())[:limit]
+        found = sorted(f for f in found if f[0] * 1000 <= max_distance)[:limit]
         return [(name, number) for _, name, number in found]
 
     for _ in range(60):
         lat, lon = around(rng.choice([0.002, 0.05, 0.3])).values()
         for type_ in (None, "housenumber", "street", "locality"):
-            limit = rng.choice([1, 5, 40])
+            limit, max_distance = rng.choice([1, 5, 40]), rng.choice([300, 5000, 19000])
             filters = {"type": type_} if type_ else {}
-            results = reverse(lat, lon, limit, **filters)
-            assert names(results) == expected((lat, lon), type_, limit)
+            results = reverse(lat, lon, limit, max_distance=max_distance, **filters)
+            assert names(results) == expected((lat, lon), type_, limit, max_distance)

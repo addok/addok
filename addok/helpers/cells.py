@@ -39,6 +39,16 @@ def check_precisions():
             )
 
 
+@config.on_load
+def check_reverse_max_distance():
+    widest = int(reach() * 1000)
+    if not 1 <= config.REVERSE_MAX_DISTANCE <= widest:
+        raise ValueError(
+            f"REVERSE_MAX_DISTANCE: {config.REVERSE_MAX_DISTANCE} is not between 1 "
+            f"and {widest}, as far as the widest of GEOHASH_COARSE_PRECISIONS allows"
+        )
+
+
 def precisions():
     """Indexed precisions, finest first."""
     return [config.GEOHASH_PRECISION, *config.GEOHASH_COARSE_PRECISIONS]

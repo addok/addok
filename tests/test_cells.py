@@ -36,6 +36,16 @@ def test_wrong_precisions_are_refused(config, value):
 
 
 @pytest.mark.parametrize(
+    "coarse, value", [([6, 5, 4], 19534), ([6, 5], 10000), ([6], 0)]
+)
+def test_reverse_max_distance_out_of_reach_is_refused(config, coarse, value):
+    config.GEOHASH_COARSE_PRECISIONS = coarse
+    config.REVERSE_MAX_DISTANCE = value
+    with pytest.raises(ValueError, match="REVERSE_MAX_DISTANCE"):
+        cells.check_reverse_max_distance()
+
+
+@pytest.mark.parametrize(
     "coarse, expected", [([6, 5, 4], 19533), ([6, 5], 4883), ([], 457)]
 )
 def test_reach_depends_on_the_widest_cells(config, coarse, expected):

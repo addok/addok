@@ -315,6 +315,30 @@ def test_reverse_should_refuse_a_limit_out_of_range(client, limit):
         "title": "Invalid parameter",
     }
 
+
+def test_reverse_can_be_limited_in_distance(client, factory):
+    factory(name="rue des avions", lat=44.01, lon=4)  # 1.1 km away.
+    query = {"lat": "44", "lon": "4"}
+    resp = client.get("/reverse", query_string=query)
+    assert len(resp.json["features"]) == 1
+    assert resp.json["features"][0]["properties"]["distance"] == 1111
+    resp = client.get("/reverse", query_string={**query, "max_distance": "1000"})
+    assert resp.status_code == 200
+    assert resp.json["features"] == []
+
+
+@pytest.mark.parametrize("max_distance", ["0", "-1", "19534"])
+def test_reverse_should_refuse_a_distance_out_of_range(client, max_distance):
+    query = {"lat": "44", "lon": "4", "max_distance": max_distance}
+    resp = client.get("/reverse", query_string=query)
+    assert resp.status_code == 400
+    assert resp.json == {
+        "description": 'The "max_distance" parameter is invalid. '
+        "out of range (1..19533)",
+        "title": "Invalid parameter",
+    }
+
+
 def test_health_should_return_ok(client):
     resp = client.get("/health")
     assert resp.status_code == 200

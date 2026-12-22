@@ -9,6 +9,7 @@ import falcon
 from addok.config import config
 from addok.core import reverse, search
 from addok.db import DB
+from addok.helpers import cells
 from addok.helpers.text import EntityTooLarge
 
 notfound_logger = None
@@ -219,8 +220,14 @@ class Reverse(View):
         limit = req.get_param_as_int("limit", default=1)
         if limit < 1 or limit > 100:
             raise falcon.HTTPInvalidParam("out of range (1..100)", "limit")
+        max_distance = req.get_param_as_int("max_distance")
+        reach = int(cells.reach() * 1000)
+        if max_distance is not None and not 1 <= max_distance <= reach:
+            raise falcon.HTTPInvalidParam(f"out of range (1..{reach})", "max_distance")
         filters = self.match_filters(req)
-        results = reverse(lat=lat, lon=lon, limit=limit, **filters)
+        results = reverse(
+            lat=lat, lon=lon, limit=limit, max_distance=max_distance, **filters
+        )
         self.render(req, resp, results, filters=filters, limit=limit)
 
 
