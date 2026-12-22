@@ -1998,3 +1998,503 @@
 {"category": "reverse-type", "reverse": {"lat": 44.23441, "lon": 0.33929, "type": "street"}}
 {"category": "reverse-type", "reverse": {"lat": 48.107945, "lon": 5.351356, "type": "locality"}}
 {"category": "reverse-type", "reverse": {"lat": 49.204871, "lon": 1.167418, "type": "locality"}}
+{"category": "reverse-far", "reverse": {"lat": 43.232084, "lon": 1.243147}}
+{"category": "reverse-far", "reverse": {"lat": 48.398185, "lon": -1.154399}}
+{"category": "reverse-far", "reverse": {"lat": 44.418946, "lon": 6.066532}}
+{"category": "reverse-far", "reverse": {"lat": 42.740416, "lon": 0.566848, "type": "housenumber"}}
+{"category": "reverse-far", "reverse": {"lat": 43.405937, "lon": 4.962284, "type": "street"}}
+{"category": "reverse-far", "reverse": {"lat": 49.654713, "lon": 3.959568, "type": "locality"}}
+{"category": "reverse-far", "reverse": {"lat": 47.590462, "lon": 4.308419}}
+{"category": "reverse-far", "reverse": {"lat": 48.000042, "lon": 5.783284}}
+{"category": "reverse-far", "reverse": {"lat": 49.086971, "lon": 3.732339}}
+{"category": "reverse-far", "reverse": {"lat": 44.6475, "lon": 5.94362, "type": "housenumber"}}
+{"category": "reverse-far", "reverse": {"lat": 49.447557, "lon": 3.939738, "type": "street"}}
+{"category": "reverse-far", "reverse": {"lat": 48.164339, "lon": 1.683268, "type": "locality"}}
+{"category": "reverse-far", "reverse": {"lat": 48.32482, "lon": 4.77336}}
+{"category": "reverse-far", "reverse": {"lat": 44.591533, "lon": 3.889182}}
+{"category": "reverse-far", "reverse": {"lat": 43.907154, "lon": 7.199064}}
+{"category": "reverse-far", "reverse": {"lat": 47.47642, "lon": 6.607135, "type": "housenumber"}}
+{"category": "reverse-far", "reverse": {"lat": 45.137243, "lon": -0.083868, "type": "street"}}
+{"category": "reverse-far", "reverse": {"lat": 50.359513, "lon": 2.181782, "type": "locality"}}
+{"category": "reverse-far", "reverse": {"lat": 48.031945, "lon": 5.696589}}
+{"category": "reverse-far", "reverse": {"lat": 47.356817, "lon": 5.316873}}
+{"category": "reverse-far", "reverse": {"lat": 43.303884, "lon": -1.296087}}
+{"category": "reverse-far", "reverse": {"lat": 48.568964, "lon": 6.818231, "type": "housenumber"}}
+{"category": "reverse-far", "reverse": {"lat": 43.396005, "lon": 2.964521, "type": "street"}}
+{"category": "reverse-far", "reverse": {"lat": 48.318666, "lon": 1.511411, "type": "locality"}}
+{"category": "reverse-far", "reverse": {"lat": 48.704706, "lon": 3.602897}}
+{"category": "reverse-far", "reverse": {"lat": 47.024809, "lon": 6.003403}}
+{"category": "reverse-far", "reverse": {"lat": 44.671488, "lon": 2.940936}}
+{"category": "reverse-far", "reverse": {"lat": 48.29859, "lon": 3.826187, "type": "housenumber"}}
+{"category": "reverse-far", "reverse": {"lat": 5.046313, "lon": -54.416318, "type": "street"}}
+{"category": "reverse-far", "reverse": {"lat": 48.181289, "lon": 1.595067, "type": "locality"}}
+{"category": "reverse-far", "reverse": {"lat": 49.18794, "lon": -0.534128}}
+{"category": "reverse-far", "reverse": {"lat": 46.607839, "lon": 6.097336}}
+{"category": "reverse-far", "reverse": {"lat": 43.113716, "lon": 3.136675}}
+{"category": "reverse-far", "reverse": {"lat": 47.088754, "lon": -1.186787, "type": "housenumber"}}
+{"category": "reverse-far", "reverse": {"lat": 47.129754, "lon": 3.658341, "type": "street"}}
+{"category": "reverse-far", "reverse": {"lat": 49.014358, "lon": 6.007673, "type": "locality"}}
+{"category": "reverse-far", "reverse": {"lat": 49.035401, "lon": -0.108395}}
+{"category": "reverse-far", "reverse": {"lat": 47.855893, "lon": 5.109034}}
+{"category": "reverse-far", "reverse": {"lat": 47.110426, "lon": 5.614022}}
+{"category": "reverse-far", "reverse": {"lat": 48.82684, "lon": 7.190022, "type": "housenumber"}}
+{"category": "reverse-far", "reverse": {"lat": 50.029706, "lon": 1.881638, "type": "street"}}
+{"category": "reverse-far", "reverse": {"lat": 47.084512, "lon": 3.383105, "type": "locality"}}
+{"category": "reverse-far", "reverse": {"lat": 48.592969, "lon": 7.531221}}
+{"category": "reverse-far", "reverse": {"lat": 48.668087, "lon": 4.75364}}
+{"category": "reverse-far", "reverse": {"lat": 49.254001, "lon": -0.258359}}
+{"category": "reverse-far", "reverse": {"lat": 48.418955, "lon": 4.302506, "type": "housenumber"}}
+{"category": "reverse-far", "reverse": {"lat": 43.990863, "lon": 3.373497, "type": "street"}}
+{"category": "reverse-far", "reverse": {"lat": 45.308577, "lon": 3.972789, "type": "locality"}}
+{"category": "reverse-far", "reverse": {"lat": 44.237557, "lon": -0.313156}}
+{"category": "reverse-far", "reverse": {"lat": 43.449306, "lon": -0.363349}}
+{"category": "reverse-far", "reverse": {"lat": 50.641092, "lon": 2.026243}}
+{"category": "reverse-far", "reverse": {"lat": 48.854767, "lon": 4.785659, "type": "housenumber"}}
+{"category": "reverse-far", "reverse": {"lat": 50.377601, "lon": 1.875153, "type": "street"}}
+{"category": "reverse-far", "reverse": {"lat": 43.999556, "lon": 5.213542, "type": "locality"}}
+{"category": "reverse-far", "reverse": {"lat": 43.434705, "lon": 6.59461}}
+{"category": "reverse-far", "reverse": {"lat": 46.186443, "lon": 0.001209}}
+{"category": "reverse-far", "reverse": {"lat": 43.242489, "lon": 6.696162}}
+{"category": "reverse-far", "reverse": {"lat": 49.047493, "lon": 2.606679, "type": "housenumber"}}
+{"category": "reverse-far", "reverse": {"lat": 44.001201, "lon": 6.416257, "type": "street"}}
+{"category": "reverse-far", "reverse": {"lat": 42.974502, "lon": 1.083196, "type": "locality"}}
+{"category": "reverse-far", "reverse": {"lat": 47.331419, "lon": 3.462878}}
+{"category": "reverse-far", "reverse": {"lat": 49.139696, "lon": 4.758215}}
+{"category": "reverse-far", "reverse": {"lat": 44.858679, "lon": -0.834635}}
+{"category": "reverse-far", "reverse": {"lat": 48.232291, "lon": 4.830621, "type": "housenumber"}}
+{"category": "reverse-far", "reverse": {"lat": 49.587109, "lon": 2.751752, "type": "street"}}
+{"category": "reverse-far", "reverse": {"lat": 45.082389, "lon": -1.020941, "type": "locality"}}
+{"category": "reverse-far", "reverse": {"lat": 48.04749, "lon": 4.077633}}
+{"category": "reverse-far", "reverse": {"lat": 42.986581, "lon": 2.967004}}
+{"category": "reverse-far", "reverse": {"lat": 49.49461, "lon": 2.697666}}
+{"category": "reverse-far", "reverse": {"lat": 50.091379, "lon": 1.952233, "type": "housenumber"}}
+{"category": "reverse-far", "reverse": {"lat": 48.766818, "lon": 3.328068, "type": "street"}}
+{"category": "reverse-far", "reverse": {"lat": 47.93357, "lon": 4.005709, "type": "locality"}}
+{"category": "reverse-far", "reverse": {"lat": 47.554539, "lon": 2.505599}}
+{"category": "reverse-far", "reverse": {"lat": 48.195528, "lon": 6.542891}}
+{"category": "reverse-far", "reverse": {"lat": 49.111045, "lon": 5.13329}}
+{"category": "reverse-far", "reverse": {"lat": 49.603355, "lon": 2.169632, "type": "housenumber"}}
+{"category": "reverse-far", "reverse": {"lat": 47.33533, "lon": 2.102644, "type": "street"}}
+{"category": "reverse-far", "reverse": {"lat": 46.352221, "lon": 0.746529, "type": "locality"}}
+{"category": "reverse-far", "reverse": {"lat": 46.534752, "lon": 2.064494}}
+{"category": "reverse-far", "reverse": {"lat": 44.667193, "lon": 5.885655}}
+{"category": "reverse-far", "reverse": {"lat": 42.437018, "lon": 2.459194}}
+{"category": "reverse-far", "reverse": {"lat": 46.387127, "lon": 1.486424, "type": "housenumber"}}
+{"category": "reverse-far", "reverse": {"lat": 48.16206, "lon": 1.627368, "type": "street"}}
+{"category": "reverse-far", "reverse": {"lat": 47.630602, "lon": 4.885467, "type": "locality"}}
+{"category": "reverse-far", "reverse": {"lat": 48.45358, "lon": 2.214681}}
+{"category": "reverse-far", "reverse": {"lat": 46.132296, "lon": 0.692121}}
+{"category": "reverse-far", "reverse": {"lat": 47.102007, "lon": 5.670522}}
+{"category": "reverse-far", "reverse": {"lat": 45.451664, "lon": 6.881818, "type": "housenumber"}}
+{"category": "reverse-far", "reverse": {"lat": 49.010334, "lon": 5.57792, "type": "street"}}
+{"category": "reverse-far", "reverse": {"lat": 49.56218, "lon": 2.804067, "type": "locality"}}
+{"category": "reverse-far", "reverse": {"lat": 42.857439, "lon": -0.706529}}
+{"category": "reverse-far", "reverse": {"lat": 49.04858, "lon": 5.007874}}
+{"category": "reverse-far", "reverse": {"lat": 45.839281, "lon": 2.9642}}
+{"category": "reverse-far", "reverse": {"lat": 42.817488, "lon": 9.290372, "type": "housenumber"}}
+{"category": "reverse-far", "reverse": {"lat": 42.503199, "lon": 9.222748, "type": "street"}}
+{"category": "reverse-far", "reverse": {"lat": 42.469339, "lon": 2.414137, "type": "locality"}}
+{"category": "reverse-far", "reverse": {"lat": 45.485979, "lon": 6.76877}}
+{"category": "reverse-far", "reverse": {"lat": 49.229004, "lon": 4.30506}}
+{"category": "reverse-far", "reverse": {"lat": 48.795897, "lon": 4.146525}}
+{"category": "reverse-far", "reverse": {"lat": 48.698931, "lon": -2.37286, "type": "housenumber"}}
+{"category": "reverse-far", "reverse": {"lat": 50.048315, "lon": 1.253021, "type": "street"}}
+{"category": "reverse-far", "reverse": {"lat": 44.429866, "lon": 6.4763, "type": "locality"}}
+{"category": "reverse-far", "reverse": {"lat": 42.890878, "lon": 0.251744}}
+{"category": "reverse-far", "reverse": {"lat": 50.290049, "lon": 1.505044}}
+{"category": "reverse-far", "reverse": {"lat": 42.329583, "lon": 9.110334}}
+{"category": "reverse-far", "reverse": {"lat": 44.475757, "lon": -0.951182, "type": "housenumber"}}
+{"category": "reverse-far", "reverse": {"lat": 46.432601, "lon": 6.505193, "type": "street"}}
+{"category": "reverse-far", "reverse": {"lat": 49.817947, "lon": 4.911196, "type": "locality"}}
+{"category": "reverse-far", "reverse": {"lat": 43.690924, "lon": 7.384799}}
+{"category": "reverse-far", "reverse": {"lat": 42.9307, "lon": 0.10613}}
+{"category": "reverse-far", "reverse": {"lat": 47.653742, "lon": 7.599428}}
+{"category": "reverse-far", "reverse": {"lat": 50.571951, "lon": 3.332054, "type": "housenumber"}}
+{"category": "reverse-far", "reverse": {"lat": 43.888363, "lon": -1.411569, "type": "street"}}
+{"category": "reverse-far", "reverse": {"lat": 44.135561, "lon": 6.678335, "type": "locality"}}
+{"category": "reverse-far", "reverse": {"lat": 44.218922, "lon": 5.74735}}
+{"category": "reverse-far", "reverse": {"lat": 49.155245, "lon": 7.274974}}
+{"category": "reverse-far", "reverse": {"lat": 42.814371, "lon": 0.707039}}
+{"category": "reverse-far", "reverse": {"lat": 44.247781, "lon": -0.386747, "type": "housenumber"}}
+{"category": "reverse-far", "reverse": {"lat": 50.158567, "lon": 4.178337, "type": "street"}}
+{"category": "reverse-far", "reverse": {"lat": 43.889584, "lon": 4.31266, "type": "locality"}}
+{"category": "reverse-far", "reverse": {"lat": 5.653273, "lon": -53.809624}}
+{"category": "reverse-far", "reverse": {"lat": 43.087771, "lon": 6.198611}}
+{"category": "reverse-far", "reverse": {"lat": 2.842983, "lon": -52.721492}}
+{"category": "reverse-far", "reverse": {"lat": 48.363359, "lon": -4.985663, "type": "housenumber"}}
+{"category": "reverse-far", "reverse": {"lat": 44.654924, "lon": 5.649571, "type": "street"}}
+{"category": "reverse-far", "reverse": {"lat": 48.413435, "lon": 5.628296, "type": "locality"}}
+{"category": "reverse-far", "reverse": {"lat": 47.990814, "lon": 4.441563}}
+{"category": "reverse-far", "reverse": {"lat": 44.665413, "lon": 6.970166}}
+{"category": "reverse-far", "reverse": {"lat": 42.314724, "lon": 9.60379}}
+{"category": "reverse-far", "reverse": {"lat": 44.753003, "lon": 6.658037, "type": "housenumber"}}
+{"category": "reverse-far", "reverse": {"lat": 44.828822, "lon": -1.030384, "type": "street"}}
+{"category": "reverse-far", "reverse": {"lat": 48.056788, "lon": -4.766431, "type": "locality"}}
+{"category": "reverse-far", "reverse": {"lat": 48.370929, "lon": -4.999196}}
+{"category": "reverse-far", "reverse": {"lat": 47.678712, "lon": -3.520042}}
+{"category": "reverse-far", "reverse": {"lat": 45.487526, "lon": -1.187514}}
+{"category": "reverse-far", "reverse": {"lat": 42.764882, "lon": -0.52856, "type": "housenumber"}}
+{"category": "reverse-far", "reverse": {"lat": 49.743165, "lon": 0.193612, "type": "street"}}
+{"category": "reverse-far", "reverse": {"lat": 44.023852, "lon": 6.884023, "type": "locality"}}
+{"category": "reverse-far", "reverse": {"lat": 5.731076, "lon": -53.83743}}
+{"category": "reverse-far", "reverse": {"lat": 46.942408, "lon": 6.516937}}
+{"category": "reverse-far", "reverse": {"lat": 49.556949, "lon": 5.890058}}
+{"category": "reverse-far", "reverse": {"lat": 42.701705, "lon": 1.132798, "type": "housenumber"}}
+{"category": "reverse-far", "reverse": {"lat": 48.811311, "lon": -1.664684, "type": "street"}}
+{"category": "reverse-far", "reverse": {"lat": 46.961683, "lon": 6.650827, "type": "locality"}}
+{"category": "reverse-far", "reverse": {"lat": 48.598986, "lon": -2.755639}}
+{"category": "reverse-far", "reverse": {"lat": 42.468557, "lon": 1.820436}}
+{"category": "reverse-far", "reverse": {"lat": 43.608401, "lon": 2.923307}}
+{"category": "reverse-far", "reverse": {"lat": 47.747873, "lon": 7.554335, "type": "housenumber"}}
+{"category": "reverse-far", "reverse": {"lat": 47.296999, "lon": -2.884983, "type": "street"}}
+{"category": "reverse-far", "reverse": {"lat": 44.147498, "lon": 7.215955, "type": "locality"}}
+{"category": "reverse-far", "reverse": {"lat": 48.9197, "lon": -3.37096}}
+{"category": "reverse-far", "reverse": {"lat": 47.475318, "lon": 7.60126}}
+{"category": "reverse-far", "reverse": {"lat": 46.61127, "lon": -2.354483}}
+{"category": "reverse-far", "reverse": {"lat": 49.430075, "lon": -0.557801, "type": "housenumber"}}
+{"category": "reverse-far", "reverse": {"lat": 48.918148, "lon": -2.877668, "type": "street"}}
+{"category": "reverse-far", "reverse": {"lat": 48.657541, "lon": -2.699696, "type": "locality"}}
+{"category": "reverse-far", "reverse": {"lat": 49.371218, "lon": -1.941341}}
+{"category": "reverse-far", "reverse": {"lat": 44.562504, "lon": -1.370696}}
+{"category": "reverse-far", "reverse": {"lat": 49.563591, "lon": -1.940745}}
+{"category": "reverse-far", "reverse": {"lat": 46.685209, "lon": -2.066472, "type": "housenumber"}}
+{"category": "reverse-far", "reverse": {"lat": 46.013304, "lon": -1.49791, "type": "street"}}
+{"category": "reverse-far", "reverse": {"lat": 49.133181, "lon": 7.784891, "type": "locality"}}
+{"category": "reverse-far", "reverse": {"lat": 47.719277, "lon": -4.089957}}
+{"category": "reverse-far", "reverse": {"lat": 4.518062, "lon": -51.956622}}
+{"category": "reverse-far", "reverse": {"lat": 43.488823, "lon": 4.504544}}
+{"category": "reverse-far", "reverse": {"lat": 48.734437, "lon": -1.671197, "type": "housenumber"}}
+{"category": "reverse-far", "reverse": {"lat": 43.440508, "lon": 3.895058, "type": "street"}}
+{"category": "reverse-far", "reverse": {"lat": 4.35584, "lon": -52.193428, "type": "locality"}}
+{"category": "reverse-far", "reverse": {"lat": 42.016706, "lon": 9.533559}}
+{"category": "reverse-far", "reverse": {"lat": 42.900129, "lon": -1.032531}}
+{"category": "reverse-far", "reverse": {"lat": 42.807729, "lon": -0.26729}}
+{"category": "reverse-far", "reverse": {"lat": 48.667866, "lon": -1.646254, "type": "housenumber"}}
+{"category": "reverse-far", "reverse": {"lat": 49.029115, "lon": 8.165819, "type": "street"}}
+{"category": "reverse-far", "reverse": {"lat": 46.469964, "lon": 6.221184, "type": "locality"}}
+{"category": "reverse-far", "reverse": {"lat": 42.900321, "lon": 6.16251}}
+{"category": "reverse-far", "reverse": {"lat": 50.885102, "lon": 2.69219}}
+{"category": "reverse-far", "reverse": {"lat": 51.051154, "lon": 2.071094}}
+{"category": "reverse-far", "reverse": {"lat": 46.815964, "lon": -2.419763, "type": "housenumber"}}
+{"category": "reverse-far", "reverse": {"lat": 5.591252, "lon": -54.048107, "type": "street"}}
+{"category": "reverse-far", "reverse": {"lat": 43.144217, "lon": 5.461167, "type": "locality"}}
+{"category": "reverse-far", "reverse": {"lat": 42.385576, "lon": 9.627726}}
+{"category": "reverse-far", "reverse": {"lat": 41.686095, "lon": 9.506913}}
+{"category": "reverse-far", "reverse": {"lat": 46.103081, "lon": -1.417131}}
+{"category": "reverse-far", "reverse": {"lat": 4.935454, "lon": -53.12644, "type": "housenumber"}}
+{"category": "reverse-far", "reverse": {"lat": 47.711181, "lon": -3.750058, "type": "street"}}
+{"category": "reverse-far", "reverse": {"lat": 49.632255, "lon": 5.771288, "type": "locality"}}
+{"category": "reverse-far", "reverse": {"lat": 49.929119, "lon": 4.96921}}
+{"category": "reverse-far", "reverse": {"lat": 46.482104, "lon": 6.781904}}
+{"category": "reverse-far", "reverse": {"lat": 42.532668, "lon": 3.232397}}
+{"category": "reverse-far", "reverse": {"lat": 4.979315, "lon": -54.376297, "type": "housenumber"}}
+{"category": "reverse-far", "reverse": {"lat": 45.873248, "lon": -1.407474, "type": "street"}}
+{"category": "reverse-far", "reverse": {"lat": 47.835757, "lon": -4.464272, "type": "locality"}}
+{"category": "reverse-far", "reverse": {"lat": 4.199967, "lon": -52.773702}}
+{"category": "reverse-far", "reverse": {"lat": 42.623442, "lon": 3.143998}}
+{"category": "reverse-far", "reverse": {"lat": 48.754112, "lon": -4.338711}}
+{"category": "reverse-far", "reverse": {"lat": 42.799059, "lon": 3.136099, "type": "housenumber"}}
+{"category": "reverse-far", "reverse": {"lat": 43.379984, "lon": -1.905264, "type": "street"}}
+{"category": "reverse-far", "reverse": {"lat": 49.052005, "lon": 8.132067, "type": "locality"}}
+{"category": "reverse-far", "reverse": {"lat": 48.249247, "lon": -4.764831}}
+{"category": "reverse-far", "reverse": {"lat": 45.693533, "lon": -1.306804}}
+{"category": "reverse-far", "reverse": {"lat": 44.152086, "lon": 7.35105}}
+{"category": "reverse-far", "reverse": {"lat": 47.745052, "lon": -3.8876, "type": "housenumber"}}
+{"category": "reverse-far", "reverse": {"lat": 4.790094, "lon": -53.359821, "type": "street"}}
+{"category": "reverse-far", "reverse": {"lat": 47.966299, "lon": -4.750007, "type": "locality"}}
+{"category": "reverse-far", "reverse": {"lat": 47.71633, "lon": -4.369973}}
+{"category": "reverse-far", "reverse": {"lat": 44.826615, "lon": 7.043289}}
+{"category": "reverse-far", "reverse": {"lat": 44.846483, "lon": -1.297062}}
+{"category": "reverse-far", "reverse": {"lat": 4.340315, "lon": -52.216473, "type": "housenumber"}}
+{"category": "reverse-far", "reverse": {"lat": 50.957088, "lon": 1.55485, "type": "street"}}
+{"category": "reverse-far", "reverse": {"lat": 49.870666, "lon": 0.454208, "type": "locality"}}
+{"category": "reverse-far", "reverse": {"lat": 5.367139, "lon": -53.463103}}
+{"category": "reverse-far", "reverse": {"lat": 45.843065, "lon": -1.533004}}
+{"category": "reverse-far", "reverse": {"lat": 42.837245, "lon": -0.896153}}
+{"category": "reverse-far", "reverse": {"lat": 45.30812, "lon": -1.35121, "type": "housenumber"}}
+{"category": "reverse-far", "reverse": {"lat": 44.19778, "lon": -1.432726, "type": "street"}}
+{"category": "reverse-far", "reverse": {"lat": 51.155502, "lon": 2.229961, "type": "locality"}}
+{"category": "reverse-far", "reverse": {"lat": 48.824449, "lon": 8.389491}}
+{"category": "reverse-far", "reverse": {"lat": 42.636752, "lon": 9.637549}}
+{"category": "reverse-far", "reverse": {"lat": 5.199588, "lon": -54.056954}}
+{"category": "reverse-far", "reverse": {"lat": 49.401318, "lon": -0.188702, "type": "housenumber"}}
+{"category": "reverse-far", "reverse": {"lat": 42.63338, "lon": 3.238431, "type": "street"}}
+{"category": "reverse-far", "reverse": {"lat": 47.17741, "lon": -3.135314, "type": "locality"}}
+{"category": "reverse-far", "reverse": {"lat": 43.067492, "lon": -1.671932}}
+{"category": "reverse-far", "reverse": {"lat": 49.486604, "lon": -0.505886}}
+{"category": "reverse-far", "reverse": {"lat": 48.225348, "lon": 7.823143}}
+{"category": "reverse-far", "reverse": {"lat": 41.438944, "lon": 8.808369, "type": "housenumber"}}
+{"category": "reverse-far", "reverse": {"lat": 44.675899, "lon": 7.142546, "type": "street"}}
+{"category": "reverse-far", "reverse": {"lat": 49.992644, "lon": 5.102616, "type": "locality"}}
+{"category": "reverse-far", "reverse": {"lat": 3.584241, "lon": -54.148568}}
+{"category": "reverse-far", "reverse": {"lat": 43.398646, "lon": 7.252266}}
+{"category": "reverse-far", "reverse": {"lat": 49.124935, "lon": 8.284892}}
+{"category": "reverse-far", "reverse": {"lat": 49.605507, "lon": -1.042178, "type": "housenumber"}}
+{"category": "reverse-far", "reverse": {"lat": 43.247079, "lon": 3.839415, "type": "street"}}
+{"category": "reverse-far", "reverse": {"lat": 49.033865, "lon": -3.486235, "type": "locality"}}
+{"category": "reverse-far", "reverse": {"lat": 47.175933, "lon": 7.052381}}
+{"category": "reverse-far", "reverse": {"lat": 44.002047, "lon": -1.507395}}
+{"category": "reverse-far", "reverse": {"lat": 49.835919, "lon": -1.213238}}
+{"category": "reverse-far", "reverse": {"lat": 44.190004, "lon": 7.86035, "type": "housenumber"}}
+{"category": "reverse-far", "reverse": {"lat": 43.247563, "lon": 4.799402, "type": "street"}}
+{"category": "reverse-far", "reverse": {"lat": 43.33421, "lon": 4.24773, "type": "locality"}}
+{"category": "reverse-far", "reverse": {"lat": 49.323374, "lon": 7.073732}}
+{"category": "reverse-far", "reverse": {"lat": 49.841381, "lon": -1.851369}}
+{"category": "reverse-far", "reverse": {"lat": 44.016468, "lon": -1.510728}}
+{"category": "reverse-far", "reverse": {"lat": 50.229191, "lon": 1.335048, "type": "housenumber"}}
+{"category": "reverse-far", "reverse": {"lat": 42.71212, "lon": -0.273243, "type": "street"}}
+{"category": "reverse-far", "reverse": {"lat": 3.73956, "lon": -53.118749, "type": "locality"}}
+{"category": "reverse-far", "reverse": {"lat": 42.585265, "lon": 0.1987}}
+{"category": "reverse-far", "reverse": {"lat": 49.71563, "lon": 5.791364}}
+{"category": "reverse-far", "reverse": {"lat": 43.013111, "lon": 3.286933}}
+{"category": "reverse-far", "reverse": {"lat": 5.491608, "lon": -54.220935, "type": "housenumber"}}
+{"category": "reverse-several", "reverse": {"lat": 43.666997, "lon": 1.367578, "limit": 5}}
+{"category": "reverse-several", "reverse": {"lat": 48.451384, "lon": -2.367296, "limit": 5, "type": "housenumber"}}
+{"category": "reverse-several", "reverse": {"lat": 49.327076, "lon": 6.055273, "limit": 5}}
+{"category": "reverse-several", "reverse": {"lat": 49.935481, "lon": 2.50859, "limit": 5, "type": "housenumber"}}
+{"category": "reverse-several", "reverse": {"lat": 45.249815, "lon": 1.395491, "limit": 100}}
+{"category": "reverse-several", "reverse": {"lat": 48.180886, "lon": -1.653118, "limit": 5}}
+{"category": "reverse-several", "reverse": {"lat": 49.116744, "lon": 2.413106, "limit": 5, "type": "housenumber"}}
+{"category": "reverse-several", "reverse": {"lat": 43.26963, "lon": 6.638231, "limit": 5}}
+{"category": "reverse-several", "reverse": {"lat": 50.53888, "lon": 2.642651, "limit": 5, "type": "housenumber"}}
+{"category": "reverse-several", "reverse": {"lat": 43.354297, "lon": 5.339341, "limit": 100}}
+{"category": "reverse-several", "reverse": {"lat": 48.288974, "lon": -4.291232, "limit": 5}}
+{"category": "reverse-several", "reverse": {"lat": 50.422259, "lon": 2.814382, "limit": 5, "type": "housenumber"}}
+{"category": "reverse-several", "reverse": {"lat": 43.925814, "lon": 5.045151, "limit": 5}}
+{"category": "reverse-several", "reverse": {"lat": 47.575081, "lon": -0.360142, "limit": 5, "type": "housenumber"}}
+{"category": "reverse-several", "reverse": {"lat": 48.762945, "lon": 2.35505, "limit": 100}}
+{"category": "reverse-several", "reverse": {"lat": 49.030148, "lon": 1.168556, "limit": 5}}
+{"category": "reverse-several", "reverse": {"lat": 47.462595, "lon": 5.606675, "limit": 5, "type": "housenumber"}}
+{"category": "reverse-several", "reverse": {"lat": 43.383896, "lon": 0.055758, "limit": 5}}
+{"category": "reverse-several", "reverse": {"lat": 46.320124, "lon": 4.742672, "limit": 5, "type": "housenumber"}}
+{"category": "reverse-several", "reverse": {"lat": 45.45013, "lon": 6.606471, "limit": 100}}
+{"category": "reverse-several", "reverse": {"lat": 48.692671, "lon": 2.616162, "limit": 5}}
+{"category": "reverse-several", "reverse": {"lat": 47.485436, "lon": 2.432819, "limit": 5, "type": "housenumber"}}
+{"category": "reverse-several", "reverse": {"lat": 47.395209, "lon": 1.259036, "limit": 5}}
+{"category": "reverse-several", "reverse": {"lat": 45.369354, "lon": 4.483946, "limit": 5, "type": "housenumber"}}
+{"category": "reverse-several", "reverse": {"lat": 48.916344, "lon": 2.332207, "limit": 100}}
+{"category": "reverse-several", "reverse": {"lat": 49.502825, "lon": 3.612865, "limit": 5}}
+{"category": "reverse-several", "reverse": {"lat": 44.831752, "lon": -0.599687, "limit": 5, "type": "housenumber"}}
+{"category": "reverse-several", "reverse": {"lat": 48.298916, "lon": 4.059396, "limit": 5}}
+{"category": "reverse-several", "reverse": {"lat": 45.588133, "lon": 6.758888, "limit": 5, "type": "housenumber"}}
+{"category": "reverse-several", "reverse": {"lat": -20.936491, "lon": 55.299795, "limit": 100}}
+{"category": "reverse-several", "reverse": {"lat": 49.644459, "lon": 4.361539, "limit": 5}}
+{"category": "reverse-several", "reverse": {"lat": 49.412017, "lon": 0.234681, "limit": 5, "type": "housenumber"}}
+{"category": "reverse-several", "reverse": {"lat": 43.583373, "lon": 1.399264, "limit": 5}}
+{"category": "reverse-several", "reverse": {"lat": 49.253249, "lon": 0.939409, "limit": 5, "type": "housenumber"}}
+{"category": "reverse-several", "reverse": {"lat": 48.771703, "lon": 2.677369, "limit": 100}}
+{"category": "reverse-several", "reverse": {"lat": 45.288425, "lon": 5.565546, "limit": 5}}
+{"category": "reverse-several", "reverse": {"lat": 48.552409, "lon": -1.698819, "limit": 5, "type": "housenumber"}}
+{"category": "reverse-several", "reverse": {"lat": 48.690605, "lon": 2.367799, "limit": 5}}
+{"category": "reverse-several", "reverse": {"lat": 47.870701, "lon": 6.5021, "limit": 5, "type": "housenumber"}}
+{"category": "reverse-several", "reverse": {"lat": 48.020555, "lon": 0.175273, "limit": 100}}
+{"category": "reverse-several", "reverse": {"lat": 48.844724, "lon": -0.912296, "limit": 5}}
+{"category": "reverse-several", "reverse": {"lat": 43.866116, "lon": -0.481951, "limit": 5, "type": "housenumber"}}
+{"category": "reverse-several", "reverse": {"lat": 46.515167, "lon": 0.561452, "limit": 5}}
+{"category": "reverse-several", "reverse": {"lat": 43.727147, "lon": 4.224854, "limit": 5, "type": "housenumber"}}
+{"category": "reverse-several", "reverse": {"lat": 47.904289, "lon": -3.674556, "limit": 100}}
+{"category": "reverse-several", "reverse": {"lat": 42.93135, "lon": 0.34044, "limit": 5}}
+{"category": "reverse-several", "reverse": {"lat": 49.820097, "lon": 2.318983, "limit": 5, "type": "housenumber"}}
+{"category": "reverse-several", "reverse": {"lat": 48.108245, "lon": 5.126278, "limit": 5}}
+{"category": "reverse-several", "reverse": {"lat": 43.525229, "lon": 1.540263, "limit": 5, "type": "housenumber"}}
+{"category": "reverse-several", "reverse": {"lat": 43.298018, "lon": 5.389835, "limit": 100}}
+{"category": "reverse-several", "reverse": {"lat": 48.585968, "lon": 6.487322, "limit": 5}}
+{"category": "reverse-several", "reverse": {"lat": 47.484296, "lon": -0.296891, "limit": 5, "type": "housenumber"}}
+{"category": "reverse-several", "reverse": {"lat": 44.168279, "lon": 0.701557, "limit": 5}}
+{"category": "reverse-several", "reverse": {"lat": 48.623021, "lon": 6.348832, "limit": 5, "type": "housenumber"}}
+{"category": "reverse-several", "reverse": {"lat": 43.617504, "lon": 3.839543, "limit": 100}}
+{"category": "reverse-several", "reverse": {"lat": 46.680225, "lon": 0.029197, "limit": 5}}
+{"category": "reverse-several", "reverse": {"lat": 49.639859, "lon": -1.617367, "limit": 5, "type": "housenumber"}}
+{"category": "reverse-several", "reverse": {"lat": 47.768582, "lon": -3.359798, "limit": 5}}
+{"category": "reverse-several", "reverse": {"lat": -12.797968, "lon": 45.215309, "limit": 5, "type": "housenumber"}}
+{"category": "reverse-several", "reverse": {"lat": 48.724311, "lon": 7.907748, "limit": 100}}
+{"category": "reverse-several", "reverse": {"lat": 43.773364, "lon": 4.436191, "limit": 5}}
+{"category": "reverse-several", "reverse": {"lat": 44.415185, "lon": 4.122934, "limit": 5, "type": "housenumber"}}
+{"category": "reverse-several", "reverse": {"lat": 45.316088, "lon": 3.372829, "limit": 5}}
+{"category": "reverse-several", "reverse": {"lat": 46.120353, "lon": -0.929175, "limit": 5, "type": "housenumber"}}
+{"category": "reverse-several", "reverse": {"lat": 45.477144, "lon": -0.717074, "limit": 100}}
+{"category": "reverse-several", "reverse": {"lat": 50.364475, "lon": 2.872653, "limit": 5}}
+{"category": "reverse-several", "reverse": {"lat": 48.848428, "lon": 2.532635, "limit": 5, "type": "housenumber"}}
+{"category": "reverse-several", "reverse": {"lat": 44.642833, "lon": 0.598329, "limit": 5}}
+{"category": "reverse-several", "reverse": {"lat": 49.532099, "lon": 0.921395, "limit": 5, "type": "housenumber"}}
+{"category": "reverse-several", "reverse": {"lat": 45.17439, "lon": 5.697239, "limit": 100}}
+{"category": "reverse-several", "reverse": {"lat": 48.12156, "lon": 7.149721, "limit": 5}}
+{"category": "reverse-several", "reverse": {"lat": 49.101948, "lon": 5.385318, "limit": 5, "type": "housenumber"}}
+{"category": "reverse-several", "reverse": {"lat": 49.066573, "lon": -1.094181, "limit": 5}}
+{"category": "reverse-several", "reverse": {"lat": 48.216021, "lon": 6.436548, "limit": 5, "type": "housenumber"}}
+{"category": "reverse-several", "reverse": {"lat": 48.809386, "lon": 2.416762, "limit": 100}}
+{"category": "reverse-several", "reverse": {"lat": 14.636624, "lon": -61.052625, "limit": 5}}
+{"category": "reverse-several", "reverse": {"lat": -21.090485, "lon": 55.749122, "limit": 5, "type": "housenumber"}}
+{"category": "reverse-several", "reverse": {"lat": 44.856246, "lon": -0.587269, "limit": 5}}
+{"category": "reverse-several", "reverse": {"lat": 42.351409, "lon": 9.503004, "limit": 5, "type": "housenumber"}}
+{"category": "reverse-several", "reverse": {"lat": 43.448106, "lon": 3.701507, "limit": 100}}
+{"category": "reverse-several", "reverse": {"lat": 47.684132, "lon": 1.775319, "limit": 5}}
+{"category": "reverse-several", "reverse": {"lat": 43.583276, "lon": 1.451925, "limit": 5, "type": "housenumber"}}
+{"category": "reverse-several", "reverse": {"lat": 48.312658, "lon": 6.708951, "limit": 5}}
+{"category": "reverse-several", "reverse": {"lat": 43.308744, "lon": 5.401278, "limit": 5, "type": "housenumber"}}
+{"category": "reverse-several", "reverse": {"lat": 50.485568, "lon": 2.488981, "limit": 100}}
+{"category": "reverse-several", "reverse": {"lat": 46.403978, "lon": -0.241091, "limit": 5}}
+{"category": "reverse-several", "reverse": {"lat": 48.873323, "lon": 3.537169, "limit": 5, "type": "housenumber"}}
+{"category": "reverse-several", "reverse": {"lat": 49.141127, "lon": 2.475101, "limit": 5}}
+{"category": "reverse-several", "reverse": {"lat": 46.479758, "lon": -0.853672, "limit": 5, "type": "housenumber"}}
+{"category": "reverse-several", "reverse": {"lat": -21.19216, "lon": 55.577731, "limit": 100}}
+{"category": "reverse-several", "reverse": {"lat": 49.589909, "lon": 0.202382, "limit": 5}}
+{"category": "reverse-several", "reverse": {"lat": 47.062323, "lon": -1.309261, "limit": 5, "type": "housenumber"}}
+{"category": "reverse-several", "reverse": {"lat": 47.128216, "lon": 5.689815, "limit": 5}}
+{"category": "reverse-several", "reverse": {"lat": 46.051997, "lon": 3.930736, "limit": 5, "type": "housenumber"}}
+{"category": "reverse-several", "reverse": {"lat": 43.484428, "lon": 1.310582, "limit": 100}}
+{"category": "reverse-several", "reverse": {"lat": 46.126664, "lon": 1.484764, "limit": 5}}
+{"category": "reverse-several", "reverse": {"lat": 43.295784, "lon": 0.659329, "limit": 5, "type": "housenumber"}}
+{"category": "reverse-several", "reverse": {"lat": 14.758483, "lon": -61.040981, "limit": 5}}
+{"category": "reverse-several", "reverse": {"lat": 49.312861, "lon": 6.019697, "limit": 5, "type": "housenumber"}}
+{"category": "reverse-several", "reverse": {"lat": 48.590621, "lon": 1.26362, "limit": 100}}
+{"category": "reverse-several", "reverse": {"lat": 47.063254, "lon": 0.012721, "limit": 5}}
+{"category": "reverse-several", "reverse": {"lat": 48.754582, "lon": 2.490419, "limit": 5, "type": "housenumber"}}
+{"category": "reverse-several", "reverse": {"lat": 42.72685, "lon": 2.980527, "limit": 5}}
+{"category": "reverse-several", "reverse": {"lat": 46.304534, "lon": 4.814522, "limit": 5, "type": "housenumber"}}
+{"category": "reverse-several", "reverse": {"lat": 43.290906, "lon": 5.405471, "limit": 100}}
+{"category": "reverse-several", "reverse": {"lat": 43.813746, "lon": -0.597245, "limit": 5}}
+{"category": "reverse-several", "reverse": {"lat": 48.956783, "lon": 0.270585, "limit": 5, "type": "housenumber"}}
+{"category": "reverse-several", "reverse": {"lat": 49.545851, "lon": 0.171871, "limit": 5}}
+{"category": "reverse-several", "reverse": {"lat": 47.777586, "lon": 7.288722, "limit": 5, "type": "housenumber"}}
+{"category": "reverse-several", "reverse": {"lat": 45.90086, "lon": 5.938824, "limit": 100}}
+{"category": "reverse-several", "reverse": {"lat": 48.775649, "lon": 7.139191, "limit": 5}}
+{"category": "reverse-several", "reverse": {"lat": 46.113383, "lon": -0.943976, "limit": 5, "type": "housenumber"}}
+{"category": "reverse-several", "reverse": {"lat": 44.879454, "lon": -0.655113, "limit": 5}}
+{"category": "reverse-several", "reverse": {"lat": 44.517829, "lon": 6.015468, "limit": 5, "type": "housenumber"}}
+{"category": "reverse-several", "reverse": {"lat": 43.346038, "lon": 6.70172, "limit": 100}}
+{"category": "reverse-several", "reverse": {"lat": 45.493955, "lon": 4.433329, "limit": 5}}
+{"category": "reverse-several", "reverse": {"lat": 49.877224, "lon": 2.273752, "limit": 5, "type": "housenumber"}}
+{"category": "reverse-several", "reverse": {"lat": 49.108686, "lon": -1.064342, "limit": 5}}
+{"category": "reverse-several", "reverse": {"lat": 46.294829, "lon": -0.634768, "limit": 5, "type": "housenumber"}}
+{"category": "reverse-several", "reverse": {"lat": 48.60189, "lon": -1.233967, "limit": 100}}
+{"category": "reverse-several", "reverse": {"lat": 48.212996, "lon": -1.505084, "limit": 5}}
+{"category": "reverse-several", "reverse": {"lat": 47.327995, "lon": 5.078072, "limit": 5, "type": "housenumber"}}
+{"category": "reverse-several", "reverse": {"lat": 48.222749, "lon": 1.392273, "limit": 5}}
+{"category": "reverse-several", "reverse": {"lat": 46.739599, "lon": 5.913446, "limit": 5, "type": "housenumber"}}
+{"category": "reverse-several", "reverse": {"lat": 48.855529, "lon": 2.627358, "limit": 100}}
+{"category": "reverse-several", "reverse": {"lat": 44.215819, "lon": 3.69461, "limit": 5}}
+{"category": "reverse-several", "reverse": {"lat": 43.235111, "lon": 1.188218, "limit": 5, "type": "housenumber"}}
+{"category": "reverse-several", "reverse": {"lat": 45.836977, "lon": 4.837524, "limit": 5}}
+{"category": "reverse-several", "reverse": {"lat": 42.016102, "lon": 8.873015, "limit": 5, "type": "housenumber"}}
+{"category": "reverse-several", "reverse": {"lat": 47.693361, "lon": 2.746171, "limit": 100}}
+{"category": "reverse-several", "reverse": {"lat": 45.470106, "lon": -0.145379, "limit": 5}}
+{"category": "reverse-several", "reverse": {"lat": 44.893643, "lon": 4.65048, "limit": 5, "type": "housenumber"}}
+{"category": "reverse-several", "reverse": {"lat": 44.228811, "lon": 5.850945, "limit": 5}}
+{"category": "reverse-several", "reverse": {"lat": 45.503183, "lon": 3.619919, "limit": 5, "type": "housenumber"}}
+{"category": "reverse-several", "reverse": {"lat": 48.116723, "lon": -3.961338, "limit": 100}}
+{"category": "reverse-several", "reverse": {"lat": 48.766661, "lon": 1.399506, "limit": 5}}
+{"category": "reverse-several", "reverse": {"lat": 48.115701, "lon": 1.333808, "limit": 5, "type": "housenumber"}}
+{"category": "reverse-several", "reverse": {"lat": 42.558404, "lon": 2.597769, "limit": 5}}
+{"category": "reverse-several", "reverse": {"lat": 43.614002, "lon": 0.907187, "limit": 5, "type": "housenumber"}}
+{"category": "reverse-several", "reverse": {"lat": 45.468907, "lon": 3.834407, "limit": 100}}
+{"category": "reverse-several", "reverse": {"lat": 46.96263, "lon": -1.818018, "limit": 5}}
+{"category": "reverse-several", "reverse": {"lat": 45.77322, "lon": 1.667845, "limit": 5, "type": "housenumber"}}
+{"category": "reverse-several", "reverse": {"lat": 47.269566, "lon": -2.341895, "limit": 5}}
+{"category": "reverse-several", "reverse": {"lat": 43.730063, "lon": 0.162756, "limit": 5, "type": "housenumber"}}
+{"category": "reverse-several", "reverse": {"lat": 45.578437, "lon": 5.063743, "limit": 100}}
+{"category": "reverse-several", "reverse": {"lat": 45.457861, "lon": 3.485658, "limit": 5}}
+{"category": "reverse-several", "reverse": {"lat": 48.594674, "lon": -2.34147, "limit": 5, "type": "housenumber"}}
+{"category": "reverse-several", "reverse": {"lat": 49.029191, "lon": -1.477861, "limit": 5}}
+{"category": "reverse-several", "reverse": {"lat": 50.453321, "lon": 3.434941, "limit": 5, "type": "housenumber"}}
+{"category": "reverse-several", "reverse": {"lat": 46.186202, "lon": 4.644581, "limit": 100}}
+{"category": "reverse-several", "reverse": {"lat": 44.85653, "lon": 2.294551, "limit": 5}}
+{"category": "reverse-several", "reverse": {"lat": 44.237289, "lon": 1.596953, "limit": 5, "type": "housenumber"}}
+{"category": "reverse-several", "reverse": {"lat": 43.983156, "lon": 5.621436, "limit": 5}}
+{"category": "reverse-several", "reverse": {"lat": 46.550129, "lon": 4.620425, "limit": 5, "type": "housenumber"}}
+{"category": "reverse-several", "reverse": {"lat": 43.760751, "lon": 0.842082, "limit": 100}}
+{"category": "reverse-several", "reverse": {"lat": 48.801765, "lon": -0.714699, "limit": 5}}
+{"category": "reverse-several", "reverse": {"lat": 47.206488, "lon": 4.666534, "limit": 5, "type": "housenumber"}}
+{"category": "reverse-several", "reverse": {"lat": 48.649109, "lon": -2.019168, "limit": 5}}
+{"category": "reverse-several", "reverse": {"lat": 41.753674, "lon": 9.172239, "limit": 5, "type": "housenumber"}}
+{"category": "reverse-several", "reverse": {"lat": 44.419744, "lon": 1.545696, "limit": 100}}
+{"category": "reverse-several", "reverse": {"lat": 46.941073, "lon": 6.116303, "limit": 5}}
+{"category": "reverse-several", "reverse": {"lat": 43.730803, "lon": 6.76024, "limit": 5, "type": "housenumber"}}
+{"category": "reverse-several", "reverse": {"lat": 43.381981, "lon": 2.304166, "limit": 5}}
+{"category": "reverse-several", "reverse": {"lat": 48.764049, "lon": 1.948889, "limit": 5, "type": "housenumber"}}
+{"category": "reverse-several", "reverse": {"lat": 43.662895, "lon": 0.030729, "limit": 100}}
+{"category": "reverse-several", "reverse": {"lat": 43.668583, "lon": 5.736543, "limit": 5}}
+{"category": "reverse-several", "reverse": {"lat": 46.554688, "lon": 1.178673, "limit": 5, "type": "housenumber"}}
+{"category": "reverse-several", "reverse": {"lat": 48.678791, "lon": -0.81486, "limit": 5}}
+{"category": "reverse-several", "reverse": {"lat": 43.590761, "lon": 6.936327, "limit": 5, "type": "housenumber"}}
+{"category": "reverse-several", "reverse": {"lat": 49.234776, "lon": 4.043754, "limit": 100}}
+{"category": "reverse-several", "reverse": {"lat": 48.970764, "lon": -0.93782, "limit": 5}}
+{"category": "reverse-several", "reverse": {"lat": 43.030739, "lon": 3.006435, "limit": 5, "type": "housenumber"}}
+{"category": "reverse-several", "reverse": {"lat": 46.280176, "lon": -0.011318, "limit": 5}}
+{"category": "reverse-several", "reverse": {"lat": 46.503627, "lon": 4.721015, "limit": 5, "type": "housenumber"}}
+{"category": "reverse-several", "reverse": {"lat": 44.38243, "lon": 5.486973, "limit": 100}}
+{"category": "reverse-several", "reverse": {"lat": 48.01587, "lon": -4.101288, "limit": 5}}
+{"category": "reverse-several", "reverse": {"lat": 43.380191, "lon": 0.594173, "limit": 5, "type": "housenumber"}}
+{"category": "reverse-several", "reverse": {"lat": 46.234695, "lon": 0.483079, "limit": 5}}
+{"category": "reverse-several", "reverse": {"lat": 46.389905, "lon": 5.288373, "limit": 5, "type": "housenumber"}}
+{"category": "reverse-several", "reverse": {"lat": 43.372432, "lon": -1.764021, "limit": 100}}
+{"category": "reverse-several", "reverse": {"lat": 43.132844, "lon": 2.637879, "limit": 5}}
+{"category": "reverse-several", "reverse": {"lat": 44.277602, "lon": 1.848457, "limit": 5, "type": "housenumber"}}
+{"category": "reverse-several", "reverse": {"lat": 48.397109, "lon": 6.774557, "limit": 5}}
+{"category": "reverse-several", "reverse": {"lat": 43.578455, "lon": 5.001748, "limit": 5, "type": "housenumber"}}
+{"category": "reverse-several", "reverse": {"lat": 48.529273, "lon": -0.744376, "limit": 100}}
+{"category": "reverse-several", "reverse": {"lat": 42.946399, "lon": 2.492781, "limit": 5}}
+{"category": "reverse-several", "reverse": {"lat": 48.822252, "lon": 1.964864, "limit": 5, "type": "housenumber"}}
+{"category": "reverse-several", "reverse": {"lat": 44.04477, "lon": 3.669222, "limit": 5}}
+{"category": "reverse-several", "reverse": {"lat": 41.984059, "lon": 8.796985, "limit": 5, "type": "housenumber"}}
+{"category": "reverse-several", "reverse": {"lat": 43.767743, "lon": 0.386234, "limit": 100}}
+{"category": "reverse-several", "reverse": {"lat": 45.812522, "lon": 4.896983, "limit": 5}}
+{"category": "reverse-several", "reverse": {"lat": 4.921923, "lon": -52.278355, "limit": 5, "type": "housenumber"}}
+{"category": "reverse-several", "reverse": {"lat": 43.691445, "lon": 2.217639, "limit": 5}}
+{"category": "reverse-several", "reverse": {"lat": 47.320623, "lon": -2.094487, "limit": 5, "type": "housenumber"}}
+{"category": "reverse-several", "reverse": {"lat": 44.610497, "lon": 1.136897, "limit": 100}}
+{"category": "reverse-several", "reverse": {"lat": 45.529413, "lon": 6.222005, "limit": 5}}
+{"category": "reverse-several", "reverse": {"lat": 43.921802, "lon": 5.91373, "limit": 5, "type": "housenumber"}}
+{"category": "reverse-several", "reverse": {"lat": 45.819014, "lon": 4.82444, "limit": 5}}
+{"category": "reverse-several", "reverse": {"lat": 46.005091, "lon": 4.112676, "limit": 5, "type": "housenumber"}}
+{"category": "reverse-several", "reverse": {"lat": 48.637241, "lon": -2.019444, "limit": 100}}
+{"category": "reverse-several", "reverse": {"lat": 43.927359, "lon": 2.154479, "limit": 5}}
+{"category": "reverse-several", "reverse": {"lat": 45.534546, "lon": 4.228055, "limit": 5, "type": "housenumber"}}
+{"category": "reverse-several", "reverse": {"lat": 45.67641, "lon": 4.799374, "limit": 5}}
+{"category": "reverse-several", "reverse": {"lat": 47.363075, "lon": -2.222087, "limit": 5, "type": "housenumber"}}
+{"category": "reverse-several", "reverse": {"lat": 45.837874, "lon": -0.38119, "limit": 100}}
+{"category": "reverse-several", "reverse": {"lat": 49.912265, "lon": 1.336703, "limit": 5}}
+{"category": "reverse-several", "reverse": {"lat": 44.940967, "lon": -0.31947, "limit": 5, "type": "housenumber"}}
+{"category": "reverse-several", "reverse": {"lat": 43.576127, "lon": 0.983219, "limit": 5}}
+{"category": "reverse-several", "reverse": {"lat": 44.993658, "lon": 3.011082, "limit": 5, "type": "housenumber"}}
+{"category": "reverse-several", "reverse": {"lat": 46.827993, "lon": 1.648059, "limit": 100}}
+{"category": "reverse-several", "reverse": {"lat": 49.190826, "lon": -1.028286, "limit": 5}}
+{"category": "reverse-several", "reverse": {"lat": 47.974541, "lon": 1.132533, "limit": 5, "type": "housenumber"}}
+{"category": "reverse-several", "reverse": {"lat": 45.664641, "lon": 4.936455, "limit": 5}}
+{"category": "reverse-several", "reverse": {"lat": 46.424101, "lon": 3.25936, "limit": 5, "type": "housenumber"}}
+{"category": "reverse-several", "reverse": {"lat": 46.388505, "lon": 4.85394, "limit": 100}}
+{"category": "reverse-several", "reverse": {"lat": 47.761737, "lon": -3.363972, "limit": 5}}
+{"category": "reverse-several", "reverse": {"lat": 46.96936, "lon": 3.804864, "limit": 5, "type": "housenumber"}}
+{"category": "reverse-several", "reverse": {"lat": 48.206295, "lon": 6.413045, "limit": 5}}
+{"category": "reverse-several", "reverse": {"lat": 43.495572, "lon": 4.987403, "limit": 5, "type": "housenumber"}}
+{"category": "reverse-several", "reverse": {"lat": 43.346944, "lon": 2.347129, "limit": 100}}
+{"category": "reverse-several", "reverse": {"lat": 49.520605, "lon": 5.089263, "limit": 5}}
+{"category": "reverse-several", "reverse": {"lat": 46.794333, "lon": 4.855464, "limit": 5, "type": "housenumber"}}
+{"category": "reverse-several", "reverse": {"lat": 49.889936, "lon": 2.351376, "limit": 5}}
+{"category": "reverse-several", "reverse": {"lat": 47.64225, "lon": 0.271576, "limit": 5, "type": "housenumber"}}
+{"category": "reverse-several", "reverse": {"lat": 49.003732, "lon": -0.873571, "limit": 100}}
+{"category": "reverse-several", "reverse": {"lat": 49.209853, "lon": -1.280938, "limit": 5}}
+{"category": "reverse-several", "reverse": {"lat": 47.798258, "lon": -0.733298, "limit": 5, "type": "housenumber"}}
+{"category": "reverse-several", "reverse": {"lat": 48.470496, "lon": 0.52153, "limit": 5}}
+{"category": "reverse-several", "reverse": {"lat": 44.729342, "lon": 5.003438, "limit": 5, "type": "housenumber"}}
+{"category": "reverse-several", "reverse": {"lat": 43.316398, "lon": 6.28997, "limit": 100}}
+{"category": "reverse-several", "reverse": {"lat": 43.427203, "lon": 3.297, "limit": 5}}
+{"category": "reverse-several", "reverse": {"lat": 43.539134, "lon": 0.274369, "limit": 5, "type": "housenumber"}}
+{"category": "reverse-several", "reverse": {"lat": 46.548759, "lon": 3.357102, "limit": 5}}
+{"category": "reverse-several", "reverse": {"lat": 47.789177, "lon": 1.095093, "limit": 5, "type": "housenumber"}}
+{"category": "reverse-several", "reverse": {"lat": 48.647877, "lon": -0.848722, "limit": 100}}
+{"category": "reverse-several", "reverse": {"lat": 44.783705, "lon": 3.134097, "limit": 5}}
+{"category": "reverse-several", "reverse": {"lat": 50.17029, "lon": 3.235747, "limit": 5, "type": "housenumber"}}
+{"category": "reverse-several", "reverse": {"lat": 44.018768, "lon": 5.159527, "limit": 5}}
+{"category": "reverse-several", "reverse": {"lat": 46.047604, "lon": 3.587554, "limit": 5, "type": "housenumber"}}
+{"category": "reverse-several", "reverse": {"lat": 43.351538, "lon": 5.604231, "limit": 100}}
+{"category": "reverse-several", "reverse": {"lat": 46.930528, "lon": 3.962557, "limit": 5}}
+{"category": "reverse-several", "reverse": {"lat": 45.186168, "lon": 3.433357, "limit": 5, "type": "housenumber"}}
+{"category": "reverse-several", "reverse": {"lat": 48.704393, "lon": -1.141594, "limit": 5}}
+{"category": "reverse-several", "reverse": {"lat": 47.603193, "lon": 6.804443, "limit": 5, "type": "housenumber"}}
+{"category": "reverse-several", "reverse": {"lat": 49.258145, "lon": 1.983122, "limit": 100}}
+{"category": "reverse-several", "reverse": {"lat": 43.156608, "lon": 1.173332, "limit": 5}}
+{"category": "reverse-several", "reverse": {"lat": 47.780739, "lon": 7.354672, "limit": 5, "type": "housenumber"}}
+{"category": "reverse-several", "reverse": {"lat": 44.06088, "lon": 2.440503, "limit": 5}}
+{"category": "reverse-several", "reverse": {"lat": 46.343023, "lon": 5.31975, "limit": 5, "type": "housenumber"}}
+{"category": "reverse-several", "reverse": {"lat": 46.28504, "lon": 3.419989, "limit": 100}}
