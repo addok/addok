@@ -25,6 +25,7 @@ python benchmarks/bench.py ban run --name ref-typing --index ref --typing comple
 /path/to/other/venv/bin/python benchmarks/bench.py ban run --name my-branch --index ref complete reverse
 python benchmarks/bench.py ban report ref my-branch        # Markdown, on the series both runs have
 python benchmarks/bench.py ban load --index ref            # 1, 2, 4, 8 processes
+python benchmarks/bench.py ban load --index ref reverse    # one series only
 ```
 
 `ban` is the dataset, a folder next to `bench.py`. Index and run names (`ref`,
