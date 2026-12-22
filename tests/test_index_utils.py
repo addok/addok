@@ -256,6 +256,22 @@ def test_refused_version_leaves_the_index_as_it_was(batches, same_as):
     assert result == import_(same_as)
 
 
+@pytest.mark.parametrize("empty", ["", " "])
+def test_empty_housenumber_is_ignored(empty, capsys):
+    doc = json.loads(json.dumps(DOC))
+    doc["housenumbers"][empty] = {"lat": "49.32545", "lon": "4.2565"}
+    index_document(doc)
+    assert "Empty housenumber ignored in document yyyy" in capsys.readouterr().out
+    assert list(ds.get_document("d|yyyy")["housenumbers"]) == ["1"]
+    assert not DB.exists("g|u0g08g7")
+
+
+def test_document_with_only_an_empty_housenumber_has_no_housenumber():
+    index_document({**DOC, "housenumbers": {"": {"lat": "48.3", "lon": "2.2"}}})
+    assert not DB.exists("f|type|housenumber")
+    assert DB.exists("f|type|street")
+
+
 def test_allow_list_values():
     doc = {
         "id": "xxxx",
