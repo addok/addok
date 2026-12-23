@@ -50,11 +50,11 @@ def match_housenumber(helper, result):
 
 def score_by_importance(helper, result):
     importance = getattr(result, "importance", None) or 0.0
-    result.add_score(
-        "importance",
-        float(importance) * config.IMPORTANCE_WEIGHT,
-        config.IMPORTANCE_WEIGHT,
-    )
+    if helper.lat is None or helper.lon is None:
+        weight = config.IMPORTANCE_WEIGHT
+    else:
+        weight = config.IMPORTANCE_WEIGHT_WITH_CENTER
+    result.add_score("importance", float(importance) * weight, ceiling=weight)
 
 
 def score_by_autocomplete_distance(helper, result):
@@ -116,16 +116,6 @@ def score_by_geo_distance(helper, result):
         km_to_score(km) * config.GEO_DISTANCE_WEIGHT,
         ceiling=config.GEO_DISTANCE_WEIGHT,
     )
-
-
-def adjust_scores(helper, result):
-    if helper.lat is not None and helper.lon is not None:
-        str_distance = result._scores.get("str_distance")
-        if str_distance:
-            result._scores["str_distance"] = (str_distance[0] * 0.9, str_distance[1])
-        importance = result._scores.get("importance")
-        if importance:
-            result._scores["importance"] = (importance[0] * 0.1, importance[1])
 
 
 def load_closer(helper, result):

@@ -279,6 +279,12 @@ The max inherent score of a document in the final score.
 
     IMPORTANCE_WEIGHT = 0.1
 
+#### IMPORTANCE_WEIGHT_WITH_CENTER (float)
+Replaces `IMPORTANCE_WEIGHT` in the final score when the search has a center
+(`lat` and `lon`), so that the distance matters more than the importance.
+
+    IMPORTANCE_WEIGHT_WITH_CENTER = 0.03
+
 #### GEO_DISTANCE_WEIGHT (float)
 The max inherent score of geographical distance to the provided center (if any) in the final score.
 
@@ -431,5 +437,4 @@ Post processing of each result found during search.
         'addok.helpers.results.score_by_autocomplete_distance',
         'addok.helpers.results.score_by_str_distance',
         'addok.helpers.results.score_by_geo_distance',
-        'addok.helpers.results.adjust_scores',
     ]

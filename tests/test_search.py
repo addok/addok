@@ -729,7 +729,24 @@ def test_importance_should_be_minored_if_geohash(factory, config):
     results = search("rue descartes")
     assert results[0]._scores["importance"][0] == 0.1
     results = search("rue descartes", lon=2.2, lat=48.1)
-    assert results[0]._scores["importance"][0] == 0.010000000000000002
+    assert results[0]._scores["importance"][0] == 0.03
+
+
+def test_importance_has_its_own_weight_with_a_center(factory, config):
+    factory(name="rue descartes", lon=2.2, lat=48.1, importance=0.5)
+    results = search("rue descartes")
+    assert results[0]._scores["importance"] == (0.05, 0.1)
+    results = search("rue descartes", lon=2.2, lat=48.1)
+    assert results[0]._scores["importance"] == (0.015, 0.03)
+    config.IMPORTANCE_WEIGHT_WITH_CENTER = 0.2
+    results = search("rue descartes", lon=2.2, lat=48.1)
+    assert results[0]._scores["importance"] == (0.1, 0.2)
+
+
+def test_center_does_not_change_the_text_score(factory):
+    factory(name="rue descartes", lon=2.2, lat=48.1)
+    results = search("rue descartes", lon=2.2, lat=48.1)
+    assert results[0]._scores["str_distance"] == (1.0, 1.0)
 
 
 def test_extend_results_reducing_tokens_should_remove_two_tokens(factory, config):

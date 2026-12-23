@@ -102,7 +102,6 @@ SEARCH_RESULT_PROCESSORS_PYPATHS = [
     "addok.helpers.results.score_by_autocomplete_distance",
     "addok.helpers.results.score_by_ngram_distance",
     "addok.helpers.results.score_by_geo_distance",
-    "addok.helpers.results.adjust_scores",
 ]
 REVERSE_RESULT_PROCESSORS_PYPATHS = [
     "addok.helpers.results.load_closer",
@@ -148,6 +147,9 @@ EXTRA_FIELDS = []
 
 # Weight of a document own importance:
 IMPORTANCE_WEIGHT = 0.1
+
+# The same when a center is given: the distance matters more.
+IMPORTANCE_WEIGHT_WITH_CENTER = 0.03
 
 # Geographical distance importance on final score
 GEO_DISTANCE_WEIGHT = 0.1
