@@ -154,6 +154,10 @@ IMPORTANCE_WEIGHT_WITH_CENTER = 0.03
 # Geographical distance importance on final score
 GEO_DISTANCE_WEIGHT = 0.1
 
+# Distance in meters at which a result has half of the distance score. To set
+# according to the density of the data.
+GEO_DISTANCE_SCALE = 5000
+
 # Default score for the relation token => document
 DEFAULT_BOOST = 1.0
 

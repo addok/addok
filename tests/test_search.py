@@ -3,7 +3,11 @@ from concurrent.futures import ThreadPoolExecutor
 import pytest
 
 from addok.core import Result, search
-from addok.helpers import collectors
+from addok.helpers import (
+    check_geo_distance_scale,
+    collectors,
+    haversine_distance,
+)
 
 
 def test_should_match_name(street):
@@ -741,6 +745,55 @@ def test_importance_has_its_own_weight_with_a_center(factory, config):
     config.IMPORTANCE_WEIGHT_WITH_CENTER = 0.2
     results = search("rue descartes", lon=2.2, lat=48.1)
     assert results[0]._scores["importance"] == (0.1, 0.2)
+
+
+@pytest.mark.parametrize(
+    "village_km, city_km, first",
+    [
+        (1, 3, "village"),
+        (2, 14, "village"),
+        (5, 10, "village"),
+        (10, 20, "village"),
+        (3, 4, "city"),
+        (10, 15, "city"),
+        (20, 30, "city"),
+    ],
+)
+@pytest.mark.parametrize("times", [1, 10])
+@pytest.mark.parametrize("autocomplete", [True, False])
+def test_distance_should_win_over_importance_near_the_center(
+    factory, config, village_km, city_km, first, times, autocomplete
+):
+    # With sparser data, a higher scale gives the same order farther away.
+    config.GEO_DISTANCE_SCALE *= times
+
+    def street(km, importance):
+        lat = 40 + km * times / 111.2
+        return factory(name="rue descartes", lat=lat, lon=2.2, importance=importance)
+
+    ids = {
+        "village": street(village_km, 0.35)["id"],
+        "city": street(city_km, 0.75)["id"],
+    }
+    results = search("rue descartes", lat=40, lon=2.2, autocomplete=autocomplete)
+    assert len(results) == 2
+    assert results[0].id == ids[first]
+    assert results[0].score > results[1].score
+
+
+def test_geo_distance_scale(factory, config):
+    factory(name="rue descartes", lat=40.1, lon=2.2)
+    km = haversine_distance((40, 2.2), (40.1, 2.2))
+    config.GEO_DISTANCE_SCALE = km * 1000
+    results = search("rue descartes", lat=40, lon=2.2)
+    assert results[0]._scores["geo_distance"] == (pytest.approx(0.05), 0.1)
+
+
+@pytest.mark.parametrize("value", [0, -1])
+def test_wrong_geo_distance_scale_is_refused(config, value):
+    config.GEO_DISTANCE_SCALE = value
+    with pytest.raises(ValueError, match="GEO_DISTANCE_SCALE"):
+        check_geo_distance_scale()
 
 
 def test_center_does_not_change_the_text_score(factory):

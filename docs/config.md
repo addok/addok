@@ -290,6 +290,16 @@ The max inherent score of geographical distance to the provided center (if any) 
 
     GEO_DISTANCE_WEIGHT = 0.1
 
+#### GEO_DISTANCE_SCALE (int)
+Distance in meters at which a result has half of the distance score. Around the
+center, a result clearly nearer than another ranks first. Well beyond this
+distance, a more important one can rank before it. Set it according to the
+density of the data: with a value 10 times higher, results rank the same way at
+distances 10 times longer. The scores of `/reverse/` depend on it too, not their
+order.
+
+    GEO_DISTANCE_SCALE = 5000
+
 #### INTERSECT_LIMIT (int)
 Above this threshold, we avoid intersecting sets directly in Redis and use a manual
 scan instead. When filters are present, the system will compare the size of the
