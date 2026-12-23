@@ -3,7 +3,6 @@ from addok.helpers import haversine_distance, km_to_score
 from addok.helpers.text import (
     ascii,
     compare_ngrams,
-    compare_str,
     contains,
     equals,
     startswith,
@@ -75,18 +74,6 @@ def score_by_autocomplete_distance(helper, result):
             result.add_score("str_distance", score, ceiling=1.0)
     if not score:
         _score_by_ngram_distance(helper, result, scale=0.9)
-
-
-def _score_by_str_distance(helper, result, scale=1.0):
-    for label in result.labels:
-        score = compare_str(label, helper.query) * scale
-        result.add_score("str_distance", score, ceiling=1.0)
-
-
-def score_by_str_distance(helper, result):
-    if helper.autocomplete:
-        return
-    _score_by_str_distance(helper, result)
 
 
 def _score_by_ngram_distance(helper, result, scale=1.0):
