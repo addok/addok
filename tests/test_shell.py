@@ -140,3 +140,8 @@ class TestShellFilterParsing:
         # Multiple values should be list
         assert isinstance(filters["type"], list)
         assert filters["type"] == ["street", "city"]
+
+
+def test_strdistance_shows_the_text_score_of_searches(capsys):
+    Cmd().onecmd("STRDISTANCE rue des lilas|porte des lilas")
+    assert "0.625" in capsys.readouterr().out
