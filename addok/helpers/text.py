@@ -2,7 +2,6 @@ import re
 from functools import lru_cache
 from pathlib import Path
 
-import editdistance
 from unidecode import unidecode
 
 from addok.config import config
@@ -153,14 +152,6 @@ class ascii(str):
         return self._raw
 
 
-@lru_cache(maxsize=512)
-def ngrams(text, n=3):
-    # Make sure strings are at least 3 chars long, and a given token will have
-    # same ngrams whether at the start, the middle or the end of the string.
-    text = " " + text + " "
-    return set([text[i : i + n] for i in range(0, len(text) - (n - 1))])
-
-
 @lru_cache(maxsize=4096)
 def _ngram_counts(text, N, pad_len):
     """N-grams of text padded with "$", with their number of occurrences."""
@@ -199,22 +190,6 @@ def compare_ngrams(left, right, N=2, pad_len=0):
         return 0.0
     padded = len(left) + len(right) + 4 * pad_len
     return float(same) / (padded - 2 * N + 2 - same)
-
-
-def compare_str(left, right):
-    left = ascii(left)
-    right = ascii(right)
-    left_n = ngrams(left)
-    right_n = ngrams(right)
-    # Evaluate editdistance limited to common text portion.
-    distance = (editdistance.eval(left, right) - abs(len(left) - len(right))) / max(
-        len(left), len(right)
-    )
-    return (
-        len(left_n & right_n) / len(right_n) * 0.85
-        + len(left_n & right_n) / len(left_n) * 0.05
-        + (1 - distance) * 0.1
-    )
 
 
 def contains(candidate, target):

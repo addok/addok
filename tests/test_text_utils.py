@@ -7,11 +7,9 @@ from addok.helpers.text import (
     alphanumerize,
     ascii,
     compare_ngrams,
-    compare_str,
     compute_edge_ngrams,
     contains,
     equals,
-    ngrams,
     startswith,
     synonymize,
 )
@@ -352,51 +350,6 @@ def test_make_fuzzy_should_remove_letter_if_world_is_long():
 
 
 @pytest.mark.parametrize(
-    "left,right,score",
-    [
-        ["Lille", "Lille", 1],
-        ["Lille", "lille", 1],
-        ["Andrésy", "andresy", 1],
-        ["Y", "y", 1],
-        ["Ay", "ay", 1],
-    ],
-)
-def test_compare_str(left, right, score):
-    assert compare_str(left, right) == score
-
-
-@pytest.mark.parametrize(
-    "best,other,query",
-    [
-        [
-            "avenue de paris 94123 saint mande",
-            "avenue de saint mande 75012 paris",
-            "avenue de paris saint mande",
-        ],
-        [
-            "1 place du trocadero et du 11 novembre 75016 paris",
-            "square du trocadero 75016 paris",
-            "place du trocadero paris",
-        ],
-    ],
-)
-def test_compare_strs(best, other, query):
-    assert compare_str(best, query) > compare_str(other, query)
-
-
-@pytest.mark.parametrize(
-    "input,n,output",
-    [
-        ["Lille", 2, {" L", "Li", "il", "ll", "le", "e "}],
-        ["Lille", 3, {" Li", "Lil", "ill", "lle", "le "}],
-        ["L", 3, {" L "}],
-    ],
-)
-def test_ngrams(input, n, output):
-    assert ngrams(input, n) == output
-
-
-@pytest.mark.parametrize(
     "input,output",
     [
         ["ABCDEF", "abcdef"],
@@ -519,11 +472,6 @@ def test_ascii_should_cache_cleaned_string(monkeypatch):
 
     monkeypatch.setattr("addok.helpers.text.unidecode", do_not_call_me)
     assert ascii(s) is s
-
-
-def test_ngrams_should_cache():
-    ngrams("test")
-    assert ngrams.cache_info() is not None
 
 
 # Scores given by NGram.compare of the ngram library, which addok used

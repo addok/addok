@@ -4,6 +4,7 @@
 
 - Python 3.9 is no longer supported (end of life since October 2025).
 - `LOG_DIR` now defaults to the current directory instead of the directory of the addok package (`site-packages`). addok stops at startup if it cannot write there while `LOG_QUERIES`, `LOG_NOT_FOUND` or `SLOW_QUERIES` is on.
+- The experimental text score, `addok.helpers.results.score_by_str_distance`, is removed: addok does not start with a `SEARCH_RESULT_PROCESSORS_PYPATHS` that still lists it. Use the default one, `addok.helpers.results.score_by_ngram_distance`; the scores change.
 - addok stops at startup with a `GEOHASH_PRECISION` other than 7 or 8, unless `GEOHASH_COARSE_PRECISIONS` is set to match it.
 - `/reverse` orders its results by distance only: a score added by a custom function of `REVERSE_RESULT_PROCESSORS_PYPATHS` no longer changes their order.
 
@@ -11,7 +12,7 @@
 
 - Python 3.15 is supported, and Redis 7.2 or later (was documented up to 8.0).
 - Accepted versions: falcon 4.0.2 to 5 excluded, redis-py 7.4.1 to 8 excluded (was 6.4.0), hiredis 3.4.1 to 4 excluded in the `perf` extra.
-- The ngram library is no longer a dependency.
+- The ngram and editdistance libraries are no longer dependencies.
 - The temporary `setuptools < 81` build pin is removed; building requires setuptools 77 or later.
 - Searches use less CPU, in addok and in Redis, with the same results.
 - A search with `type=housenumber` and no housenumber in the query returns at once.
@@ -38,6 +39,7 @@
 - A document or a housenumber with a missing, null or out of range latitude or longitude makes the import refuse the document, instead of stopping or accepting it.
 - An empty housenumber is ignored at import, with a message.
 - Reverse no longer fails in verbose mode.
+- `STRDISTANCE`, in the shell, shows the text score that searches use.
 - Reverse skips a candidate whose document is missing, as search does, instead of failing.
 - An `AttributeError` raised in a plugin's hook is no longer swallowed.
 - The blocked plugin message names the plugin.
