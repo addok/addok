@@ -279,10 +279,26 @@ The max inherent score of a document in the final score.
 
     IMPORTANCE_WEIGHT = 0.1
 
+#### IMPORTANCE_WEIGHT_WITH_CENTER (float)
+Replaces `IMPORTANCE_WEIGHT` in the final score when the search has a center
+(`lat` and `lon`), so that the distance matters more than the importance.
+
+    IMPORTANCE_WEIGHT_WITH_CENTER = 0.03
+
 #### GEO_DISTANCE_WEIGHT (float)
 The max inherent score of geographical distance to the provided center (if any) in the final score.
 
     GEO_DISTANCE_WEIGHT = 0.1
+
+#### GEO_DISTANCE_SCALE (int)
+Distance in meters at which a result has half of the distance score. Around the
+center, a result clearly nearer than another ranks first. Well beyond this
+distance, a more important one can rank before it. Set it according to the
+density of the data: with a value 10 times higher, results rank the same way at
+distances 10 times longer. The scores of `/reverse/` depend on it too, not their
+order.
+
+    GEO_DISTANCE_SCALE = 5000
 
 #### INTERSECT_LIMIT (int)
 Above this threshold, we avoid intersecting sets directly in Redis and use a manual
@@ -415,8 +431,8 @@ Addok will try each of those in the given order for searching matching results.
         'addok.helpers.collectors.bucket_with_meaningful',
         'addok.helpers.collectors.reduce_with_other_commons',
         'addok.helpers.collectors.ensure_geohash_results_are_included_if_center_is_given',  # noqa
-        'addok.fuzzy.fuzzy_collector',
         'addok.autocomplete.autocomplete_meaningful_collector',
+        'addok.fuzzy.fuzzy_collector',
         'addok.helpers.collectors.extend_results_extrapoling_relations',
         'addok.helpers.collectors.extend_results_reducing_tokens',
     ]
@@ -431,5 +447,4 @@ Post processing of each result found during search.
         'addok.helpers.results.score_by_autocomplete_distance',
         'addok.helpers.results.score_by_ngram_distance',
         'addok.helpers.results.score_by_geo_distance',
-        'addok.helpers.results.adjust_scores',
     ]

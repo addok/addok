@@ -3,7 +3,7 @@ import pickle
 import sys
 from functools import wraps
 from importlib import import_module
-from math import asin, cos, exp, radians, sin, sqrt
+from math import asin, cos, radians, sin, sqrt
 from multiprocessing import get_context
 from multiprocessing.pool import RUN, IMapUnorderedIterator, Pool
 from types import FunctionType, ModuleType
@@ -82,10 +82,18 @@ def haversine_distance(point1, point2):
     return km
 
 
+@config.on_load
+def check_geo_distance_scale():
+    if not config.GEO_DISTANCE_SCALE > 0:
+        raise ValueError(
+            f"GEO_DISTANCE_SCALE: {config.GEO_DISTANCE_SCALE} is not above 0"
+        )
+
+
 def km_to_score(km):
-    # Score between 0 and 0.1 (close to 0 km will be close to 0.1, and 100 and
-    # above will be 0).
-    return 0.0 if km > 100 else exp(-((km / 50.0) ** 2))
+    # 1 at the center, half of it at GEO_DISTANCE_SCALE. It decreases slowly
+    # then, to still tell apart results that are all far away.
+    return 1 / (1 + km * 1000 / config.GEO_DISTANCE_SCALE)
 
 
 COLORS = {

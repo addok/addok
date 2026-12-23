@@ -7,6 +7,7 @@
 - The experimental text score, `addok.helpers.results.score_by_str_distance`, is removed: addok does not start with a `SEARCH_RESULT_PROCESSORS_PYPATHS` that still lists it. Use the default one, `addok.helpers.results.score_by_ngram_distance`; the scores change.
 - addok stops at startup with a `GEOHASH_PRECISION` other than 7 or 8, unless `GEOHASH_COARSE_PRECISIONS` is set to match it.
 - `/reverse` orders its results by distance only: a score added by a custom function of `REVERSE_RESULT_PROCESSORS_PYPATHS` no longer changes their order.
+- `addok.helpers.results.adjust_scores` is removed: addok does not start with a `SEARCH_RESULT_PROCESSORS_PYPATHS` that still lists it. `IMPORTANCE_WEIGHT_WITH_CENTER` replaces it.
 
 ### Changes
 
@@ -17,6 +18,7 @@
 - Searches use less CPU, in addok and in Redis, with the same results.
 - A search with `type=housenumber` and no housenumber in the query returns at once.
 - `/reverse` finds the nearest results up to 10 km away, instead of a few hundred meters (`REVERSE_MAX_DISTANCE`, or `max_distance` in the request), and is faster. Documents must be reindexed.
+- With a center (`lat` and `lon`), `/search` ranks nearby results first; farther away, a street of a large city can still rank before one of a village a little nearer. `GEO_DISTANCE_SCALE` sets what is near, according to the density of the data, and `IMPORTANCE_WEIGHT_WITH_CENTER` how much the importance counts. Scores change with a center, and in `/reverse`, where they decrease faster with the distance.
 - With a `limit`, `/reverse` returns the nearest housenumbers, even of the same street, instead of one per street (#[545](https://github.com/addok/addok/issues/545)).
 - Documents are also indexed in wider geohash cells (`GEOHASH_COARSE_PRECISIONS`), which takes about 4 % more memory in Redis for the whole of France.
 
