@@ -15,7 +15,8 @@
     "frequent-filters": "Frequent words (rue, chemin, saint, le, la…) with type, citycode and postcode filters, smaller or larger than the words.",
     "reverse": "Points within about 50 m of housenumbers, and housenumber positions with a type filter. Points 0.5 to 20 km away from anything (countryside, mountains, sea, borders). The 5 or 100 nearest results, in town and in the countryside.",
     "costly": "Forms known to be costly: frequent words alone, short prefixes, very long queries, nonsense words, numbers alone.",
-    "common-names": "Streets and localities whose name is made only of common words (Route du Moulin, La Fontaine…), with their citycode, with an extra word that exists elsewhere or not at all (with and without citycode), with their city, or with a misspelled city."
+    "common-names": "Streets and localities whose name is made only of common words (Route du Moulin, La Fontaine…), with their citycode, with an extra word that exists elsewhere or not at all (with and without citycode), with their city, or with a misspelled city.",
+    "center": "Searches with a center: names alone 0, 2 and 10 km away from a place of that name (more than 100 places, or 2 to 100), addresses and filters with a center 0 to 5 km away from the answer, addresses with their city and a center in another one (often on a street of the same name), frequent words, short prefixes and numbers alone."
   },
   "load_mix": {
     "complete:typing": 40,
