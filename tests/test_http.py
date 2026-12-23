@@ -296,6 +296,39 @@ def test_search_should_catch_out_of_range_lon(client):
     }
 
 
+@pytest.mark.parametrize("path", ["/search?q=blah", "/reverse?limit=1"])
+@pytest.mark.parametrize(
+    "lat, lon, name",
+    [
+        ("90", "2", "lat"),
+        ("91", "2", "lat"),
+        ("-91", "2", "lat"),
+        ("nan", "2", "lat"),
+        ("inf", "2", "lat"),
+        ("48", "181", "lon"),
+        ("48", "-181", "lon"),
+        ("48", "nan", "lon"),
+        ("48", "-inf", "lon"),
+    ],
+)
+def test_invalid_coordinates_should_return_400(client, path, lat, lon, name):
+    resp = client.get(f"{path}&lat={lat}&lon={lon}")
+    assert resp.status_code == 400
+    assert resp.json == {
+        "description": f'The "{name}" parameter is invalid. out of range',
+        "title": "Invalid parameter",
+    }
+
+
+@pytest.mark.parametrize("path", ["/search?q=blah", "/reverse?limit=1"])
+@pytest.mark.parametrize(
+    "lat, lon", [("0", "0"), ("-90", "2"), ("89.99", "2"), ("48", "180"), ("48", "-180")]
+)
+def test_extreme_coordinates_should_be_accepted(client, path, lat, lon):
+    resp = client.get(f"{path}&lat={lat}&lon={lon}")
+    assert resp.status_code == 200
+
+
 @pytest.mark.parametrize("limit", ["0", "-1", "101"])
 def test_search_should_refuse_a_limit_out_of_range(client, limit):
     resp = client.get("/search", query_string={"q": "blah", "limit": limit})
@@ -314,6 +347,30 @@ def test_reverse_should_refuse_a_limit_out_of_range(client, limit):
         "description": 'The "limit" parameter is invalid. out of range (1..100)',
         "title": "Invalid parameter",
     }
+
+
+def test_reverse_can_be_limited_in_distance(client, factory):
+    factory(name="rue des avions", lat=44.01, lon=4)  # 1.1 km away.
+    query = {"lat": "44", "lon": "4"}
+    resp = client.get("/reverse", query_string=query)
+    assert len(resp.json["features"]) == 1
+    assert resp.json["features"][0]["properties"]["distance"] == 1111
+    resp = client.get("/reverse", query_string={**query, "max_distance": "1000"})
+    assert resp.status_code == 200
+    assert resp.json["features"] == []
+
+
+@pytest.mark.parametrize("max_distance", ["0", "-1", "19534"])
+def test_reverse_should_refuse_a_distance_out_of_range(client, max_distance):
+    query = {"lat": "44", "lon": "4", "max_distance": max_distance}
+    resp = client.get("/reverse", query_string=query)
+    assert resp.status_code == 400
+    assert resp.json == {
+        "description": 'The "max_distance" parameter is invalid. '
+        "out of range (1..19533)",
+        "title": "Invalid parameter",
+    }
+
 
 def test_health_should_return_ok(client):
     resp = client.get("/health")

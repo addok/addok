@@ -7,7 +7,8 @@ import geohash
 from .config import config
 from .db import DB
 from .ds import get_document, get_documents
-from .helpers import keys as dbkeys, scripts
+from .helpers import haversine_distance, keys as dbkeys, scripts
+from .helpers.nearest import Nearest
 from .helpers.text import ascii
 
 REDIS_UNIQUE_ID = str(uuid.uuid4())  # Really unique id for tmp values in redis.
@@ -435,64 +436,57 @@ class Search(BaseHelper):
 
 
 class Reverse(BaseHelper):
-    def __call__(self, lat, lon, limit=1, **filters):
+    def __call__(self, lat, lon, limit=1, max_distance=None, **filters):
+        """max_distance is in meters."""
         self.lat = lat
         self.lon = lon
-        self.keys = set([])
         self.results = []
         self.wanted = limit
-        self.fetched = []
         # Handle multi-value type filters for housenumber logic
         self._setup_housenumber_checks(filters.get("type"))
         # Build filter keys with normalized multi-value support
         self.filters = self._build_filters(filters)
         self.debug('Filters: %s', [f'{k}={v}' for k, v in filters.items()])
-        geoh = geohash.encode(lat, lon, config.GEOHASH_PRECISION)
-        hashes = self.expand([geoh])
-        self.fetch(hashes)
-        if not self.keys:
-            hashes = self.expand(hashes)
-            self.fetch(hashes)
-        return self.convert()
+        if max_distance is None:
+            max_distance = config.REVERSE_MAX_DISTANCE
+        nearest = Nearest(lat, lon, self.filters, self.get_points, max_distance / 1000)
+        for doc, housenumber in nearest:
+            self.add_result(doc, housenumber)
+            if len(self.results) >= self.wanted:
+                break
+        return self.results
 
-    def expand(self, hashes):
-        new = []
-        for h in hashes:
-            neighbors = geohash.expand(h)
-            for n in neighbors:
-                if n not in self.fetched:
-                    new.append(n)
-        return new
+    def get_points(self, doc):
+        """Distance of each housenumber, and of the document itself (None) when
+        it is nearer than all its housenumbers."""
 
-    def fetch(self, hashes):
-        self.debug("Fetching %s", hashes)
-        for h in hashes:
-            k = dbkeys.geohash_key(h)
-            self.intersect(k)
-            self.fetched.append(h)
+        def distance(point):
+            coordinates = float(point["lat"]), float(point["lon"])
+            return haversine_distance(coordinates, (self.lat, self.lon))
 
-    def intersect(self, key):
-        if self.filters:
-            keys = DB.sinter([key] + self.filters)
-        else:
-            keys = DB.smembers(key)
-        self.keys.update(keys)
+        points = []
+        if self.check_housenumber:
+            housenumbers = doc.get("housenumbers") or {}
+            points = [(distance(h), h) for h in housenumbers.values()]
+        if not self.only_housenumber:
+            center = distance(doc)
+            if all(center < other for other, _ in points):
+                points.append((center, None))
+        return points
 
-    def convert(self):
-        # As in Search.convert, a document missing from the store is skipped.
-        for _id, doc in get_documents(*self.keys):
-            result = Result(doc)
-            for processor in config.REVERSE_RESULT_PROCESSORS:
-                valid = processor(self, result)
-                if valid is False:
-                    self.debug("Result removed by processor: %s", result)
-                    break
-            else:
-                self.results.append(result)
-                self.debug("%s (distance %s, score %s)", result, result.distance, result.score)
-        # Equal scores by _id: candidates come from sets, in no defined order.
-        self.results.sort(key=lambda r: (-r.score, r._id))
-        return self.results[: self.wanted]
+    def add_result(self, doc, housenumber):
+        # Several results can share a document: each one changes its own copy.
+        result = Result(dict(doc))
+        if housenumber:
+            result.housenumber = housenumber["raw"]
+            result.type = "housenumber"
+            result.update({k: v for k, v in housenumber.items() if k != "raw"})
+        for processor in config.REVERSE_RESULT_PROCESSORS:
+            if processor(self, result) is False:
+                self.debug("Result removed by processor: %s", result)
+                return
+        self.debug("%s (distance %s, score %s)", result, result.distance, result.score)
+        self.results.append(result)
 
 
 def search(
@@ -514,6 +508,6 @@ def search(
     return helper(query, lat=lat, lon=lon, **filters)
 
 
-def reverse(lat, lon, limit=1, verbose=False, **filters):
+def reverse(lat, lon, limit=1, verbose=False, max_distance=None, **filters):
     helper = Reverse(verbose=verbose)
-    return helper(lat, lon, limit, **filters)
+    return helper(lat, lon, limit, max_distance, **filters)

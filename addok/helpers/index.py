@@ -3,9 +3,9 @@ import redis
 
 from addok.config import config
 from addok.db import DB
-from addok.ds import get_document
+from addok.ds import DS, get_document
 
-from . import iter_pipe, keys, yielder
+from . import cells, is_latitude, is_longitude, iter_pipe, keys, yielder
 
 VALUE_SEPARATOR = "|~|"
 
@@ -56,17 +56,30 @@ def deindex_token(key, token):
 
 def index_documents(docs):
     pipe = DB.pipeline(transaction=False)
+    accepted = {}  # Last accepted version in this batch, None if deleted.
+    refused = {}  # Version to keep if there is none in the batch.
     for doc in docs:
         if not doc:
             continue
-        if doc.get("_action") in ["delete", "update"]:
-            key = keys.document_key(doc[config.ID_FIELD]).encode()
-            known_doc = get_document(key)
-            if known_doc:
-                deindex_document(known_doc)
-        if doc.get("_action") in ["index", "update", None]:
-            index_document(pipe, doc)
+        key = keys.document_key(doc[config.ID_FIELD])
+        action = doc.get("_action")
+        to_index = action in ["index", "update", None]
+        if to_index and not index_document(pipe, doc):
+            refused.setdefault(key, get_document(key.encode()))
+        elif to_index or action == "delete":
+            if action in ["delete", "update"]:
+                known_doc = get_document(key.encode())
+                if known_doc:
+                    deindex_document(known_doc)
+            accepted[key] = doc if to_index else None
         yield doc
+    # The store has been given the refused versions too: put back the right one.
+    for key, previous in refused.items():
+        kept = accepted.get(key, previous)
+        if kept:
+            DS.upsert((key, config.DOCUMENT_SERIALIZER.dumps(kept)))
+        else:
+            DS.remove(key)
     try:
         pipe.execute()
     except redis.RedisError as e:
@@ -75,14 +88,19 @@ def index_documents(docs):
 
 
 def index_document(pipe, doc, **kwargs):
+    """Return False, and add nothing to the pipe, if an indexer refuses the
+    document."""
     key = keys.document_key(doc[config.ID_FIELD])
     tokens = {}
+    already_queued = len(pipe)
     for indexer in config.INDEXERS:
         try:
             indexer.index(pipe, key, doc, tokens, **kwargs)
         except ValueError as e:
             print(e)
-            return  # Do not index.
+            del pipe.command_stack[already_queued:]
+            return False
+    return True
 
 
 def deindex_document(doc, **kwargs):
@@ -92,20 +110,38 @@ def deindex_document(doc, **kwargs):
         indexer.deindex(DB, key, doc, tokens, **kwargs)
 
 
-def index_geohash(pipe, key, lat, lon):
-    lat = float(lat)
-    lon = float(lon)
-    geoh = geohash.encode(lat, lon, config.GEOHASH_PRECISION)
-    geok = keys.geohash_key(geoh)
-    pipe.sadd(geok, key)
+def geohash_keys(points):
+    """Keys of the cells holding these points, each one once: the points of a
+    document often share their cells, above all the coarse ones."""
+    found = set()
+    for point in points:
+        lat, lon = float(point["lat"]), float(point["lon"])
+        geoh = geohash.encode(lat, lon, config.GEOHASH_PRECISION)
+        # A shorter geohash is the cell around.
+        found.update(keys.geohash_key(geoh[:p]) for p in cells.precisions())
+    return found
 
 
-def deindex_geohash(key, lat, lon):
-    lat = float(lat)
-    lon = float(lon)
-    geoh = geohash.encode(lat, lon, config.GEOHASH_PRECISION)
-    geok = keys.geohash_key(geoh)
-    DB.srem(geok, key)
+def check_coordinates(point):
+    lat, lon = point.get("lat"), point.get("lon")
+    try:
+        valid = is_latitude(float(lat)) and is_longitude(float(lon))
+    except (TypeError, ValueError):
+        valid = False
+    if not valid:
+        raise ValueError(f"Invalid coordinates: lat={lat!r}, lon={lon!r}")
+
+
+def index_geohash(pipe, key, points):
+    for point in points:
+        check_coordinates(point)
+    for geok in geohash_keys(points):
+        pipe.sadd(geok, key)
+
+
+def deindex_geohash(key, points):
+    for geok in geohash_keys(points):
+        DB.srem(geok, key)
 
 
 def check_type_and_transform_to_array(name, values):
@@ -156,25 +192,23 @@ class FieldsIndexer:
 class GeohashIndexer:
     @staticmethod
     def index(pipe, key, doc, tokens, **kwargs):
-        index_geohash(pipe, key, doc["lat"], doc["lon"])
+        index_geohash(pipe, key, [doc])
 
     @staticmethod
     def deindex(db, key, doc, tokens, **kwargs):
-        deindex_geohash(key, doc["lat"], doc["lon"])
+        deindex_geohash(key, [doc])
 
 
 class HousenumbersIndexer:
     @staticmethod
     def index(pipe, key, doc, tokens, **kwargs):
         housenumbers = doc.get("housenumbers", {})
-        for _number, data in housenumbers.items():
-            index_geohash(pipe, key, data["lat"], data["lon"])
+        index_geohash(pipe, key, housenumbers.values())
 
     @staticmethod
     def deindex(db, key, doc, tokens, **kwargs):
         housenumbers = doc.get("housenumbers", {})
-        for _token, data in housenumbers.items():
-            deindex_geohash(key, data["lat"], data["lon"])
+        deindex_geohash(key, housenumbers.values())
 
 
 class FiltersIndexer:
@@ -216,6 +250,10 @@ def prepare_housenumbers(doc):
     if housenumbers:
         doc["housenumbers"] = {}
         for number, data in housenumbers.items():
+            if not number.strip():
+                doc_id = doc.get(config.ID_FIELD) or doc.get("id")
+                print(f"Empty housenumber ignored in document {doc_id}")
+                continue
             # Housenumber may have multiple tokens (eg.: "dix huit").
             token = "".join(list(preprocess(number)))
             data["raw"] = number

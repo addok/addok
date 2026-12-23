@@ -4,6 +4,8 @@
 
 - Python 3.9 is no longer supported (end of life since October 2025).
 - `LOG_DIR` now defaults to the current directory instead of the directory of the addok package (`site-packages`). addok stops at startup if it cannot write there while `LOG_QUERIES`, `LOG_NOT_FOUND` or `SLOW_QUERIES` is on.
+- addok stops at startup with a `GEOHASH_PRECISION` other than 7 or 8, unless `GEOHASH_COARSE_PRECISIONS` is set to match it.
+- `/reverse` orders its results by distance only: a score added by a custom function of `REVERSE_RESULT_PROCESSORS_PYPATHS` no longer changes their order.
 
 ### Changes
 
@@ -13,6 +15,9 @@
 - The temporary `setuptools < 81` build pin is removed; building requires setuptools 77 or later.
 - Searches use less CPU, in addok and in Redis, with the same results.
 - A search with `type=housenumber` and no housenumber in the query returns at once.
+- `/reverse` finds the nearest results up to 10 km away, instead of a few hundred meters (`REVERSE_MAX_DISTANCE`, or `max_distance` in the request), and is faster. Documents must be reindexed.
+- With a `limit`, `/reverse` returns the nearest housenumbers, even of the same street, instead of one per street (#[545](https://github.com/addok/addok/issues/545)).
+- Documents are also indexed in wider geohash cells (`GEOHASH_COARSE_PRECISIONS`), which takes about 4 % more memory in Redis for the whole of France.
 
 ### Removed
 
@@ -28,6 +33,10 @@
 - A filtered search whose meaningful words find nothing tries its common words within the filters before the filters alone.
 - A latitude or longitude of 0 is taken into account.
 - `/search` and `/reverse` answer 400 to a `limit` outside 1..100.
+- `/search` and `/reverse` answer 400, instead of failing, to a latitude of 90 and to `nan` coordinates.
+- A document refused at import (no name, empty coordinates) no longer stays partly indexed, which made `/reverse` fail around it. If a valid version was already indexed, it is kept.
+- A document or a housenumber with a missing, null or out of range latitude or longitude makes the import refuse the document, instead of stopping or accepting it.
+- An empty housenumber is ignored at import, with a message.
 - Reverse no longer fails in verbose mode.
 - Reverse skips a candidate whose document is missing, as search does, instead of failing.
 - An `AttributeError` raised in a plugin's hook is no longer swallowed.

@@ -9,6 +9,7 @@ import falcon
 from addok.config import config
 from addok.core import reverse, search
 from addok.db import DB
+from addok.helpers import cells, is_latitude, is_longitude
 from addok.helpers.text import EntityTooLarge
 
 notfound_logger = None
@@ -161,9 +162,9 @@ class View:
         lat = self.parse_float(req, "lat", "latitude")
         lon = self.parse_float(req, "lon", "lng", "long", "longitude")
 
-        if lon and (lon > 180 or lon < -180):
+        if lon is not None and not is_longitude(lon):
             raise falcon.HTTPInvalidParam("out of range", "lon")
-        elif lat and (lat > 90 or lat < -90):
+        elif lat is not None and not is_latitude(lat):
             raise falcon.HTTPInvalidParam("out of range", "lat")
         return lon, lat
 
@@ -219,8 +220,14 @@ class Reverse(View):
         limit = req.get_param_as_int("limit", default=1)
         if limit < 1 or limit > 100:
             raise falcon.HTTPInvalidParam("out of range (1..100)", "limit")
+        max_distance = req.get_param_as_int("max_distance")
+        reach = int(cells.reach() * 1000)
+        if max_distance is not None and not 1 <= max_distance <= reach:
+            raise falcon.HTTPInvalidParam(f"out of range (1..{reach})", "max_distance")
         filters = self.match_filters(req)
-        results = reverse(lat=lat, lon=lon, limit=limit, **filters)
+        results = reverse(
+            lat=lat, lon=lon, limit=limit, max_distance=max_distance, **filters
+        )
         self.render(req, resp, results, filters=filters, limit=limit)
 
 

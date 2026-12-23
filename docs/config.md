@@ -266,6 +266,14 @@ See [Geohash on Wikipedia](http://en.wikipedia.org/wiki/Geohash).
 
     GEOHASH_PRECISION = 8
 
+#### GEOHASH_COARSE_PRECISIONS (list of ints)
+Wider geohashes, also indexed, that `/reverse/` uses to look farther when there
+is nothing near the point. They must be lower than `GEOHASH_PRECISION`, and at
+most one can be skipped between two precisions. Changing them requires
+reindexing the documents.
+
+    GEOHASH_COARSE_PRECISIONS = [6, 5, 4]
+
 #### IMPORTANCE_WEIGHT (float)
 The max inherent score of a document in the final score.
 
@@ -385,6 +393,13 @@ Additional processors that are run only at query time. By default, only
     QUERY_PROCESSORS_PYPATHS = (
         'addok.helpers.text.check_query_length',
     )
+
+#### REVERSE_MAX_DISTANCE (int)
+Distance, in meters, beyond which `/reverse/` returns nothing, unless the
+request gives its own `max_distance`. The widest of `GEOHASH_COARSE_PRECISIONS`
+sets the highest value allowed: 19533 with 4, 4883 with 5.
+
+    REVERSE_MAX_DISTANCE = 10000
 
 #### RESULTS_COLLECTORS_PYPATHS (iterable of Python paths)
 Addok will try each of those in the given order for searching matching results.

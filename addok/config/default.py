@@ -40,6 +40,11 @@ MIN_SCORE = 0.1
 QUERY_MAX_LENGTH = 200
 
 GEOHASH_PRECISION = 7
+# Wider cells, also indexed, to look farther than the ones above.
+GEOHASH_COARSE_PRECISIONS = [6, 5, 4]
+
+# Distance, in meters, beyond which a reverse returns nothing.
+REVERSE_MAX_DISTANCE = 10000
 
 MIN_EDGE_NGRAMS = 3
 MAX_EDGE_NGRAMS = 20

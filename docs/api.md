@@ -120,8 +120,15 @@ Parameters:
 
 - **lat**/**lon** *(required)*: center to reverse geocode (**lng** is also
   accepted instead of **lon**)
+- **limit**: number of results to return, from 1 to 100 (default: 1)
+- **max_distance**: distance in meters beyond which nothing is returned (default:
+  [REVERSE_MAX_DISTANCE](config.md))
 - every filter that has been declared in the [config](config.md) is available as
   parameters
+
+Results are the nearest points: several housenumbers of the same street can be
+returned. There are fewer than `limit` only when no more are within
+`max_distance`.
 
 Multi-value filters (with OR logic) are supported the same way as in `/search/`.
 See [Multi-value filters](#multi-value-filters) above for details.

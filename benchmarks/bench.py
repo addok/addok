@@ -285,7 +285,8 @@ def worker(queries, offset, warmup_s, seconds, results):
 
 def load(ds, args):
     use_index(ds, args.index)
-    mix = ds.meta["load_mix"]  # {"series" or "series:typing": weight}, a frozen choice.
+    # {"series" or "series:typing": weight}, a frozen choice.
+    mix = dict.fromkeys(args.series, 1) or ds.meta["load_mix"]
     played = {}
     for key in mix:  # Autocomplete on, as most interactive clients.
         name, _, how = key.partition(":")
@@ -368,6 +369,8 @@ def main():
     p.add_argument("names", nargs="+")
     p.add_argument("--series", nargs="*")
     p = commands.add_parser("load", help="load test with parallel processes")
+    p.add_argument("series", nargs="*",
+                   help="played in equal parts (default: the mix of the dataset)")
     p.add_argument("--index", required=True)
     p.add_argument("--workers", default="1,2,4,8")
     p.add_argument("--seconds", type=int, default=60)
