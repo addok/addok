@@ -3,7 +3,7 @@ import random
 import pytest
 
 from addok.db import DB
-from addok.helpers import scripts
+from addok.helpers import cells, scripts
 
 
 def test_manual_scan(factory):
@@ -234,3 +234,36 @@ def test_zinter_top_with_infinite_scores():
     for limit in (1, 2, 3, 10):
         expected, got = zinter_both(["w|word", "f|filter"], limit, *WALK)
         assert got == expected
+
+
+def test_nearby(factory):
+    def add(name, lat, **kwargs):
+        doc = factory(name=name, lat=lat, lon=2, **kwargs)
+        return "d|{}".format(doc["_id"]).encode()
+
+    # Around (40, 2): within the cells of precision 7 and 6.
+    near = add("rue de la mairie", 40)
+    important = add("rue de la mairie", 40, importance=1)
+    farther = add("rue de la mairie", 40.006, importance=1)
+    house = add("rue de la maison", 40.006)
+    add("place de la gare", 40)
+    add("rue de la mairie", 48)
+    around = [f"g|{cell}" for cell in next(cells.neighborhood(40, 2))]
+
+    def nearby(words, limit, completions=()):
+        return scripts.nearby(
+            keys=[*words, *around, *completions],
+            args=["tmp", len(words), len(around), limit],
+        )
+
+    words = ["w|rue", "w|mairie"]
+    # The nearest cells first, then the best scores. The limit is for each
+    # precision, whose cells also hold what the finer ones gave.
+    assert nearby(words, 10) == [important, near, farther]
+    assert nearby(words, 1) == [important, farther]
+    assert nearby(["w|rue"], 10) == [important, near, farther, house]
+    completions = ["w|maison", "w|mairie"]
+    assert nearby(["w|rue"], 10, completions) == [important, near, farther, house]
+    assert nearby(["w|rue"], 10, ["w|maison"]) == [house]
+    assert nearby([], 10, ["w|mairie"]) == [important, near, farther]
+    assert not DB.keys("tmp*")

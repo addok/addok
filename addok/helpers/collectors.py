@@ -5,6 +5,7 @@ from addok.config import config
 from addok.db import DB
 from addok.helpers import keys as dbkeys
 from addok.helpers import scripts
+from addok.helpers.nearby import add_nearby
 from addok.pairs import pair_key
 
 
@@ -29,11 +30,18 @@ def only_commons(helper):
     if helper.only_commons:
         # Only common terms, shortcut to search
         keys = [t.db_key for t in helper.tokens]
-        if helper.geohash_key:
-            keys.append(helper.geohash_key)
-            helper.debug("Adding geohash %s", helper.geohash_key)
-        if len(keys) == 1 or helper.geohash_key:
+        if len(keys) == 1:
             helper.add_to_bucket(keys)
+        if helper.has_center:
+            words = sorted(helper.tokens, key=lambda t: t.frequency)
+            around = [t.db_key for t in words] + helper.filters
+            add_nearby(helper, (around, ()))
+            if helper.nearby_full and helper.bucket_dry:
+                # Only the best others are useful: first try a scan, because an
+                # intersection of frequent words is slow.
+                ids = scripts.manual_scan(keys=around, args=[helper.enough])
+                helper.bucket.update(ids)
+                helper.debug("%s results after scan", len(helper.bucket))
         if helper.bucket_dry and len(keys) > 1:
             # Scan the less frequent token.
             helper.tokens.sort(key=lambda t: t.frequency)
@@ -71,6 +79,11 @@ def only_commons(helper):
                 ids = scripts.manual_scan(keys=keys, args=[helper.wanted])
                 helper.bucket.update(ids)
                 helper.debug("%s results after scan", len(helper.bucket))
+        if helper.bucket_empty and helper.geohash_key:
+            # An empty bucket would make the next collectors run slow lookups.
+            helper.debug("Nothing found by the scan, look in the finest cells")
+            helper.add_to_bucket([*around, helper.geohash_key])
+        return helper.nearby_full
 
 
 def bucket_with_meaningful(helper):
@@ -113,9 +126,9 @@ def reduce_with_other_commons(helper):
 
 
 def ensure_geohash_results_are_included_if_center_is_given(helper):
-    if helper.bucket_overflow and helper.geohash_key:
+    if helper.bucket_overflow and helper.has_center:
         helper.debug("Bucket overflow and center, force nearby look up")
-        helper.add_to_bucket(helper.keys + [helper.geohash_key], max(helper.wanted, 10))
+        add_nearby(helper, (helper.keys + helper.filters, ()))
 
 
 def extend_results_reducing_tokens(helper):

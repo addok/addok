@@ -16,6 +16,10 @@ REDIS = {
 BUCKET_MIN = 10
 BUCKET_MAX = 100
 
+# With a center, max number of documents each lookup retrieves around it, for each
+# geohash precision.
+NEARBY_MAX = 40
+
 # Multi-value filter configuration
 
 # Separator for splitting filter values (e.g., "street city" → ["street", "city"]).

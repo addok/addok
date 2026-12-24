@@ -286,6 +286,9 @@ class Search(BaseHelper):
         self._geohash_key = None
         self.results = {}
         self.bucket = set([])  # No duplicates.
+        self.others = set([])  # Of the bucket, not among the best of a lookup.
+        self.nearby = set([])  # See addok.helpers.nearby.
+        self.nearby_full = False  # Enough of them match the query.
         self.meaningful = []
         self.not_found = []
         self.common = []
@@ -312,6 +315,10 @@ class Search(BaseHelper):
             if collector(self):
                 break
         return list(self.render())
+
+    @property
+    def has_center(self):
+        return self.lat is not None and self.lon is not None
 
     @property
     def geohash_key(self):
@@ -347,7 +354,7 @@ class Search(BaseHelper):
                 if key.startswith(dbkeys.TOKEN_PREFIX):
                     ids = DB.zrevrange(key, 0, limit - 1)
                 else:
-                    ids = DB.smembers(key)
+                    return DB.smembers(key)
             else:
                 keys = set(keys)
                 words = [k for k in keys if k.startswith(dbkeys.TOKEN_PREFIX)]
@@ -357,6 +364,10 @@ class Search(BaseHelper):
                     ids = scripts.zinter_top(keys=keys, args=[self.pid, limit])
                 else:
                     ids = scripts.zinter(keys=keys, args=[self.pid, limit])
+        if len(ids) >= limit:
+            # Truncated: maybe not all of them are worth scoring, see candidates.
+            self.others.update(ids[self.enough :])
+            self.others.difference_update(ids[: self.enough])
         return set(ids)
 
     def add_to_bucket(self, keys, limit=None):
@@ -369,12 +380,19 @@ class Search(BaseHelper):
     def new_bucket(self, keys, limit=0):
         self.debug("New bucket with keys %s and limit %s", keys, limit)
         self.matched_keys = set([k for k in keys if k.startswith(dbkeys.TOKEN_PREFIX)])
+        self.others = set([])
         self.bucket = self.intersect(keys, limit)
         self.debug("%s ids in bucket so far", len(self.bucket))
 
-    def convert(self):
+    @property
+    def enough(self):
+        return max(self.wanted, config.BUCKET_MIN)
+
+    def convert(self, ids=None):
         self.debug("Computing results")
-        ids = [i for i in self.bucket if i not in self.results]
+        if ids is None:
+            ids = self.candidates
+        ids = [i for i in ids if i not in self.results]
         if ids:
             documents = get_documents(*ids)
             self.debug("Done getting results data")
@@ -389,9 +407,17 @@ class Search(BaseHelper):
         self.debug("Done computing results")
 
     @property
+    def candidates(self):
+        ids = self.bucket
+        if self.nearby_full:
+            # Loading and scoring documents takes most of the time.
+            self.debug("Enough results near the center, only the best others")
+            ids = ids - self.others
+        return ids | self.nearby
+
+    @property
     def bucket_full(self):
-        l = len(self.bucket)
-        return l >= self.wanted and l < config.BUCKET_MAX
+        return len(self.bucket) >= self.wanted and not self.bucket_overflow
 
     @property
     def bucket_overflow(self):
@@ -407,13 +433,11 @@ class Search(BaseHelper):
 
     @property
     def cream(self):
-        return len(
-            [
-                r
-                for _id, r in self.results.items()
-                if r.str_distance >= config.MATCH_THRESHOLD
-            ]
-        )
+        return self.count_cream(self.results, config.MATCH_THRESHOLD)
+
+    def count_cream(self, ids, threshold):
+        results = [self.results[i] for i in ids if i in self.results]
+        return sum(r.str_distance >= threshold for r in results)
 
     def has_cream(self):
         if (

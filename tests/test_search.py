@@ -864,3 +864,116 @@ def test_dropped_meaningful_word_falls_back_to_filters(factory, config):
     street = factory(name="impasse du bois", postcode="11111")
     ids = [r.id for r in search("impasse du bois moulin", postcode="11111")]
     assert street["id"] in ids
+
+
+def north(km, lat=40):
+    """Latitude of a place some km north of another one."""
+    return lat + km / 111.2
+
+
+@pytest.fixture
+def far(factory, config):
+    """Create more documents than searches read, far away and important."""
+    config.BUCKET_MAX = 5
+    config.BUCKET_MIN = 2
+
+    def _(name, **kwargs):
+        for _ in range(10):
+            factory(name=name, lat=10, lon=20, importance=0.5, **kwargs)
+
+    return _
+
+
+@pytest.mark.parametrize("km", [0, 0.5, 2, 5, 15])
+@pytest.mark.parametrize("common_threshold", [3, 100])
+def test_nearby_street_should_be_found(factory, config, far, km, common_threshold):
+    config.COMMON_THRESHOLD = common_threshold
+    far("rue de la mairie")
+    expected = factory(name="rue de la mairie", lat=north(km), lon=2, importance=0.4)
+    results = search("rue de la mairie", lat=40, lon=2, limit=5)
+    assert results[0].id == expected["id"]
+    assert len(results) == 5
+
+
+@pytest.mark.parametrize("km", [0.3, 3, 15])
+def test_nearby_locality_should_be_found(factory, config, far, km):
+    far("la borie", type="locality")
+    config.BUCKET_MIN = 10
+    for i in range(5):  # Nearer, with the same words.
+        factory(name="chemin de la borie", lat=north(i / 100), lon=2)
+    expected = factory(name="la borie", type="locality", lat=north(km), lon=2)
+    results = search("la borie", lat=40, lon=2)
+    assert expected["id"] in [r.id for r in results]
+
+
+@pytest.mark.parametrize("autocomplete", [True, False])
+def test_nearby_street_should_match_the_filters(factory, far, autocomplete):
+    far("rue de la mairie")
+    factory(name="rue de la mairie", lat=40, lon=2, type="locality")
+    expected = factory(name="rue de la mairie", lat=north(5), lon=2)
+    results = search(
+        "rue de la mairie", lat=40, lon=2, autocomplete=autocomplete, type="street"
+    )
+    assert results[0].id == expected["id"]
+    assert {r.type for r in results} == {"street"}
+
+
+def test_sparse_data_can_be_looked_for_farther(factory, config, far):
+    config.GEOHASH_COARSE_PRECISIONS = [6, 5, 4, 3]
+    far("rue de la mairie")
+    expected = factory(name="rue de la mairie", lat=north(120), lon=2, importance=0.4)
+    results = search("rue de la mairie", lat=40, lon=2)
+    assert results[0].id == expected["id"]
+
+
+def test_nearby_streets_should_not_hide_a_misspelled_city(factory, config):
+    config.BUCKET_MIN = 2
+    config.BUCKET_MAX = 20
+    for i in range(10):
+        factory(name="rue de paris", city="Lyon", lat=north(5 + i), lon=2)
+        factory(name="rue de paris", city="Nantes", lat=10, lon=20, importance=1)
+    expected = factory(name="rue de paris", city="Marseille", lat=45, lon=4)
+    # "marsielle" is unknown: only the label tells the right street.
+    results = search("rue de paris marsielle", lat=40, lon=2)
+    assert results[0].id == expected["id"]
+
+
+@pytest.mark.parametrize("common_threshold", [3, 100])
+def test_words_of_the_city_are_not_enough(factory, config, far, common_threshold):
+    config.COMMON_THRESHOLD = common_threshold
+    far("rue de lyon", city="Paris")
+    # They have all the words, thanks to their city.
+    for i in range(30):
+        factory(name=f"rue de mirabeau {i}", city="Lyon", lat=north(i / 100), lon=2)
+    expected = factory(name="rue de lyon", city="Lyon", lat=north(3), lon=2)
+    results = search("rue de lyon", lat=40, lon=2, limit=5)
+    assert results[0].id == expected["id"]
+
+
+def test_nearby_documents_should_not_stop_the_scan(factory, config):
+    config.COMMON_THRESHOLD = 3
+    config.INTERSECT_LIMIT = 5
+    config.BUCKET_MIN = 2
+    for i in range(10):
+        factory(name=f"impasse du chemin {i}", lat=north(i / 10), lon=2)
+    expected = factory(name="impasse chemin", lat=45, lon=4, importance=1)
+    results = search("impasse chemin", lat=40, lon=2, autocomplete=True)
+    assert results[0].id == expected["id"]
+
+
+@pytest.mark.parametrize("limit", [5, 30])
+def test_nearby_documents_should_follow_the_limit(factory, config, far, limit):
+    config.NEARBY_MAX = 5
+    far("rue de la mairie")
+    ids = {
+        factory(name="rue de la mairie", lat=north(i / 10), lon=2)["id"]
+        for i in range(40)
+    }
+    results = search("rue de la mairie", lat=40, lon=2, limit=limit)
+    assert len(results) == limit
+    assert {r.id for r in results} <= ids
+
+
+def _names(query):
+    found = search(query, lat=40, lon=2, autocomplete=True)
+    return [r.name for r in found]

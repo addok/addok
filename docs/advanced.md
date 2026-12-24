@@ -402,7 +402,8 @@ Each collector has its own heuristic, for example:
 
 - `addok.autocomplete.only_commons_but_geohash_try_autocomplete_collector`: there
   are only common tokens (so high cost of intersect), but there is a location bias
-  in the request, so let's intersect those common tokens PLUS the geohash set
+  in the request, so let's intersect those common tokens PLUS the geohash sets
+  around the center
 - `addok.helpers.collectors.no_tokens_but_housenumbers_and_geohash` : very specific
   case for searches starting with a housenumber, like `8 rue des` when autocomplete
   is active.
@@ -410,7 +411,15 @@ Each collector has its own heuristic, for example:
 - `addok.helpers.collectors.only_commons`: this is one of the main collectors,
   that deals with case where we have only common tokens. It intelligently chooses
   between Redis intersection and manual scan based on token frequency and filter
-  size, using the most selective option available
+  size, using the most selective option available. If there is a location bias in
+  the request, it also looks for the documents around the center, and no other
+  collector runs when enough of them match the query
+- `addok.helpers.collectors.ensure_geohash_results_are_included_if_center_is_given`:
+  there are more documents than addok can score, and a location bias in the request,
+  so let's look for the ones around the center. Geohash sets are read from the
+  finest to the widest (`config.GEOHASH_COARSE_PRECISIONS`), until there are
+  `config.BUCKET_MIN` documents (or the `limit` of the request, if higher) whose
+  name matches the query. They come in addition to the others
 - `addok.fuzzy.fuzzy_collector`: we'll try to extend tokens with fuzzy matching
   to find more results in case the bucket is empty
 - `addok.helpers.collectors.extend_results_extrapoling_relations`: that one tries

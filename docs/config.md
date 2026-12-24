@@ -230,6 +230,10 @@ The min number of items addok will try to fetch from Redis before scoring and
 sorting them. Note that **this is not the number of returned results**.
 This may impact performances a lot.
 
+With a center, it is also how many results that match the query are enough
+around it (or the `limit` of the request, if higher): below this number, addok
+looks farther (see `GEOHASH_COARSE_PRECISIONS`).
+
     BUCKET_MIN = 10
 
 #### BUCKET_MAX (int)
@@ -238,6 +242,14 @@ sorting them. Note that **this is not the number of returned results**.
 This may impact performances a lot.
 
     BUCKET_MAX = 100
+
+#### NEARBY_MAX (int)
+With a center, the max number of items each lookup will try to fetch around it,
+for each geohash precision, in addition to `BUCKET_MAX`. The higher, the more
+nearby results are found when many documents have the words of the query, and the
+slower the search.
+
+    NEARBY_MAX = 40
 
 #### COMMON_THRESHOLD (int)
 Above this threshold, terms are considered commons, and thus with less importance
@@ -267,10 +279,14 @@ See [Geohash on Wikipedia](http://en.wikipedia.org/wiki/Geohash).
     GEOHASH_PRECISION = 8
 
 #### GEOHASH_COARSE_PRECISIONS (list of ints)
-Wider geohashes, also indexed, that `/reverse/` uses to look farther when there
-is nothing near the point. They must be lower than `GEOHASH_PRECISION`, and at
-most one can be skipped between two precisions. Changing them requires
-reindexing the documents.
+Wider geohashes, also indexed, that `/reverse/`, and `/search/` with a center,
+use to look farther when there is not enough near the point. They must be lower
+than `GEOHASH_PRECISION`, and at most one can be skipped between two precisions.
+Changing them requires reindexing the documents.
+
+The lowest one sets how far a search looks for documents around its center: about
+20 km with 4, more than 100 km with 3. Farther documents are still found, but only
+by their text and their importance. With sparse data, add 3.
 
     GEOHASH_COARSE_PRECISIONS = [6, 5, 4]
 
