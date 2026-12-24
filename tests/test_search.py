@@ -898,7 +898,7 @@ def test_nearby_street_should_be_found(factory, config, far, km, common_threshol
     assert len(results) == 5
 
 
-@pytest.mark.parametrize("query", ["mair", "rue de la mairi"])
+@pytest.mark.parametrize("query", ["mair", "rue de la mai", "rue de la mairi"])
 @pytest.mark.parametrize("common_threshold", [3, 100])
 def test_nearby_street_should_be_found_while_typing(
     factory, config, far, query, common_threshold
@@ -967,6 +967,51 @@ def test_sparse_data_can_be_looked_for_farther(factory, config, far):
     expected = factory(name="rue de la mairie", lat=north(120), lon=2, importance=0.4)
     results = search("rue de la mairie", lat=40, lon=2)
     assert results[0].id == expected["id"]
+
+
+@pytest.mark.parametrize(
+    "beginning_km, whole_km, first",
+    [
+        (2, 300, "beginning"),
+        (5, 300, "beginning"),
+        (2, 20, "beginning"),
+        (2, 5, "whole"),
+        (10, 300, "whole"),
+    ],
+)
+@pytest.mark.parametrize("times", [1, 10])
+def test_nearby_name_being_typed_or_whole_name_farther(
+    factory, config, beginning_km, whole_km, first, times
+):
+    config.GEO_DISTANCE_SCALE *= times
+
+    def street(name, km):
+        return factory(name=name, lat=north(km * times), lon=2, importance=0.5)["id"]
+
+    ids = {
+        "beginning": street("rue du château", beginning_km),
+        "whole": street("rue du chat", whole_km),
+    }
+    results = search("rue du chat", lat=40, lon=2, autocomplete=True)
+    assert len(results) == 2
+    assert results[0].id == ids[first]
+
+
+@pytest.mark.parametrize("value, first", [(0.9, "whole"), (0.96, "beginning")])
+def test_autocomplete_score_with_center(factory, config, value, first):
+    config.AUTOCOMPLETE_SCORE_WITH_CENTER = value
+    ids = {
+        "beginning": factory(name="rue du château", lat=north(2), lon=2)["id"],
+        "whole": factory(name="rue du chat", lat=north(300), lon=2)["id"],
+    }
+    results = search("rue du chat", lat=40, lon=2, autocomplete=True)
+    assert results[0].id == ids[first]
+    scores = {r.id: r._scores["str_distance"][0] for r in results}
+    assert scores == {ids["beginning"]: value, ids["whole"]: 1}
+    # Without a center, it does not change.
+    results = search("rue du chat", autocomplete=True)
+    scores = {r.id: r._scores["str_distance"][0] for r in results}
+    assert scores == {ids["beginning"]: 0.9, ids["whole"]: 1}
 
 
 def test_nearby_streets_should_not_hide_a_misspelled_city(factory, config):
@@ -1104,6 +1149,22 @@ def test_nearby_common_names_should_not_hide_a_large_city(
     )
     results = search("saint denis", lat=40, lon=2, autocomplete=autocomplete)
     assert results[0].id == city["id"]
+
+
+def test_frequent_words_being_typed_should_all_be_found_nearby(factory, config):
+    config.COMMON_THRESHOLD = 12
+    config.BUCKET_MAX = 20
+    for _ in range(14):
+        factory(name="rue mar", lat=10, lon=20, importance=0.5)
+    ends = ["ie", "tin", "ne", "ais", "cel", "chal", "got", "iage", "seille", "ion"]
+    for end in [*ends, "quis"]:
+        for _ in range(14):
+            factory(name=f"rue mar{end}", lat=10, lon=20, importance=0.5)
+    for _ in range(12):
+        factory(name="rue marguerite", lat=10, lon=20)
+    expected = factory(name="rue marguerite", lat=north(0.1), lon=2)
+    results = search("rue mar", lat=40, lon=2, autocomplete=True)
+    assert results[0].id == expected["id"]
 
 
 @pytest.mark.parametrize("filters", [{}, {"type": "municipality"}])

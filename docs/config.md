@@ -301,6 +301,15 @@ Replaces `IMPORTANCE_WEIGHT` in the final score when the search has a center
 
     IMPORTANCE_WEIGHT_WITH_CENTER = 0.03
 
+#### AUTOCOMPLETE_SCORE_WITH_CENTER (float)
+Text score of a name that starts with the query, with autocomplete and a center.
+1 is the score of the whole name. The closer to 1, the farther a nearby name
+being typed ranks before the same words elsewhere: by default, for `rue du chat`,
+a "rue du château" 2 km away comes before a "rue du chat" 20 km away, but after
+one 5 km away. Without a center, this score is 0.9.
+
+    AUTOCOMPLETE_SCORE_WITH_CENTER = 0.96
+
 #### GEO_DISTANCE_WEIGHT (float)
 The max inherent score of geographical distance to the provided center (if any) in the final score.
 

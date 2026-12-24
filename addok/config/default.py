@@ -155,6 +155,10 @@ IMPORTANCE_WEIGHT = 0.1
 # The same when a center is given: the distance matters more.
 IMPORTANCE_WEIGHT_WITH_CENTER = 0.03
 
+# Text score of a name that starts with the query, with autocomplete and a
+# center: 1 is the score of the whole name, 0.9 the one without a center.
+AUTOCOMPLETE_SCORE_WITH_CENTER = 0.96
+
 # Geographical distance importance on final score
 GEO_DISTANCE_WEIGHT = 0.1
 
