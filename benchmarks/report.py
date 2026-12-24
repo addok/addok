@@ -4,9 +4,15 @@ Results sharing a score are compared as a set: their order is not defined
 (see addok issue #927).
 """
 
-from bench import CHANGE_MS, CHANGE_RATIO, SLOW_MS, pct
+import math
+
+from bench import CHANGE_MS, CHANGE_RATIO, SLOW_MS, ident, pct, prefixes
 
 SLOWEST = 25
+LOST = 8
+# While typing with a center: a first result is far, a right answer is near, and
+# prefixes count from the third letter, the first that addok completes.
+FAR_KM, NEAR_KM, FROM_LETTER = 30, 10, 3
 
 
 def describe(query):
@@ -19,8 +25,9 @@ def describe(query):
     return text[:60] + (f" {params}" if params else "")
 
 
-def print_report(runs, series):
-    """runs: {name: {series: (meta, {id: record}, redis)}}; series: {series: {id: query}}."""
+def print_report(runs, series, whole):
+    """runs: {name: {series: (meta, {id: record}, redis)}}; series: {series: {id: query}},
+    as played; whole: {id: query}, before being typed keystroke by keystroke."""
     names = list(runs)
     # Only the queries measured in every run and still in the series files.
     queries = {qid: q for s, qs in series.items() for qid, q in qs.items()
@@ -41,6 +48,13 @@ def print_report(runs, series):
         print(f"- series **{s}**: {len(series[s])} queries{note}")
     print(f"\n## Response times (ms, {len(queries)} queries)\n")
     latency_table(records, queries)
+    typing = {runs[n][s][0]["typing"] for n in names for s in series}
+    if typing == {True}:
+        typing_table(records, whole)
+    elif typing == {False}:
+        answers_table(records, queries)
+    for name in names[1:]:
+        lost_answers(names[0], records[names[0]], name, records[name], queries)
     if len(names) == 1:
         single(records[names[0]], [runs[names[0]][s][2] for s in series], queries)
     else:
@@ -64,6 +78,104 @@ def latency_table(records, queries):
             cells.append(f"{pct(ms, .5):.1f} | {pct(ms, .95):.1f} | {pct(ms, .99):.1f} | {ms[-1]:.0f} | {slow}")
         print(f"| {cat} | {len(ids)} | {' | '.join(cells)} |")
     print()
+
+
+def answers_table(records, queries):
+    """Where the right answer is, for the queries that have an expected one."""
+    ids = [i for i, q in queries.items() if "expected" in q]
+    if not ids:
+        return
+    ranks = {n: {i: rank(r[i], queries[i]["expected"]) for i in ids} for n, r in records.items()}
+    print("## Right answer (% of the queries)\n")
+    print("| category | n | " + " | ".join(f"{n} first | further | missing" for n in ranks) + " |")
+    print("|---|---:|" + "---:|---:|---:|" * len(ranks))
+    for cat in dict.fromkeys(queries[i]["category"] for i in ids):
+        cells = []
+        of = [i for i in ids if queries[i]["category"] == cat]
+        for r in ranks.values():
+            first = sum(r[i] == 1 for i in of)
+            missing = sum(r[i] is None for i in of)
+            cells += [f"{100 * n / len(of):.1f}" for n in (first, len(of) - first - missing, missing)]
+        print(f"| {cat} | {len(of)} | {' | '.join(cells)} |")
+    print()
+
+
+def lost_answers(name_a, a, name_b, b, queries):
+    """An average can go up while some answers are lost: count and show them."""
+    kinds = {}
+    for qid, q in queries.items():
+        if "expected" in q:
+            found = tuple(rank(r[qid], q["expected"]) is not None for r in (a, b))
+            kinds.setdefault(q["category"], {}).setdefault(found, []).append(qid)
+    if not kinds:
+        return
+    print(f"## Right answers lost and gained ({name_a} → {name_b})\n")
+    print("In the results of one run and not of the other.\n")
+    print("| category | n | lost | gained |")
+    print("|---|---:|---:|---:|")
+    for cat, found in kinds.items():
+        lost, gained = (len(found.get(k, [])) for k in ((True, False), (False, True)))
+        print(f"| {cat} | {sum(map(len, found.values()))} | {lost} | {gained} |")
+    lost = {cat: found[True, False] for cat, found in kinds.items() if (True, False) in found}
+    if lost:
+        print(f"\n### Lost (at most {LOST} per category)\n")
+        print(f"| query | category | {name_a} | first result of {name_b} |")
+        print("|---|---|---:|---|")
+    for cat, ids in lost.items():
+        for qid in ids[:: math.ceil(len(ids) / LOST)]:
+            top = (b[qid].get("results") or [[None, 0, "∅"]])[0]
+            print(f"| {describe(queries[qid])} | {cat} | {rank(a[qid], queries[qid]['expected'])} | {top[2]} |")
+    print()
+
+
+def typing_table(records, whole):
+    """How many letters to type before the right answer is in the results, and
+    how often the first result is far when the right answer is near."""
+    typed = {i: [ident(p) for p in prefixes(q)] for i, q in whole.items() if "expected" in q}
+    typed = {i: ps for i, ps in typed.items() if all(p in r for r in records.values() for p in ps)}
+    if not typed:
+        return
+    never = float("inf")
+    near = {i for i, ps in typed.items() if is_near(whole[i]["expected"], records, ps)}
+    print("## While typing\n")
+    print("| category | n | whole query | " + " | ".join(f"{n} letters | never | far first" for n in records) + " |")
+    print("|---|---:|---:|" + "---:|---:|---:|" * len(records))
+    for cat in dict.fromkeys(whole[i]["category"] for i in typed):
+        of = [i for i in typed if whole[i]["category"] == cat]
+        cells = [f"{pct(sorted(len(typed[i]) for i in of), .5)}"]
+        for r in records.values():
+            letters = sorted(next((k for k, p in enumerate(typed[i], 1) if rank(r[p], whole[i]["expected"])), never)
+                             for i in of)
+            median = pct(letters, .5)
+            cells += ["never" if median == never else f"{median}", f"{100 * letters.count(never) / len(of):.1f} %"]
+            far = [is_far(r[p]) for i in of if i in near for p in typed[i][FROM_LETTER - 1:]]
+            cells.append(f"{100 * sum(far) / len(far):.1f} %" if far else "")
+        print(f"| {cat} | {len(of)} | {' | '.join(cells)} |")
+    print(f"""
+- letters: how many to type before the right answer is in the results (median, spaces not counted).
+- never: queries whose right answer never is.
+- far first: prefixes, from {FROM_LETTER} letters, whose first result is more than {FAR_KM} km away, or that
+  have no result, when the right answer is less than {NEAR_KM} km away.
+""")
+
+
+def is_far(record):
+    return not record.get("km") or record["km"][0] > FAR_KM
+
+
+def is_near(expected, records, ids):
+    """From any run that finds it. False when runs have no distance."""
+    for r in records.values():
+        if not all("km" in r[i] or "error" in r[i] for i in ids):
+            return False
+    return any(rank(r[i], expected) and r[i]["km"][rank(r[i], expected) - 1] <= NEAR_KM
+               for r in records.values() for i in ids)
+
+
+def rank(record, expected):
+    """1 for the first result, None when the right answer is missing."""
+    ids = [i for i, _, _ in record.get("results", [])]
+    return ids.index(expected) + 1 if expected in ids else None
 
 
 def heaviest_steps(steps, count=3):
