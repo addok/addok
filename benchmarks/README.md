@@ -56,12 +56,13 @@ installed.
   whose time changed (at least x1.5 and 2 ms) and those whose results changed.
 - For the queries that have an expected answer, `report` gives its place in the
   results: first, further, or missing. With `--typing`, it gives the number of
-  letters to type before it is in the results. With a center, it also gives how
-  often the first result is more than 30 km away while the right answer, whose
-  name begins with what is typed, is less than 10 km away. As an average hides
-  what gets worse, it counts the right answers found by the first run and not by
-  another one, and the other way round, with a sample of the lost ones. These
-  tables, and the response times, accept more than two runs.
+  letters to type before it is in the results, and the share of the prefixes
+  whose results have it. With a center, it also gives how often the first result
+  is more than 30 km away while the right answer, whose name begins with what is
+  typed, is at most 10 km away. As an average hides what gets worse, it counts
+  the right answers found by the first run and not by another one, and the other
+  way round, with a sample of the lost ones. These tables, and the response
+  times, accept more than two runs.
 
 Things to know when reading a comparison:
 
@@ -93,10 +94,13 @@ Each dataset is a folder next to `bench.py`:
 ```
 
 `expected` is optional: the `id` of the right answer, when the data tells it
-without any doubt.
+without any doubt. With a center, `expected_km` is its distance from the center,
+in kilometers, also taken from the data. It tells the report that the right
+answer is near, even when no run finds it. Without it, the query does not count
+among those whose right answer is near.
 
 ```json
-{"category": "center-city-large", "search": {"query": "Lyon", "lat": 45.61415, "lon": 5.18659}, "expected": "69123"}
+{"category": "center-city-large", "search": {"query": "Lyon", "lat": 45.61415, "lon": 5.18659}, "expected": "69123", "expected_km": 31.6}
 ```
 
 - An address or a city drawn from the data: itself.
@@ -105,9 +109,10 @@ without any doubt.
   village a little nearer, on purpose (see `GEO_DISTANCE_SCALE` in the
   configuration). These then count as "further".
 
-A query is identified by its content (without `expected`), so adding or editing
-lines leaves the other queries comparable. Parameters the installed addok does
-not know make the query fail instead of being taken as filters.
+A query is identified by its content (without `expected` and `expected_km`), so
+adding or editing lines leaves the other queries comparable. Parameters the
+installed addok does not know make the query fail instead of being taken as
+filters.
 
 To make addok more reliable on your own data, add a dataset folder, or add
 queries to an existing series. Keep series small: what matters is the variety

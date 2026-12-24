@@ -113,9 +113,10 @@ def lost_answers(name_a, a, name_b, b, queries):
     print("In the results of one run and not of the other.\n")
     print("| category | n | lost | gained |")
     print("|---|---:|---:|---:|")
-    for cat, found in kinds.items():
-        lost, gained = (len(found.get(k, [])) for k in ((True, False), (False, True)))
-        print(f"| {cat} | {sum(map(len, found.values()))} | {lost} | {gained} |")
+    for cat in [*kinds, "**all**"]:
+        of = [found for c, found in kinds.items() if cat in (c, "**all**")]
+        lost, gained = (sum(len(found.get(k, [])) for found in of) for k in ((True, False), (False, True)))
+        print(f"| {cat} | {sum(len(ids) for found in of for ids in found.values())} | {lost} | {gained} |")
     lost = {cat: found[True, False] for cat, found in kinds.items() if (True, False) in found}
     if lost:
         print(f"\n### Lost (at most {LOST} per category)\n")
@@ -129,47 +130,45 @@ def lost_answers(name_a, a, name_b, b, queries):
 
 
 def typing_table(records, whole):
-    """How many letters to type before the right answer is in the results, and
-    how often the first result is far when the right answer is near."""
+    """How many letters to type before the right answer is in the results, how
+    often it is in them at any moment, and how often the first result is far
+    when the right answer is near."""
     typed = {i: [ident(p) for p in prefixes(q)] for i, q in whole.items() if "expected" in q}
     typed = {i: ps for i, ps in typed.items() if all(p in r for r in records.values() for p in ps)}
     if not typed:
         return
     never = float("inf")
-    near = {i for i, ps in typed.items() if is_near(whole[i]["expected"], records, ps)}
+    near = {i for i in typed if whole[i].get("expected_km", math.inf) <= NEAR_KM}
     print("## While typing\n")
-    print("| category | n | whole query | " + " | ".join(f"{n} letters | never | far first" for n in records) + " |")
-    print("|---|---:|---:|" + "---:|---:|---:|" * len(records))
-    for cat in dict.fromkeys(whole[i]["category"] for i in typed):
-        of = [i for i in typed if whole[i]["category"] == cat]
+    print("| category | n | whole query | "
+          + " | ".join(f"{n} letters | never | found | far first" for n in records) + " |")
+    print("|---|---:|---:|" + "---:|---:|---:|---:|" * len(records))
+    for cat in [*dict.fromkeys(whole[i]["category"] for i in typed), "**all**"]:
+        of = [i for i in typed if cat in (whole[i]["category"], "**all**")]
         cells = [f"{pct(sorted(len(typed[i]) for i in of), .5)}"]
         for r in records.values():
             letters = sorted(next((k for k, p in enumerate(typed[i], 1) if rank(r[p], whole[i]["expected"])), never)
                              for i in of)
             median = pct(letters, .5)
             cells += ["never" if median == never else f"{median}", f"{100 * letters.count(never) / len(of):.1f} %"]
-            far = [is_far(r[p]) for i in of if i in near for p in typed[i][FROM_LETTER - 1:]]
-            cells.append(f"{100 * sum(far) / len(far):.1f} %" if far else "")
+            found = [rank(r[p], whole[i]["expected"]) is not None for i in of for p in typed[i]]
+            cells.append(f"{100 * sum(found) / len(found):.1f} %")
+            shown = [r[p] for i in of if i in near for p in typed[i][FROM_LETTER - 1:]]
+            # Older runs did not record the distance of their results.
+            known = shown and all("km" in s or "error" in s for s in shown)
+            cells.append(f"{100 * sum(map(is_far, shown)) / len(shown):.1f} %" if known else "")
         print(f"| {cat} | {len(of)} | {' | '.join(cells)} |")
     print(f"""
 - letters: how many to type before the right answer is in the results (median, spaces not counted).
 - never: queries whose right answer never is.
+- found: prefixes whose results have the right answer.
 - far first: prefixes, from {FROM_LETTER} letters, whose first result is more than {FAR_KM} km away, or that
-  have no result, when the right answer is less than {NEAR_KM} km away.
+  have no result, when the right answer is at most {NEAR_KM} km away, found or not.
 """)
 
 
 def is_far(record):
     return not record.get("km") or record["km"][0] > FAR_KM
-
-
-def is_near(expected, records, ids):
-    """From any run that finds it. False when runs have no distance."""
-    for r in records.values():
-        if not all("km" in r[i] or "error" in r[i] for i in ids):
-            return False
-    return any(rank(r[i], expected) and r[i]["km"][rank(r[i], expected) - 1] <= NEAR_KM
-               for r in records.values() for i in ids)
 
 
 def rank(record, expected):
