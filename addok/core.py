@@ -289,6 +289,8 @@ class Search(BaseHelper):
         self.others = set([])  # Of the bucket, not among the best of a lookup.
         self.nearby = set([])  # See addok.helpers.nearby.
         self.nearby_full = False  # Enough of them match the query.
+        self.completed = set([])  # Best ones for the last word being typed.
+        self.gathered = {}  # See addok.autocomplete.gather.
         self.meaningful = []
         self.not_found = []
         self.common = []
@@ -314,7 +316,10 @@ class Search(BaseHelper):
             self.debug("** %s **", collector.__name__.upper())
             if collector(self):
                 break
-        return list(self.render())
+        results = list(self.render())
+        if gathered := [key for key, _, _ in self.gathered.values() if key]:
+            DB.delete(*gathered)
+        return results
 
     @property
     def has_center(self):
@@ -413,7 +418,7 @@ class Search(BaseHelper):
             # Loading and scoring documents takes most of the time.
             self.debug("Enough results near the center, only the best others")
             ids = ids - self.others
-        return ids | self.nearby
+        return ids | self.nearby | self.completed
 
     @property
     def bucket_full(self):

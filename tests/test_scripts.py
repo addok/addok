@@ -267,3 +267,47 @@ def test_nearby(factory):
     assert nearby(["w|rue"], 10, ["w|maison"]) == [house]
     assert nearby([], 10, ["w|mairie"]) == [important, near, farther]
     assert not DB.keys("tmp*")
+
+
+def test_gather(factory):
+    def add(name, **kwargs):
+        return "d|{}".format(factory(name=name, **kwargs)["_id"]).encode()
+
+    town_hall, house = add("rue mairie"), add("rue maison", importance=1)
+    both = add("rue mairie maison")
+    other = add("place mairie")
+
+    def gather(words, completions, limit=100):
+        count, left = scripts.gather(
+            keys=words + completions, args=["dest", len(words), limit]
+        )
+        ids = DB.zrevrange("dest", 0, -1)
+        assert count == len(ids)
+        return ids, left
+
+    completions = ["w|mairie", "w|maison"]
+    assert gather(["w|rue"], completions) == ([house, town_hall, both], [])
+    ids, left = gather([], completions)
+    assert set(ids) == {town_hall, house, both, other}
+    # Rarest completions first: "mairie" has 3 documents, "maison" has 2.
+    assert gather(["w|rue"], completions, 4) == ([house, both], [b"w|mairie"])
+    assert 0 < DB.ttl("dest") <= 10
+    assert DB.keys("dest*") == [b"dest"]
+    assert scripts.gather(keys=["w|rue", "w|mairie"], args=["empty", 1, 1]) == [
+        0,
+        [b"w|mairie"],
+    ]
+    assert not DB.exists("empty")
+
+
+def test_gather_many_completions():
+    # More than Lua can unpack at once.
+    pipe = DB.pipeline()
+    for i in range(9000):
+        pipe.zadd(f"w|word{i}", {f"d|{i}": i, "d|shared": i})
+    pipe.execute()
+    count, left = scripts.gather(
+        keys=[f"w|word{i}" for i in range(9000)], args=["dest", 0, 100000]
+    )
+    assert (count, left) == (9001, [])
+    assert DB.zscore("dest", "d|shared") == 8999

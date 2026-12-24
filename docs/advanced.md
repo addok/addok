@@ -420,6 +420,8 @@ Each collector has its own heuristic, for example:
   finest to the widest (`config.GEOHASH_COARSE_PRECISIONS`), until there are
   `config.BUCKET_MIN` documents (or the `limit` of the request, if higher) whose
   name matches the query. They come in addition to the others
+- `addok.autocomplete.autocomplete_meaningful_collector`: complete the last token,
+  also around the center if there is a location bias in the request
 - `addok.fuzzy.fuzzy_collector`: we'll try to extend tokens with fuzzy matching
   to find more results in case the bucket is empty
 - `addok.helpers.collectors.extend_results_extrapoling_relations`: that one tries
