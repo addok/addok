@@ -13,7 +13,8 @@ DATASET is a folder next to this file (for instance ban/) holding:
   or {"category": ..., "reverse": {...}}, where the object holds the
   arguments of addok.core.search() or addok.core.reverse(): what the user
   means to type and its filters. How a search is played (autocomplete on or
-  off, whole or keystroke by keystroke) is chosen when running.
+  off, whole or keystroke by keystroke) is chosen when running. "expected",
+  when the data tells it, is the id of the right answer.
 
 The addok measured is the one installed with the Python running this script:
 install each version to measure in its own virtualenv.
@@ -65,6 +66,7 @@ class Dataset:
 
 
 def ident(query):
+    query = {k: v for k, v in query.items() if k != "expected"}
     return hashlib.sha1(json.dumps(query, sort_keys=True, ensure_ascii=False).encode()).hexdigest()[:12]
 
 
@@ -85,14 +87,16 @@ def play(queries, typing=False, sample=None):
         return queries
     played = {}
     for q in queries.values():
-        if "search" not in q:
-            continue
-        text = q["search"]["query"]
-        for i in range(1, len(text) + 1):
-            if text[i - 1] != " ":
-                prefix = {**q, "search": {**q["search"], "query": text[:i]}}
-                played.setdefault(ident(prefix), prefix)
+        for prefix in prefixes(q):
+            played.setdefault(ident(prefix), prefix)
     return played
+
+
+def prefixes(query):
+    """The searches sent while the query is typed, shortest first."""
+    text = query.get("search", {}).get("query", "")
+    return [{**query, "search": {**query["search"], "query": text[:i]}}
+            for i in range(1, len(text) + 1) if text[i - 1] != " "]
 
 
 def redis(*args):
@@ -244,6 +248,8 @@ def run(ds, args):
                 try:
                     results = call(core, accepted, query, autocomplete)
                     record["results"] = [[r.id, round(r.score, 6), str(r)] for r in results]
+                    if "lat" in query.get("search", {}):
+                        record["km"] = [round(r.distance / 1000, 1) for r in results]
                 except Exception as e:  # Recorded, not fatal.
                     record["error"] = f"{type(e).__name__}: {e}"
                 record["ms"] = min(record["ms"], round((time.perf_counter() - start) * 1000, 2))
@@ -334,13 +340,14 @@ def report(ds, args):
                 continue
             lines = [json.loads(line) for line in open(path)]
             runs[name][path.stem] = (lines[0]["meta"], {r["id"]: r for r in lines[1:-1]}, lines[-1]["redis"])
-    series = {}
+    series, whole = {}, {}
     for s in [s for s in runs[args.names[0]] if all(s in r for r in runs.values())]:
         series[s] = {}
         for name in args.names:  # The queries as each run played them.
             meta = runs[name][s][0]
             series[s].update(play(ds.series([s])[s], meta["typing"], meta["sample"]))
-    print_report(runs, series)
+            whole.update(play(ds.series([s])[s], sample=meta["sample"]))
+    print_report(runs, series, whole)
 
 
 def main():

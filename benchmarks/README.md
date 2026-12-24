@@ -2,8 +2,9 @@
 
 Measure addok's response times and results on a real dataset, to spot
 regressions and slow queries when addok, its plugins or its configuration
-change. There is no expected answer: a run is compared to another run, for
-example the last release against a branch.
+change. A run is compared to another run, for example the last release against a
+branch. When the data tells the right answer to a query, the report also says
+how often each run finds it.
 
 It runs locally, on demand: a whole country takes several GB of memory in Redis.
 
@@ -53,6 +54,14 @@ installed.
 - `report` on one run lists times per category, slowest queries with their
   longest steps, Redis commands and errors. On two runs, it lists the queries
   whose time changed (at least x1.5 and 2 ms) and those whose results changed.
+- For the queries that have an expected answer, `report` gives its place in the
+  results: first, further, or missing. With `--typing`, it gives the number of
+  letters to type before it is in the results. With a center, it also gives how
+  often the first result is more than 30 km away while the right answer, whose
+  name begins with what is typed, is less than 10 km away. As an average hides
+  what gets worse, it counts the right answers found by the first run and not by
+  another one, and the other way round, with a sample of the lost ones. These
+  tables, and the response times, accept more than two runs.
 
 Things to know when reading a comparison:
 
@@ -83,9 +92,22 @@ Each dataset is a folder next to `bench.py`:
 {"category": "reverse-type", "reverse": {"lat": 47.2295, "lon": 0.2503, "type": "street"}}
 ```
 
-A query is identified by its content, so adding or editing lines leaves the
-other queries comparable. Parameters the installed addok does not know make the
-query fail instead of being taken as filters.
+`expected` is optional: the `id` of the right answer, when the data tells it
+without any doubt.
+
+```json
+{"category": "center-city-large", "search": {"query": "Lyon", "lat": 45.61415, "lon": 5.18659}, "expected": "69123"}
+```
+
+- An address or a city drawn from the data: itself.
+- A name alone, with a center: the nearest place of that name. It is a
+  convention: addok may rank a street of a large city before the one of a
+  village a little nearer, on purpose (see `GEO_DISTANCE_SCALE` in the
+  configuration). These then count as "further".
+
+A query is identified by its content (without `expected`), so adding or editing
+lines leaves the other queries comparable. Parameters the installed addok does
+not know make the query fail instead of being taken as filters.
 
 To make addok more reliable on your own data, add a dataset folder, or add
 queries to an existing series. Keep series small: what matters is the variety
