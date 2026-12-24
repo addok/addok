@@ -14,7 +14,8 @@ DATASET is a folder next to this file (for instance ban/) holding:
   arguments of addok.core.search() or addok.core.reverse(): what the user
   means to type and its filters. How a search is played (autocomplete on or
   off, whole or keystroke by keystroke) is chosen when running. "expected",
-  when the data tells it, is the id of the right answer.
+  when the data tells it, is the id of the right answer, and "expected_km" its
+  distance from the center of the search.
 
 The addok measured is the one installed with the Python running this script:
 install each version to measure in its own virtualenv.
@@ -66,7 +67,7 @@ class Dataset:
 
 
 def ident(query):
-    query = {k: v for k, v in query.items() if k != "expected"}
+    query = {k: v for k, v in query.items() if k not in ("expected", "expected_km")}
     return hashlib.sha1(json.dumps(query, sort_keys=True, ensure_ascii=False).encode()).hexdigest()[:12]
 
 
