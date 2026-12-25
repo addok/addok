@@ -131,6 +131,53 @@ def use_index(ds, name):
     return info
 
 
+def settings():
+    """Load addok's configuration. Return the settings that addok.conf or an
+    ADDOK_ environment variable changes, as {name: value}: addok reads both
+    between its plugins' defaults and its own processing of the values."""
+    from addok.config import Config, config
+    load_local, load_from_env = Config.load_local, Config.load_from_env
+    before, after = {}, {}
+
+    def first(self):
+        before.update(plain(self))
+        load_local(self)
+
+    def last(self):
+        load_from_env(self)
+        after.update(plain(self))
+
+    Config.load_local, Config.load_from_env = first, last
+    config.load()
+    own = {"CONFIG_MODULE", "SQLITE_DB_PATH"}  # Set by use_index.
+    names = {k.removeprefix("ADDOK_") for k in os.environ if k.startswith("ADDOK_")} - own
+    if unknown := names - after.keys():
+        # Silently ignored by addok: refuse instead.
+        sys.exit(f"Not a setting of this addok: {', '.join(sorted(unknown))}")
+    return {k: after[k] for k in sorted(after.keys() - own) if after[k] != before.get(k)}
+
+
+def plain(config):
+    """A copy of the settings, to be saved and compared. Functions by name."""
+    def name(value):
+        return sorted(value) if isinstance(value, set) else getattr(value, "__name__", str(value))
+
+    return json.loads(json.dumps({k: v for k, v in config.items() if k.isupper()}, default=name))
+
+
+def check_index(name, info, current):
+    """Some settings change what is indexed, others do not: only tell."""
+    if "settings" not in info:
+        print(f"Index {name} does not say which settings it was built with.")
+    elif names := different(info["settings"], current):
+        print(f"Index {name} was built with another value of {', '.join(names)}. "
+              "If this changes what is indexed, build another index.")
+
+
+def different(a, b):
+    return sorted(k for k in a.keys() | b.keys() if a.get(k) != b.get(k))
+
+
 def packages():
     return sorted({f"{d.metadata['Name']}=={d.version}" for d in distributions()
                    if d.metadata["Name"].lower().startswith("addok")})
@@ -164,6 +211,7 @@ def index(ds, args):
     (directory / "info.json").write_text(json.dumps(info, indent=2))
     serve(directory)  # Empty: no dump yet.
     use_index(ds, args.name)
+    info["settings"] = settings()
     addok = shutil.which("addok", path=str(Path(sys.executable).parent))
     start = time.time()
     with gzip.open(ds.data) as data, open(directory / "batch.log", "w") as log:
@@ -221,6 +269,8 @@ def steps(core, accepted, query, autocomplete):
 
 def run(ds, args):
     info = use_index(ds, args.index)
+    current = settings()
+    check_index(args.index, info, current)
     core, accepted = load_addok()
     from addok.db import DB
     out_dir = ds.dir / "results" / args.name
@@ -258,7 +308,7 @@ def run(ds, args):
                 "index": args.index, "store": info["store"], "packages": packages(),
                 "python": platform.python_version(), "redis": DB.info("server")["redis_version"],
                 "repeat": args.repeat, "autocomplete": autocomplete, "typing": args.typing,
-                "sample": sample}
+                "sample": sample, "settings": current, "index_settings": info.get("settings")}
         with open(out_dir / f"{name}.jsonl", "w") as out:
             out.write(json.dumps({"meta": meta}) + "\n")
             for qid, record in records.items():
@@ -291,7 +341,7 @@ def worker(queries, offset, warmup_s, seconds, results):
 
 
 def load(ds, args):
-    use_index(ds, args.index)
+    check_index(args.index, use_index(ds, args.index), settings())
     # {"series" or "series:typing": weight}, a frozen choice.
     mix = dict.fromkeys(args.series, 1) or ds.meta["load_mix"]
     played = {}

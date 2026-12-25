@@ -64,6 +64,36 @@ installed.
   way round, with a sample of the lost ones. These tables, and the response
   times, accept more than two runs.
 
+### Comparing two configurations
+
+Any setting that addok reads from the environment can be changed for one run,
+without editing `addok.conf`:
+
+```sh
+python benchmarks/bench.py ban run --name ref --index ref
+ADDOK_BUCKET_MAX=200 python benchmarks/bench.py ban run --name bucket-200 --index ref
+python benchmarks/bench.py ban report ref bucket-200
+```
+
+- Each run records the settings that `addok.conf` or the environment changes
+  from addok's defaults, and `report` shows the ones that differ between the
+  runs. Default values are not compared: they can change with the version of
+  addok. Functions are compared by their name only.
+- Some settings change what is indexed (`PROCESSORS_PYPATHS`, `FILTERS`,
+  `GEOHASH_COARSE_PRECISIONS`, etc.). Give them to `index` too, under another
+  index name. `run`, `load` and `report` tell when a run and its index do not
+  have the same settings.
+- A setting that the installed addok does not have stops the command, instead
+  of being ignored.
+- For a setting that cannot be given in the environment (`FIELDS`, a list of
+  dictionaries), or for your own configuration as a whole, add a dataset folder
+  with your `addok.conf`.
+
+The figures measured with a configuration tell nothing certain about another
+one: measure yours before drawing conclusions for your instance.
+
+### Reading a comparison
+
 Things to know when reading a comparison:
 
 - On the same index, two runs of the same code give the same results: equal
