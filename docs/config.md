@@ -230,6 +230,10 @@ The min number of items addok will try to fetch from Redis before scoring and
 sorting them. Note that **this is not the number of returned results**.
 This may impact performances a lot.
 
+With a center, it is also how many results that match the query are enough
+around it (or the `limit` of the request, if higher): below this number, addok
+looks farther (see `GEOHASH_COARSE_PRECISIONS`).
+
     BUCKET_MIN = 10
 
 #### BUCKET_MAX (int)
@@ -238,6 +242,14 @@ sorting them. Note that **this is not the number of returned results**.
 This may impact performances a lot.
 
     BUCKET_MAX = 100
+
+#### NEARBY_MAX (int)
+With a center, the max number of items each lookup will try to fetch around it,
+for each geohash precision, in addition to `BUCKET_MAX`. The higher, the more
+nearby results are found when many documents have the words of the query, and the
+slower the search.
+
+    NEARBY_MAX = 40
 
 #### COMMON_THRESHOLD (int)
 Above this threshold, terms are considered commons, and thus with less importance
@@ -267,10 +279,14 @@ See [Geohash on Wikipedia](http://en.wikipedia.org/wiki/Geohash).
     GEOHASH_PRECISION = 8
 
 #### GEOHASH_COARSE_PRECISIONS (list of ints)
-Wider geohashes, also indexed, that `/reverse/` uses to look farther when there
-is nothing near the point. They must be lower than `GEOHASH_PRECISION`, and at
-most one can be skipped between two precisions. Changing them requires
-reindexing the documents.
+Wider geohashes, also indexed, that `/reverse/`, and `/search/` with a center,
+use to look farther when there is not enough near the point. They must be lower
+than `GEOHASH_PRECISION`, and at most one can be skipped between two precisions.
+Changing them requires reindexing the documents.
+
+The lowest one sets how far a search looks for documents around its center: about
+20 km with 4, more than 100 km with 3. Farther documents are still found, but only
+by their text and their importance. With sparse data, add 3.
 
     GEOHASH_COARSE_PRECISIONS = [6, 5, 4]
 
@@ -284,6 +300,15 @@ Replaces `IMPORTANCE_WEIGHT` in the final score when the search has a center
 (`lat` and `lon`), so that the distance matters more than the importance.
 
     IMPORTANCE_WEIGHT_WITH_CENTER = 0.03
+
+#### AUTOCOMPLETE_SCORE_WITH_CENTER (float)
+Text score of a name that starts with the query, with autocomplete and a center.
+1 is the score of the whole name. The closer to 1, the farther a nearby name
+being typed ranks before the same words elsewhere: by default, for `rue du chat`,
+a "rue du château" 2 km away comes before a "rue du chat" 20 km away, but after
+one 5 km away. Without a center, this score is 0.9.
+
+    AUTOCOMPLETE_SCORE_WITH_CENTER = 0.96
 
 #### GEO_DISTANCE_WEIGHT (float)
 The max inherent score of geographical distance to the provided center (if any) in the final score.

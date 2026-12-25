@@ -78,6 +78,14 @@ def around(lat, lon):
             unread |= ring
 
 
+def neighborhood(lat, lon):
+    """Yield the cell of a point and its neighbors for each precision, finest
+    first. The two finest go together: they hold few documents."""
+    around = [geohash.expand(geohash.encode(lat, lon, p)) for p in precisions()]
+    yield [cell for cells in around[:2] for cell in cells]
+    yield from around[2:]
+
+
 def rings(cell):
     """Yield the cell, then its neighbors, then theirs, and so on."""
     ring, previous = {cell}, set()

@@ -16,6 +16,10 @@ REDIS = {
 BUCKET_MIN = 10
 BUCKET_MAX = 100
 
+# With a center, max number of documents each lookup retrieves around it, for each
+# geohash precision.
+NEARBY_MAX = 40
+
 # Multi-value filter configuration
 
 # Separator for splitting filter values (e.g., "street city" → ["street", "city"]).
@@ -150,6 +154,10 @@ IMPORTANCE_WEIGHT = 0.1
 
 # The same when a center is given: the distance matters more.
 IMPORTANCE_WEIGHT_WITH_CENTER = 0.03
+
+# Text score of a name that starts with the query, with autocomplete and a
+# center: 1 is the score of the whole name, 0.9 the one without a center.
+AUTOCOMPLETE_SCORE_WITH_CENTER = 0.96
 
 # Geographical distance importance on final score
 GEO_DISTANCE_WEIGHT = 0.1

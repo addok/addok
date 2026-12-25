@@ -60,6 +60,9 @@ def score_by_autocomplete_distance(helper, result):
     if not helper.autocomplete:
         return
     score = 0
+    beginning = 0.9
+    if helper.lat is not None and helper.lon is not None:
+        beginning = config.AUTOCOMPLETE_SCORE_WITH_CENTER
     query = ascii(helper.query)
     for idx, label in enumerate(result.labels):
         label = ascii(label)
@@ -67,7 +70,7 @@ def score_by_autocomplete_distance(helper, result):
         if equals(query, label):
             score = 1.0
         elif startswith(query, label):
-            score = 0.9
+            score = beginning
         elif contains(query, label):
             score = 0.7
         if score:

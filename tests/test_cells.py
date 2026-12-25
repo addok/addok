@@ -110,3 +110,20 @@ def test_nothing_unread_is_nearer_than_the_edge(place):
             if not any(cell[:precision] in read for precision in cells.precisions()):
                 assert haversine_distance(place, (lat, lon)) >= edge
     assert edges[-1] > cells.reach()
+
+
+def test_neighborhood(place):
+    found = list(cells.neighborhood(*place))
+    assert [[len(cell) for cell in around] for around in found] == [
+        [7] * 9 + [6] * 9,
+        [5] * 9,
+        [4] * 9,
+    ]
+    for around in found:
+        for precision in {len(cell) for cell in around}:
+            assert geohash.encode(*place, precision) in around
+
+
+def test_neighborhood_without_coarse_precisions(place, config):
+    config.GEOHASH_COARSE_PRECISIONS = []
+    assert [len(around) for around in cells.neighborhood(*place)] == [9]

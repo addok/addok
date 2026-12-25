@@ -19,6 +19,8 @@
 - A search with `type=housenumber` and no housenumber in the query returns at once.
 - `/reverse` finds the nearest results up to 10 km away, instead of a few hundred meters (`REVERSE_MAX_DISTANCE`, or `max_distance` in the request), and is faster. Documents must be reindexed.
 - With a center (`lat` and `lon`), `/search` ranks nearby results first; farther away, a street of a large city can still rank before one of a village a little nearer. `GEO_DISTANCE_SCALE` sets what is near, according to the density of the data, and `IMPORTANCE_WEIGHT_WITH_CENTER` how much the importance counts. Scores change with a center, and in `/reverse`, where they decrease faster with the distance.
+- With a center, `/search` also looks for the documents around it, up to about 20 km away (`GEOHASH_COARSE_PRECISIONS`), including while typing: a "rue de la mairie" or a locality nearby is found even when many others have the same name. Documents must be reindexed.
+- With a center and autocomplete, a nearby name that starts with the query can rank before the same words far away (`AUTOCOMPLETE_SCORE_WITH_CENTER`).
 - With a `limit`, `/reverse` returns the nearest housenumbers, even of the same street, instead of one per street (#[545](https://github.com/addok/addok/issues/545)).
 - Documents are also indexed in wider geohash cells (`GEOHASH_COARSE_PRECISIONS`), which takes about 4 % more memory in Redis for the whole of France.
 
