@@ -4,9 +4,10 @@ Results sharing a score are compared as a set: their order is not defined
 (see addok issue #927).
 """
 
+import json
 import math
 
-from bench import CHANGE_MS, CHANGE_RATIO, SLOW_MS, ident, pct, prefixes
+from bench import CHANGE_MS, CHANGE_RATIO, SLOW_MS, different, ident, pct, prefixes
 
 SLOWEST = 25
 LOST = 8
@@ -46,6 +47,7 @@ def print_report(runs, series, whole):
         shas = {runs[n][s][0]["series_sha256"][:12] for n in names}
         note = "" if len(shas) == 1 else " (series changed between runs: common queries only)"
         print(f"- series **{s}**: {len(series[s])} queries{note}")
+    settings_table({n: [runs[n][s][0] for s in series] for n in names})
     print(f"\n## Response times (ms, {len(queries)} queries)\n")
     latency_table(records, queries)
     typing = {runs[n][s][0]["typing"] for n in names for s in series}
@@ -61,6 +63,39 @@ def print_report(runs, series, whole):
         a, b = names[:2]
         time_changes(a, records[a], b, records[b], queries)
         result_changes(a, records[a], b, records[b], queries)
+
+
+def settings_table(metas):
+    """metas: {name: [meta of each series]}. The settings that are not the same
+    everywhere: between runs, or between the series of a run."""
+    # Older runs did not record them.
+    known = {n: ms for n, ms in metas.items() if all("settings" in m for m in ms)}
+    rows = {}
+    for k in sorted({k for ms in known.values() for m in ms for k in m["settings"]}):
+        values = {n: list(dict.fromkeys(f"`{json.dumps(m['settings'][k])}`" if k in m["settings"] else "default"
+                                        for m in ms)) for n, ms in known.items()}
+        if len({v for vs in values.values() for v in vs}) > 1:
+            rows[k] = [" or ".join(vs) for vs in values.values()]  # Several: not the same for all its series.
+    lines = []
+    if rows:
+        lines += [f"| setting | {' | '.join(known)} |", "|---|" + "---|" * len(known)]
+        lines += [f"| `{k}` | {' | '.join(cells)} |" for k, cells in rows.items()]
+        lines += ["", "default: the value of the addok measured, when nothing sets another one.", ""]
+    elif len(known) == len(metas) > 1:
+        lines += ["No difference in what addok.conf and the environment set.", ""]
+    for n, ms in metas.items():
+        notes = dict.fromkeys(map(index_note, ms)) if n in known else ["settings not recorded, maybe not the same"]
+        lines += [f"- **{n}**: {note}" for note in notes if note]
+    if lines:
+        print("\n## Settings\n")
+        print("\n".join(lines))
+
+
+def index_note(meta):
+    if meta["index_settings"] is None:
+        return f"index {meta['index']} does not say which settings it was built with"
+    if names := different(meta["index_settings"], meta["settings"]):
+        return f"index {meta['index']} was built with another value of {', '.join(f'`{k}`' for k in names)}"
 
 
 def latency_table(records, queries):
