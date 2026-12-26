@@ -1,0 +1,832 @@
+{"category": "housenumber-street-type", "search": {"query": "SARL Dupont 1 Rue du Luxembourg 59320 Haubourdin"}, "expected": "59286_0655_00001"}
+{"category": "housenumber-street-type", "search": {"query": "Société Martin 910 Route de la Gare 29180 Quéménéven"}, "expected": "29229_0030_00910"}
+{"category": "housenumber-street-type", "search": {"query": "Mairie 1538 Chemin d’Esparron 30220 Aigues-Mortes"}, "expected": "30003_0179_01538"}
+{"category": "housenumber-street-type", "search": {"query": "École primaire 518 Avenue François Godin 62780 Cucq"}, "expected": "62261_0570_00518"}
+{"category": "housenumber-street-type", "search": {"query": "Pharmacie du Centre 13 Impasse Duguay-trouin 56370 Sarzeau"}, "expected": "56240_0893_00013"}
+{"category": "housenumber-street-type", "search": {"query": "Résidence Bellevue 650 Allée des Grands Bois 1 04200 Mison"}, "expected": "04123_0172_00650"}
+{"category": "housenumber-street-type", "search": {"query": "Cabinet médical 4 Place de l’Eglise 62620 Houchin"}, "expected": "62456_0121_00004"}
+{"category": "housenumber-street-type", "search": {"query": "Chez M. Durand 150 Boulevard de beaumont 13012 Marseille"}, "expected": "13212_0921_00150"}
+{"category": "housenumber-street-type", "search": {"query": "SARL Dupont 4 la marquisière 85130 Chanverrie"}, "expected": "85302_xb7rs0_00004"}
+{"category": "housenumber-street-type", "search": {"query": "Société Martin 4 Le Poirier 44320 Saint-Père-en-Retz"}, "expected": "44187_xxgt0z_00004"}
+{"category": "housenumber-street-type", "search": {"query": "Mairie 4 Lotissement Jacquarias 09000 Saint-Jean-de-Verges"}, "expected": "09264_a004_00004"}
+{"category": "housenumber-street-type", "search": {"query": "École primaire 8 Residence les Flandres 28110 Lucé"}, "expected": "28218_a007_00008"}
+{"category": "housenumber-street-type", "search": {"query": "Pharmacie du Centre 3 Grande Rue 52160 Colmier-le-Bas"}, "expected": "52137_0015_00003"}
+{"category": "housenumber-street-type", "search": {"query": "Résidence Bellevue 8 Lieu Dit les Raboteaux 86230 Sossais"}, "expected": "86265_94159p_00008"}
+{"category": "housenumber-street-type", "search": {"query": "Cabinet médical 3 les Jaux 37800 Sainte-Catherine-de-Fierbois"}, "expected": "37212_74prlt_00003"}
+{"category": "housenumber-street-type", "search": {"query": "Chez M. Durand 1 Cité de la Porte 86350 Joussé"}, "expected": "86119_0540_00001"}
+{"category": "housenumber-street-type", "search": {"query": "SARL Dupont 46 Hameau des Genêts 44740 Batz-sur-Mer"}, "expected": "44010_a042_00046"}
+{"category": "housenumber-street-type", "search": {"query": "Société Martin 3 Square Vincent Van Gogh 56000 Vannes"}, "expected": "56260_3525_00003"}
+{"category": "housenumber-street-type", "search": {"query": "Mairie 30 Grand' Rue 51470 Moncetz-Longevas"}, "expected": "51372_0038_00030"}
+{"category": "housenumber-street-type", "search": {"query": "École primaire 5 Ruelle du Jeu de Boules 80540 Guignemicourt"}, "expected": "80399_0035_00005"}
+{"category": "housenumber-street-type", "search": {"query": "Pharmacie du Centre 7 Passage Bwa Bougie 97220 La Trinité"}, "expected": "97230_f9iaeg_00007"}
+{"category": "housenumber-street-type", "search": {"query": "Résidence Bellevue 91 Montèe de la Margue 30340 Saint-Privat-des-Vieux"}, "expected": "30294_0640_00091"}
+{"category": "housenumber-street-type", "search": {"query": "Cabinet médical 11 Quai Duguay-Trouin 35600 Redon"}, "expected": "35236_0461_00011"}
+{"category": "housenumber-street-type", "search": {"query": "Chez M. Durand 8 Clos du Bois Saint-Marc 35580 Guichen"}, "expected": "35126_f05026_00008"}
+{"category": "housenumber-street-type", "search": {"query": "SARL Dupont 6 Voie Normande 94290 Villeneuve-le-Roi"}, "expected": "94077_1100_00006"}
+{"category": "housenumber-street-type", "search": {"query": "Société Martin 21 Cours General de Gaulle 83860 Nans-les-Pins"}, "expected": "83087_0200_00021"}
+{"category": "housenumber-street-type", "search": {"query": "Mairie 241 Strada di a Vulpaghja 20167 Appietto"}, "expected": "2a017_gizuq4_00241"}
+{"category": "housenumber-street-type", "search": {"query": "École primaire 44 Traverse de Lacassagnole 46360 Les Pechs du Vers"}, "expected": "46252_ujh2a9_00044"}
+{"category": "housenumber-street-type", "search": {"query": "Pharmacie du Centre 192 l'Onglette 44240 Sucé-sur-Erdre"}, "expected": "44201_vj89dv_00192"}
+{"category": "housenumber-street-type", "search": {"query": "Résidence Bellevue 17 Domaine des Bruyeres 62131 Vaudricourt"}, "expected": "62836_a014_00017"}
+{"category": "housenumber-street-type", "search": {"query": "Cabinet médical 9 Cour Maurice Ravel 25660 Saône"}, "expected": "25532_0174_00009"}
+{"category": "housenumber-street-type", "search": {"query": "Chez M. Durand 7 Faubourg Saint-Sébastien 67130 Schirmeck"}, "expected": "67448_0540_00007"}
+{"category": "housenumber-street-type", "search": {"query": "SARL Dupont 18 Villa Seurat 75014 Paris"}, "expected": "75114_8946_00018"}
+{"category": "housenumber-street-type", "search": {"query": "Société Martin 1 Sentier du Jardin Certeau 77160 Provins"}, "expected": "77379_0795_00001"}
+{"category": "housenumber-street-type", "search": {"query": "Mairie 28 Hent Penhoad Braz 29700 Plomelin"}, "expected": "29170_0391_00028"}
+{"category": "housenumber-street-type", "search": {"query": "École primaire 11 Sente du Montrouge 95000 Boisemont"}, "expected": "95074_0200_00011"}
+{"category": "housenumber-street-type", "search": {"query": "Pharmacie du Centre 6 Quartier du Laminoir 11500 Belvianes-et-Cavirac"}, "expected": "11035_a010_00006"}
+{"category": "housenumber-street-type", "search": {"query": "Résidence Bellevue 106 Côte des Evêques 46000 Cahors"}, "expected": "46042_1160_00106"}
+{"category": "housenumber-street-type", "search": {"query": "Cabinet médical 181 Promenade des Horts 83400 Hyères"}, "expected": "83069_1176_00181"}
+{"category": "housenumber-street-type", "search": {"query": "Chez M. Durand 2 Zone d'activité commerciale Rive Sud 44160 Sainte-Anne-sur-Brivet"}, "expected": "44152_a7whd2_00002"}
+{"category": "housenumber-street-type", "search": {"query": "SARL Dupont 384 Village de Bone 97115 Sainte-Rose"}, "expected": "97129_a032_00384"}
+{"category": "housenumber-street-type", "search": {"query": "Société Martin 3 Petite Rue d'Auvergne 63390 Saint-Gervais-d'Auvergne"}, "expected": "63354_0055_00003"}
+{"category": "housenumber-street-type", "search": {"query": "Mairie 11 Saint Germain 29710 Plogastel-Saint-Germain"}, "expected": "29167_d403_00011"}
+{"category": "housenumber-street-type", "search": {"query": "École primaire 36 Av de la 1ere Armee Francaise 09190 Lorp-Sentaraille"}, "expected": "09289_0054_00036"}
+{"category": "housenumber-street-type", "search": {"query": "Pharmacie du Centre 8 Venelle de la Bretagne 17590 Ars-en-Ré"}, "expected": "17019_0284_00008"}
+{"category": "housenumber-street-type", "search": {"query": "Résidence Bellevue 117 Parc de la Frenaie 62600 Berck"}, "expected": "62108_okhnjv_00117"}
+{"category": "housenumber-street-type", "search": {"query": "Cabinet médical 123 Chaussée de l'Avant Pays 62170 Saint-Josse"}, "expected": "62752_0009_00123"}
+{"category": "housenumber-street-type", "search": {"query": "Chez M. Durand 32 Cami dé Serris Daouan 65710 Beaudéan"}, "expected": "65078_0125_00032"}
+{"category": "housenumber-street-type", "search": {"query": "SARL Dupont 11 Chez Raynaud 23130 Peyrat-la-Nonière"}, "expected": "23151_b070_00011"}
+{"category": "housenumber-street-type", "search": {"query": "Société Martin 20 Stretta di Cipajolo 20238 Morsiglia"}, "expected": "2b170_97aivy_00020"}
+{"category": "housenumber-street-type", "search": {"query": "Mairie 38 Lot les Oliviers 13120 Gardanne"}, "expected": "13041_a672_00038"}
+{"category": "housenumber-street-type", "search": {"query": "École primaire 29 Ancienne Route de Gray 21610 Saint-Seine-sur-Vingeanne"}, "expected": "21574_0010_00029"}
+{"category": "housenumber-street-type", "search": {"query": "Pharmacie du Centre 2 Carrer Del Puig 66740 Saint-Génis-des-Fontaines"}, "expected": "66175_0011_00002"}
+{"category": "housenumber-street-type", "search": {"query": "Résidence Bellevue 39 Boucle de la pierre du soleil 57360 Amnéville"}, "expected": "57019_0501_00039"}
+{"category": "housenumber-street-type", "search": {"query": "Cabinet médical 625 A Sorba 20170 Levie"}, "expected": "2a142_1qzj3w_00625"}
+{"category": "housenumber-street-type", "search": {"query": "Chez M. Durand 19 Moulin de Sévigné 35510 Cesson-Sévigné"}, "expected": "35051_b903_00019"}
+{"category": "housenumber-street-type", "search": {"query": "SARL Dupont 874 Corniche d'Agrimont 06700 Saint-Laurent-du-Var"}, "expected": "06123_0026_00874"}
+{"category": "housenumber-street-type", "search": {"query": "Société Martin 8 Ancien Chemin de Pezenas 34230 Saint-Pargoire"}, "expected": "34281_qto5kj_00008"}
+{"category": "housenumber-street-type", "search": {"query": "Mairie 10 Mail du Colombier 41350 Montlivault"}, "expected": "41148_0056_00010"}
+{"category": "housenumber-street-type", "search": {"query": "École primaire 32 Allées de Craponne 13300 Salon-de-Provence"}, "expected": "13103_0440_00032"}
+{"category": "housenumber-street-type", "search": {"query": "Pharmacie du Centre 1 Ferme de Favieres 02130 Sergy"}, "expected": "02712_b117_00001"}
+{"category": "housenumber-street-type", "search": {"query": "Résidence Bellevue 1380 Vieille Route de Mallemort 13560 Sénas"}, "expected": "13105_0148_01380"}
+{"category": "housenumber-street-type", "search": {"query": "Cabinet médical 1 Pont 36500 Palluau-sur-Indre"}, "expected": "36149_rbtmec_00001"}
+{"category": "housenumber-street-type", "search": {"query": "Chez M. Durand 15 esplanade Jim Sévellec 29570 Camaret-sur-Mer"}, "expected": "29022_0497_00015"}
+{"category": "housenumber-street-type", "search": {"query": "SARL Dupont 1 Rond-Point du Poteau 50570 Marigny-Le-Lozon"}, "expected": "50292_kmbnfc_00001"}
+{"category": "housenumber-street-type", "search": {"query": "Société Martin 30 U Quarciu Supranu 20166 Grosseto-Prugna"}, "expected": "2a130_t7u938_00030"}
+{"category": "housenumber-street-type", "search": {"query": "Mairie 16 Rte Nationale le Raquet 59552 Lambres-lez-Douai"}, "expected": "59329_0450_00016"}
+{"category": "housenumber-street-type", "search": {"query": "École primaire 12 Vieux Chemin de Palaminy 31220 Cazères"}, "expected": "31135_0317_00012"}
+{"category": "housenumber-street-type", "search": {"query": "Pharmacie du Centre 47 Bois Genilleul 22830 Plouasne"}, "expected": "22208_b076_00047"}
+{"category": "housenumber-street-type", "search": {"query": "Résidence Bellevue 4 Petit Gontière 03160 Ygrande"}, "expected": "03320_b196_00004"}
+{"category": "housenumber-street-type", "search": {"query": "Cabinet médical 7 Carrughju Simon Castelli 20137 Porto-Vecchio"}, "expected": "2a247_z8sjt5_00007"}
+{"category": "housenumber-street-type", "search": {"query": "Chez M. Durand 27 ZA de la Pichotière 61300 Saint-Sulpice-sur-Risle"}, "expected": "61456_it0v0q_00027"}
+{"category": "housenumber-street-type", "search": {"query": "SARL Dupont 6 Chjassu di u Lupinaghju 20218 Pietralba"}, "expected": "2b223_1lyh1e_00006"}
+{"category": "housenumber-street-type", "search": {"query": "Société Martin 18 Placette de la Treille 34490 Lignan-sur-Orb"}, "expected": "34140_0310_00018"}
+{"category": "housenumber-street-type", "search": {"query": "Mairie 241 R des Combes 73120 Courchevel"}, "expected": "73227_2110_00241"}
+{"category": "housenumber-street-type", "search": {"query": "École primaire 3 Plan d'Eau de l’Othain 55600 Marville"}, "expected": "55324_eagtyw_00003"}
+{"category": "housenumber-street-type", "search": {"query": "Pharmacie du Centre 66 Camin de la Glesia 64410 Mialos"}, "expected": "64383_0025_00066"}
+{"category": "housenumber-street-type", "search": {"query": "Résidence Bellevue 10 Bel Air 02820 Montaigu"}, "expected": "02498_b252_00010"}
+{"category": "housenumber-street-type", "search": {"query": "Cabinet médical 4274 RD 2085 Route de Grasse 06330 Roquefort-les-Pins"}, "expected": "06105_vacmpn_04274"}
+{"category": "housenumber-street-type", "search": {"query": "Chez M. Durand 2 Piazza di a Funtana 20214 Montegrosso"}, "expected": "2b167_wxucfv_00002"}
+{"category": "housenumber-street-type", "search": {"query": "SARL Dupont 7 Château Logé 35230 Bourgbarré"}, "expected": "35032_b021_00007"}
+{"category": "housenumber-street-type", "search": {"query": "Société Martin 352 Cheminement de la Bastide des Candelie 83510 Lorgues"}, "expected": "83072_0146_00352"}
+{"category": "housenumber-street-type", "search": {"query": "Mairie 51 Imp des Jardins de Segny 2 01170 Ségny"}, "expected": "01399_dbl4d7_00051"}
+{"category": "housenumber-street-type", "search": {"query": "École primaire 6 Au-Werb 68000 Colmar"}, "expected": "68066_47vcxy_00006"}
+{"category": "housenumber-street-type", "search": {"query": "Pharmacie du Centre 5 Ty-Dour 29600 Morlaix"}, "expected": "29151_b266_00005"}
+{"category": "housenumber-street-type", "search": {"query": "Résidence Bellevue 7 Espace Ludovic Masse 66620 Brouilla"}, "expected": "66026_mwgk1m_00007"}
+{"category": "housenumber-street-type", "search": {"query": "Cabinet médical 122 Bellevue 44170 Treffieux"}, "expected": "44208_94rhvo_00122"}
+{"category": "housenumber-street-type", "search": {"query": "Chez M. Durand 6 Champ Garreau 72110 Saint-Cosme-en-Vairais"}, "expected": "72276_b240_00006"}
+{"category": "housenumber-street-type", "search": {"query": "SARL Dupont 2 Lieudit le Village du Clos 72210 Roëzé-sur-Sarthe"}, "expected": "72253_rje6j7_00002"}
+{"category": "housenumber-street-type", "search": {"query": "Société Martin 28 Calade du presbytère 07460 Beaulieu"}, "expected": "07028_w2llod_00028"}
+{"category": "housenumber-street-type", "search": {"query": "Mairie 69 Bd du General Alfred Chanzy 49300 Cholet"}, "expected": "49099_0068_00069"}
+{"category": "housenumber-street-type", "search": {"query": "École primaire 8 Launay Bijus 56460 Saint-Guyomard"}, "expected": "56219_b554_00008"}
+{"category": "housenumber-street-type", "search": {"query": "Pharmacie du Centre 1 Mas des Gouges 30340 Rousson"}, "expected": "30223_a160_00001"}
+{"category": "housenumber-street-type", "search": {"query": "Résidence Bellevue 15 Res des Berges de Seguran 47480 Pont-du-Casse"}, "expected": "47209_a002_00015"}
+{"category": "housenumber-street-type", "search": {"query": "Cabinet médical 19 Servitude Moua 98714 Papeete"}, "expected": "98735_jytxpo_00019"}
+{"category": "housenumber-street-type", "search": {"query": "Chez M. Durand 191 via sampieru 20232 Oletta"}, "expected": "2b185_4slcij_00191"}
+{"category": "housenumber-street-type", "search": {"query": "SARL Dupont 7488 Port Mélite 56590 Groix"}, "expected": "56069_b147_07488"}
+{"category": "housenumber-street-type", "search": {"query": "Société Martin 3 Pen ar Creac'h 29260 Plouider"}, "expected": "29198_5vuzar_00003"}
+{"category": "housenumber-street-type", "search": {"query": "Mairie 102 Sainte Noyale 56920 Noyal-Pontivy"}, "expected": "56151_b253_00102"}
+{"category": "housenumber-street-type", "search": {"query": "École primaire 6 Rampe Fontarabie 33430 Bazas"}, "expected": "33036_0709_00006"}
+{"category": "housenumber-street-type", "search": {"query": "Pharmacie du Centre 15 Centre Commercial du Mesnil Roux 76360 Barentin"}, "expected": "76057_a005_00015"}
+{"category": "housenumber-street-type", "search": {"query": "Résidence Bellevue 13 Coat-Coff Izel 56520 Guidel"}, "expected": "56078_b983_00013"}
+{"category": "housenumber-street-type", "search": {"query": "Cabinet médical 4 park ar C'hoat 29800 Saint-Thonan"}, "expected": "29268_b104_00004"}
+{"category": "housenumber-street-type", "search": {"query": "Chez M. Durand 14 Escalier des Fleurs 06240 Beausoleil"}, "expected": "06012_0188_00014"}
+{"category": "housenumber-street-type", "search": {"query": "SARL Dupont 425 Hlm les Dahlias 12200 Villefranche-de-Rouergue"}, "expected": "12300_a049_00425"}
+{"category": "housenumber-street-type", "search": {"query": "Société Martin 5 Descente de l’Eglise 06540 Fontan"}, "expected": "06062_0056_00005"}
+{"category": "housenumber-street-type", "search": {"query": "Mairie 6 Ilot 2 les Aigrettes 11430 Gruissan"}, "expected": "11170_x2yll9_00006"}
+{"category": "housenumber-street-type", "search": {"query": "École primaire 11 Enclos du Beguinage 59300 Valenciennes"}, "expected": "59606_kzqj5o_00011"}
+{"category": "housenumber-street-type", "search": {"query": "Pharmacie du Centre 11 Vallee de la Grave 13790 Peynier"}, "expected": "13072_3200_00011"}
+{"category": "housenumber-street-type", "search": {"query": "Résidence Bellevue 21 Pl du Pdt Francois Mitterrand 62130 Saint-Pol-sur-Ternoise"}, "expected": "62767_0255_00021"}
+{"category": "housenumber-street-type", "search": {"query": "Cabinet médical 4 Stritta di a Carpicciola 20137 Porto-Vecchio"}, "expected": "2a247_jbg5jo_00004"}
+{"category": "housenumber-street-type", "search": {"query": "Chez M. Durand 2 Strittonu di i Casoni 20137 Porto-Vecchio"}, "expected": "2a247_05b3rt_00002"}
+{"category": "housenumber-street-type", "search": {"query": "SARL Dupont 328 Ar Motten 56930 Pluméliau-Bieuzy"}, "expected": "56173_xa406u_00328"}
+{"category": "housenumber-street-type", "search": {"query": "Société Martin 53 Ker Uhella 29560 Telgruc-sur-Mer"}, "expected": "29280_b127_00053"}
+{"category": "housenumber-street-type", "search": {"query": "Mairie 5 En Clavieres 15130 Labrousse"}, "expected": "15085_b019_00005"}
+{"category": "housenumber-street-type", "search": {"query": "École primaire 15 Contour du Sillon 35113 Domagné"}, "expected": "35096_lv549g_00015"}
+{"category": "housenumber-street-type", "search": {"query": "Pharmacie du Centre 15 Cités Grandes Friches 54240 Jœuf"}, "expected": "54280_0298_00015"}
+{"category": "housenumber-street-type", "search": {"query": "Résidence Bellevue 15 Lann Brugo 56160 Locmalo"}, "expected": "56113_b375_00015"}
+{"category": "housenumber-street-type", "search": {"query": "Cabinet médical 27 Rocade des Carriers 45450 Fay-aux-Loges"}, "expected": "45142_0136_00027"}
+{"category": "housenumber-street-type", "search": {"query": "Chez M. Durand 1 Villeneuve Pont - Augan 56310 Quistinic"}, "expected": "56188_d739_00001"}
+{"category": "housenumber-street-type", "search": {"query": "SARL Dupont 1245 Piste des Colombieres 73270 Beaufort"}, "expected": "73034_5bu8w3_01245"}
+{"category": "housenumber-street-type", "search": {"query": "Société Martin 930 Sous le Village 04370 Villars-Colmars"}, "expected": "04240_kj8b02_00930"}
+{"category": "housenumber-street-type", "search": {"query": "Mairie 3 Viale di i Buttacci 20600 Furiani"}, "expected": "2b120_0346_00003"}
+{"category": "housenumber-street-type", "search": {"query": "École primaire 1 Puy Lagane 19550 Saint-Hilaire-Foissac"}, "expected": "19208_b099_00001"}
+{"category": "housenumber-street-type", "search": {"query": "Pharmacie du Centre 1 Carrefour des oiseaux (Route de Brazey - RD8) 21700 Saint-Nicolas-lès-Cîteaux"}, "expected": "21564_ife1pw_00001"}
+{"category": "housenumber-street-type", "search": {"query": "Résidence Bellevue 4 N Rn 74 Paray Monial à Sarre 88300 Bazoilles-sur-Meuse"}, "expected": "88044_0280_00004"}
+{"category": "housenumber-street-type", "search": {"query": "Cabinet médical 5 Arati'a Rainui, Route Farematie 98735 Uturoa"}, "expected": "98758_o41x3g_00005"}
+{"category": "housenumber-street-type", "search": {"query": "Chez M. Durand 1 Levée du Canal 58340 Cercy-la-Tour"}, "expected": "58046_p1p3nw_00001"}
+{"category": "housenumber-street-type", "search": {"query": "SARL Dupont 5 ZAC de la Gueiranne 83340 Le Cannet-des-Maures"}, "expected": "83031_euivdk_00005"}
+{"category": "housenumber-street-type", "search": {"query": "Société Martin 8 Ile Gautier 78380 Bougival"}, "expected": "78092_0310_00008"}
+{"category": "housenumber-street-type", "search": {"query": "Mairie 16 Haute Rue 57420 Goin"}, "expected": "57251_0080_00016"}
+{"category": "housenumber-street-type", "search": {"query": "École primaire 4 Maison Neuve 53370 Saint-Pierre-des-Nids"}, "expected": "53246_b308_00004"}
+{"category": "housenumber-street-type", "search": {"query": "Pharmacie du Centre 1 belle vue 85750 Angles"}, "expected": "85004_b017_00001"}
+{"category": "housenumber-street-type", "search": {"query": "Résidence Bellevue 362 Traversa Suprana Francescu Giacobbi 20221 Cervione"}, "expected": "2b087_6ag6h5_00362"}
+{"category": "housenumber-street-type", "search": {"query": "Cabinet médical 212 Sur Courtal 11140 Puilaurens"}, "expected": "11302_3c6qs9_00212"}
+{"category": "housenumber-street-type", "search": {"query": "Chez M. Durand 37 Corsu Napulionu 20137 Lecci"}, "expected": "2a139_93k8vn_00037"}
+{"category": "housenumber-street-type", "search": {"query": "SARL Dupont 6 All du Coteau des Hauts Chassis 26600 La Roche-de-Glun"}, "expected": "26271_0039_00006"}
+{"category": "housenumber-street-type", "search": {"query": "Société Martin 13 Basse Bourgade 26290 Donzère"}, "expected": "26116_rxchlc_00013"}
+{"category": "housenumber-street-type", "search": {"query": "Mairie 1 Val de Garde 63800 Pérignat-sur-Allier"}, "expected": "63273_eoem0c_00001"}
+{"category": "housenumber-street-type", "search": {"query": "École primaire 4 De Fromessent 62630 Étaples"}, "expected": "62318_ho8rqg_00004"}
+{"category": "housenumber-street-type", "search": {"query": "Pharmacie du Centre 1 Pre de la Chintraie 61130 La Chapelle-Souëf"}, "expected": "61099_b401_00001"}
+{"category": "housenumber-street-type", "search": {"query": "Résidence Bellevue 14 Galerie Véro-Dodat 75001 Paris"}, "expected": "75101_9697_00014"}
+{"category": "housenumber-street-type", "search": {"query": "Cabinet médical 6 Croix de Rivière 33360 Carignan-de-Bordeaux"}, "expected": "33099_b027_00006"}
+{"category": "housenumber-street-type", "search": {"query": "Chez M. Durand 63 Bourg de Sarroux 19110 Sarroux - Saint Julien"}, "expected": "19252_b007_00063"}
+{"category": "housenumber-street-type", "search": {"query": "SARL Dupont 23 Porte des Garrigues 30470 Aimargues"}, "expected": "30006_rcbp7p_00023"}
+{"category": "housenumber-street-type", "search": {"query": "Société Martin 88 Résidences de la Méditerranée 11560 Fleury"}, "expected": "11145_a078_00088"}
+{"category": "housenumber-street-type", "search": {"query": "Mairie 2 Menez-Kergov 29160 Crozon"}, "expected": "29042_92lkfv_00002"}
+{"category": "housenumber-street-type", "search": {"query": "École primaire 17 Coron des Cent Vingt 59300 Valenciennes"}, "expected": "59606_50cidv_00017"}
+{"category": "housenumber-street-type", "search": {"query": "Pharmacie du Centre 13 Coët Ruel 56250 Sulniac"}, "expected": "56247_b311_00013"}
+{"category": "housenumber-street-type", "search": {"query": "Résidence Bellevue 146 Digue de Mer 59240 Dunkerque"}, "expected": "59183_2670_00146"}
+{"category": "housenumber-street-type", "search": {"query": "Cabinet médical 419 Carraire de la Miquelette 83136 La Roquebrussanne"}, "expected": "83108_znjqh1_00419"}
+{"category": "housenumber-street-type", "search": {"query": "Chez M. Durand 74 draille des escafoulins 07140 Les Vans"}, "expected": "07334_0ygvcy_00074"}
+{"category": "housenumber-street-type", "search": {"query": "SARL Dupont 12 Ld Champ de la Petite Nauve 33860 Donnezac"}, "expected": "33151_nsdn2j_00012"}
+{"category": "housenumber-street-type", "search": {"query": "Société Martin 12 Ham Wengelsbach 67510 Niedersteinbach"}, "expected": "67334_0100_00012"}
+{"category": "housenumber-street-type", "search": {"query": "Mairie 31 Ronde des Alpilles 13118 Istres"}, "expected": "13047_0742_00031"}
+{"category": "housenumber-street-type", "search": {"query": "École primaire 738 Aroa Tevaitoa (rt 130) 98735 Tumaraa"}, "expected": "98754_w6e1if_00738"}
+{"category": "housenumber-street-type", "search": {"query": "Pharmacie du Centre 34 Haut Hirel 35360 Landujan"}, "expected": "35143_b607_00034"}
+{"category": "housenumber-street-type", "search": {"query": "Résidence Bellevue 8 Carrere du Chateau 64370 Morlanne"}, "expected": "64406_0210_00008"}
+{"category": "housenumber-street-type", "search": {"query": "Cabinet médical 179 Las Pharaderes 66500 Eus"}, "expected": "66074_r0olrp_00179"}
+{"category": "housenumber-street-type", "search": {"query": "Chez M. Durand 201 E Calanche 20226 Speloncato"}, "expected": "2b290_gj6ozj_00201"}
+{"category": "housenumber-street-type", "search": {"query": "SARL Dupont 563 Cavee du Vieil Epinay 76480 Épinay-sur-Duclair"}, "expected": "76237_dw41p7_00563"}
+{"category": "housenumber-street-type", "search": {"query": "Société Martin 270 Penn Kear Uhella 29880 Plouguerneau"}, "expected": "29195_b511_00270"}
+{"category": "housenumber-street-type", "search": {"query": "Mairie 7 che des chardons 18110 Fussy"}, "expected": "18097_0014_00007"}
+{"category": "housenumber-street-type", "search": {"query": "École primaire 7 Carrière du Quesnoy 80510 Longpré-les-Corps-Saints"}, "expected": "80488_0125_00007"}
+{"category": "housenumber-street-type", "search": {"query": "Pharmacie du Centre 4 Streat Zoun 29870 Coat-Méal"}, "expected": "29035_b082_00004"}
+{"category": "housenumber-street-type", "search": {"query": "Résidence Bellevue 3 Charrière du Commerce 50230 Agon-Coutainville"}, "expected": "50003_b060_00003"}
+{"category": "housenumber-street-type", "search": {"query": "Cabinet médical 5 Bas Guihermoux 35160 Talensac"}, "expected": "35331_c584_00005"}
+{"category": "housenumber-street-type", "search": {"query": "Chez M. Durand 1617 Vc 701 40310 Parleboscq"}, "expected": "40218_o21d5s_01617"}
+{"category": "housenumber-street-type", "search": {"query": "SARL Dupont 12 Aux Bourgeons 25720 Fontain"}, "expected": "25245_f284n5_00012"}
+{"category": "housenumber-street-type", "search": {"query": "Société Martin 83 Caminu di Piuvanaccia 20167 Alata"}, "expected": "2a006_4zoeuv_00083"}
+{"category": "housenumber-street-type", "search": {"query": "Mairie 20 Beau Regard 08150 Renwez"}, "expected": "08361_b003_00020"}
+{"category": "housenumber-street-type", "search": {"query": "École primaire 4 Kroaz Kastell 29540 Spézet"}, "expected": "29278_d542_00004"}
+{"category": "housenumber-street-type", "search": {"query": "Pharmacie du Centre 9 Chasse Anthonne 50700 Valognes"}, "expected": "50615_b777_00009"}
+{"category": "housenumber-street-type", "search": {"query": "Résidence Bellevue 767 Traversee de Crevieres 38510 Arandon-Passins"}, "expected": "38297_0067_00767"}
+{"category": "housenumber-street-type", "search": {"query": "Cabinet médical 22 Tour de Ville 12330 Marcillac-Vallon"}, "expected": "12138_0180_00022"}
+{"category": "housenumber-street-type", "search": {"query": "Chez M. Durand 10 Ville 58400 Narcy"}, "expected": "58189_8jd4ba_00010"}
+{"category": "housenumber-street-type", "search": {"query": "SARL Dupont 10 Carriera Lou Perdigal (Rue de la Perdrix) 34350 Valras-Plage"}, "expected": "34324_0798_00010"}
+{"category": "housenumber-street-type", "search": {"query": "Société Martin 5 Parvis Line Peron 33160 Saint-Médard-en-Jalles"}, "expected": "33449_rjucgw_00005"}
+{"category": "housenumber-street-type", "search": {"query": "Mairie 251 Croas Rouz 29640 Plougonven"}, "expected": "29191_b284_00251"}
+{"category": "housenumber-street-type", "search": {"query": "École primaire 492 Nouvelle Cité Bruno 62119 Dourges"}, "expected": "62274_0mmb9v_00492"}
+{"category": "housenumber-street-type", "search": {"query": "Pharmacie du Centre 1020 ZI de Menton-Castellar 06500 Menton"}, "expected": "06083_i1n3so_01020"}
+{"category": "housenumber-street-type", "search": {"query": "Résidence Bellevue 104 Jardin de la baudière 85510 Rochetrejoux"}, "expected": "85192_b096_00104"}
+{"category": "housenumber-street-type", "search": {"query": "Cabinet médical 37 Temporaire Rue des Carpes 97313 Saint-Georges"}, "expected": "97308_srwbm3_00037"}
+{"category": "housenumber-street-type", "search": {"query": "Chez M. Durand 3 Champs de la Poussetiere 45220 Triguères"}, "expected": "45329_b093_00003"}
+{"category": "housenumber-street-type", "search": {"query": "SARL Dupont 21 Terrasse des Arquebusiers 71710 Montcenis"}, "expected": "71309_b138_00021"}
+{"category": "housenumber-street-type", "search": {"query": "Société Martin 67 Vge le Village 09110 Orgeix"}, "expected": "09218_a009_00067"}
+{"category": "housenumber-street-type", "search": {"query": "Mairie 4 Stang Asquel 29370 Elliant"}, "expected": "29049_g134_00004"}
+{"category": "housenumber-street-type", "search": {"query": "École primaire 35 Kernevez 29690 Huelgoat"}, "expected": "29081_xg0ymi_00035"}
+{"category": "housenumber-street-type", "search": {"query": "Pharmacie du Centre 1500 Plaine du Chateau 76210 Raffetot"}, "expected": "76518_b006_01500"}
+{"category": "housenumber-street-type", "search": {"query": "Résidence Bellevue 90 Plateau Cayot 97180 Sainte-Anne"}, "expected": "97128_bwxgjl_00090"}
+{"category": "housenumber-street-type", "search": {"query": "Cabinet médical 349 Coteau du Belvédère 74450 Saint-Jean-de-Sixt"}, "expected": "74239_0140_00349"}
+{"category": "housenumber-street-type", "search": {"query": "Chez M. Durand 81 Imm les Azalees 97430 Le Tampon"}, "expected": "97422_a020_00081"}
+{"category": "housenumber-street-type", "search": {"query": "SARL Dupont 18 Rempart Sainte-marie 71100 Chalon-sur-Saône"}, "expected": "71076_7155_00018"}
+{"category": "housenumber-street-type", "search": {"query": "Société Martin 4 Casale Piana Verde 20230 Canale-di-Verde"}, "expected": "2b057_ui2n67_00004"}
+{"category": "housenumber-street-type", "search": {"query": "Mairie 20 Lavaud Jalounaud 87640 Razès"}, "expected": "87122_b053_00020"}
+{"category": "housenumber-street-type", "search": {"query": "École primaire 1 Vallon de la baudille 13007 Marseille"}, "expected": "13207_9345_00001"}
+{"category": "housenumber-street-type", "search": {"query": "Pharmacie du Centre 197 Pors Avel 29560 Telgruc-sur-Mer"}, "expected": "29280_3rqqn8_00197"}
+{"category": "housenumber-street-type", "search": {"query": "Résidence Bellevue 335 Camp Militaire du Poteau 33840 Captieux"}, "expected": "33095_b031_00335"}
+{"category": "housenumber-street-type", "search": {"query": "Cabinet médical 5 Toul An Dol 22110 Plouguernével"}, "expected": "22220_c432_00005"}
+{"category": "housenumber-street-type", "search": {"query": "Chez M. Durand 22 Mont Rouault 35610 Pleine-Fougères"}, "expected": "35222_c081_00022"}
+{"category": "housenumber-street-type", "search": {"query": "SARL Dupont 1 Passe foch 85170 Bellevigny"}, "expected": "85019_0441_00001"}
+{"category": "housenumber-street-type", "search": {"query": "Société Martin 515 Vie de la Grande Chanas 38890 Saint-Chef"}, "expected": "38374_0999_00515"}
+{"category": "housenumber-street-type", "search": {"query": "Mairie 2 Combe Marty 87240 Saint-Sylvestre"}, "expected": "87183_b056_00002"}
+{"category": "housenumber-street-type", "search": {"query": "École primaire 51 Crec'h Moulouarn 22300 Lannion"}, "expected": "22113_b698_00051"}
+{"category": "housenumber-street-type", "search": {"query": "Pharmacie du Centre 1648 Prat Lédan 56110 Gourin"}, "expected": "56066_e519_01648"}
+{"category": "housenumber-street-type", "search": {"query": "Résidence Bellevue 75 Carré du Mounge 09200 Moulis"}, "expected": "09214_vkiqqm_00075"}
+{"category": "housenumber-street-type", "search": {"query": "Cabinet médical 139 Départementale 66 20170 San-Gavino-di-Carbini"}, "expected": "2a300_eox0ws_00139"}
+{"category": "housenumber-street-type", "search": {"query": "Chez M. Durand 394 Immeuble les Hortensias 27190 Conches-en-Ouche"}, "expected": "27165_a020_00394"}
+{"category": "housenumber-street-type", "search": {"query": "SARL Dupont 5 Beaulieu 50700 Lieusaint"}, "expected": "50270_g63gtq_00005"}
+{"category": "housenumber-street-type", "search": {"query": "Société Martin 79 Fontaine de Courteau 47210 Dévillac"}, "expected": "47080_b047_00079"}
+{"category": "housenumber-street-type", "search": {"query": "Mairie 8 Beauregard 79130 Neuvy-Bouin"}, "expected": "79190_zvwoiz_00008"}
+{"category": "housenumber-street-type", "search": {"query": "École primaire 4 Ti Gwenn 29190 Gouézec"}, "expected": "29062_e149_00004"}
+{"category": "housenumber-street-type", "search": {"query": "Pharmacie du Centre 57 Paisolu 20260 Calvi"}, "expected": "2b050_z3t28b_00057"}
+{"category": "housenumber-street-type", "search": {"query": "Résidence Bellevue 12 Etang de la Rotie 89150 Domats"}, "expected": "89144_b081_00012"}
+{"category": "housenumber-street-type", "search": {"query": "Cabinet médical 142 Sidr Pont Neuf 97450 Saint-Louis"}, "expected": "97414_0f8hk3_00142"}
+{"category": "housenumber-street-type", "search": {"query": "Chez M. Durand 5 Lande du Lieu Saint 44290 Guémené-Penfao"}, "expected": "44067_b660_00005"}
+{"category": "housenumber-street-type", "search": {"query": "SARL Dupont 34 Poul Hoh 56400 Ploemel"}, "expected": "56161_c959_00034"}
+{"category": "housenumber-street-type", "search": {"query": "Société Martin 3 Quereux de Fort Boyard 17340 Châtelaillon-Plage"}, "expected": "17094_32ih76_00003"}
+{"category": "housenumber-street-type", "search": {"query": "Mairie 2 Convenant Névez 22140 Prat"}, "expected": "22254_b226_00002"}
+{"category": "housenumber-street-type", "search": {"query": "École primaire 3 Ecluse de Pasquis 03100 Montluçon"}, "expected": "03185_b031_00003"}
+{"category": "housenumber-street-type", "search": {"query": "Pharmacie du Centre 38 Presqu'île la Lagune 74200 Thonon-les-Bains"}, "expected": "74281_qgazun_00038"}
+{"category": "housenumber-street-type", "search": {"query": "Résidence Bellevue 1 Des Carpieres 01170 Ségny"}, "expected": "01399_e9nurg_00001"}
+{"category": "housenumber-street-type", "search": {"query": "Cabinet médical 20 Routes des Autels 76450 Hautot-l'Auvray"}, "expected": "76346_0012_00020"}
+{"category": "housenumber-street-type", "search": {"query": "Chez M. Durand 1 I Grotti 20230 Pero-Casevecchie"}, "expected": "2b210_xj0ubz_00001"}
+{"category": "housenumber-suffix", "search": {"query": "17 a Rue Armand Beugnies 59245 Recquignies"}, "expected": "59495_0041_00017_a"}
+{"category": "housenumber-suffix", "search": {"query": "97 a Rue Louis Pasteur 62540 Marles-les-Mines"}, "expected": "62555_0610_00097_a"}
+{"category": "housenumber-suffix", "search": {"query": "2 a Rue des Belles Roses 21190 Meursault"}, "expected": "21412_0065_00002_a"}
+{"category": "housenumber-suffix", "search": {"query": "22 a Rue d'Adelshoffen 67300 Schiltigheim"}, "expected": "67447_0020_00022_a"}
+{"category": "housenumber-suffix", "search": {"query": "14 a Allée de la Pargaud 33160 Saint-Médard-en-Jalles"}, "expected": "33449_0882_00014_a"}
+{"category": "housenumber-suffix", "search": {"query": "9 a Rue Kerguelen 35780 La Richardais"}, "expected": "35241_0262_00009_a"}
+{"category": "housenumber-suffix", "search": {"query": "145 a Route de Grange Neuve 26150 Montmaur-en-Diois"}, "expected": "26205_0084_00145_a"}
+{"category": "housenumber-suffix", "search": {"query": "12 a Route des Pyrenees 65500 Sanous"}, "expected": "65403_0080_00012_a"}
+{"category": "housenumber-suffix", "search": {"query": "561 a Chemin des Espelugues 84800 L'Isle-sur-la-Sorgue"}, "expected": "84054_0645_00561_a"}
+{"category": "housenumber-suffix", "search": {"query": "37 a Rue Pitrel 35480 Guipry-Messac"}, "expected": "35176_0058_00037_a"}
+{"category": "housenumber-suffix", "search": {"query": "10 a Avenue des Blavets 06420 Saint-Sauveur-sur-Tinée"}, "expected": "06129_0033_00010_a"}
+{"category": "housenumber-suffix", "search": {"query": "1 a Rue des Capucins 27700 Les Andelys"}, "expected": "27016_0100_00001_a"}
+{"category": "housenumber-suffix", "search": {"query": "54 a Chemin de Malpierre 25680 Rognon"}, "expected": "25498_0025_00054_a"}
+{"category": "housenumber-suffix", "search": {"query": "6 a Route de la Gare 57340 Racrange"}, "expected": "57560_0020_00006_a"}
+{"category": "housenumber-suffix", "search": {"query": "21 a Chemin de la Vigne 97413 Cilaos"}, "expected": "97424_0372_00021_a"}
+{"category": "housenumber-suffix", "search": {"query": "10 a Petite Rue 55300 Ambly-sur-Meuse"}, "expected": "55007_0035_00010_a"}
+{"category": "housenumber-suffix", "search": {"query": "311 a Belle Vue 61700 Champsecret"}, "expected": "61091_tga0jz_00311_a"}
+{"category": "housenumber-suffix", "search": {"query": "27 a Grand'Rue 67700 Saverne"}, "expected": "67437_0560_00027_a"}
+{"category": "housenumber-suffix", "search": {"query": "10 a La Rue de Greville 50440 La Hague"}, "expected": "50041_e325_00010_a"}
+{"category": "housenumber-suffix", "search": {"query": "237 a Les Vernes 01340 Jayat"}, "expected": "01196_nuw2ts_00237_a"}
+{"category": "housenumber-suffix", "search": {"query": "20 a Lieu Dit Villeprevost 28140 Tillay-le-Péneux"}, "expected": "28390_x00609_00020_a"}
+{"category": "housenumber-suffix", "search": {"query": "22 a Champ des Souilles 33570 Les Artigues-de-Lussac"}, "expected": "33014_b036_00022_a"}
+{"category": "housenumber-suffix", "search": {"query": "13 a Bassignet 25650 Pays-de-Montbenoît"}, "expected": "25390_3nnjs3_00013_a"}
+{"category": "housenumber-suffix", "search": {"query": "1 a Le Terrier 36270 Baraize"}, "expected": "36012_towhdc_00001_a"}
+{"category": "housenumber-suffix", "search": {"query": "12 a Ruelle du Clos Courtant 77100 Nanteuil-lès-Meaux"}, "expected": "77330_0080_00012_a"}
+{"category": "housenumber-suffix", "search": {"query": "1 a Karn Ar Groas 29140 Saint-Yvi"}, "expected": "29272_d129_00001_a"}
+{"category": "housenumber-suffix", "search": {"query": "2 a Passage Am Rain 68590 Thannenkirch"}, "expected": "68335_0005_00002_a"}
+{"category": "housenumber-suffix", "search": {"query": "11 a le Bas Callac 44160 Pontchâteau"}, "expected": "44129_b411_00011_a"}
+{"category": "housenumber-suffix", "search": {"query": "11 a Grande Rue 90130 Bretagne"}, "expected": "90019_0004_00011_a"}
+{"category": "housenumber-suffix", "search": {"query": "357 a Cours du Général de Gaulle 33170 Gradignan"}, "expected": "33192_5848_00357_a"}
+{"category": "housenumber-suffix", "search": {"query": "58 b Rue des ducs d’anjou 49400 Souzay-Champigny"}, "expected": "49341_0090_00058_b"}
+{"category": "housenumber-suffix", "search": {"query": "212 b Rue Jean Defos du Rau 97430 Le Tampon"}, "expected": "97422_hm44de_00212_b"}
+{"category": "housenumber-suffix", "search": {"query": "18 b Impasse Malatire 76000 Rouen"}, "expected": "76540_5290_00018_b"}
+{"category": "housenumber-suffix", "search": {"query": "393 b Chemin d’Apinost 69210 L'Arbresle"}, "expected": "69010_0012_00393_b"}
+{"category": "housenumber-suffix", "search": {"query": "87 b Avenue d'Athènes 17000 La Rochelle"}, "expected": "17300_0630_00087_b"}
+{"category": "housenumber-suffix", "search": {"query": "10 b Rue d'Anjou 49125 Tiercé"}, "expected": "49347_0010_00010_b"}
+{"category": "housenumber-suffix", "search": {"query": "31 b Rue de la Solidarité 40660 Moliets-et-Maa"}, "expected": "40187_0051_00031_b"}
+{"category": "housenumber-suffix", "search": {"query": "7 b Petite Rue de l’Olivette 17670 La Couarde-sur-Mer"}, "expected": "17121_7azz66_00007_b"}
+{"category": "housenumber-suffix", "search": {"query": "37 b Grande Rue 89340 Villeneuve-la-Guyard"}, "expected": "89460_0165_00037_b"}
+{"category": "housenumber-suffix", "search": {"query": "3 b Passage de Margonelle 17400 Les Églises-d'Argenteuil"}, "expected": "17150_0171_00003_b"}
+{"category": "housenumber-suffix", "search": {"query": "36 b Quai de Belfort 21000 Dijon"}, "expected": "21231_0770_00036_b"}
+{"category": "housenumber-suffix", "search": {"query": "38 b Lotissement les Vallons du Fournet 24110 Saint-Astier"}, "expected": "24372_a150_00038_b"}
+{"category": "housenumber-suffix", "search": {"query": "1 b Lieu Dit Villeneuve 17100 Courcoury"}, "expected": "17128_f08984_00001_b"}
+{"category": "housenumber-suffix", "search": {"query": "149 b Cours Balguerie Stuttenberg 33300 Bordeaux"}, "expected": "33063_0570_00149_b"}
+{"category": "housenumber-suffix", "search": {"query": "18 c Rue des 6 Journaux 24400 Mussidan"}, "expected": "24299_0232_00018_c"}
+{"category": "housenumber-suffix", "search": {"query": "6 c Impasse Henri Fertet 25230 Seloncourt"}, "expected": "25539_0c95q5_00006_c"}
+{"category": "housenumber-suffix", "search": {"query": "24 c Avenue Jean Jaures 89800 Chablis"}, "expected": "89068_0380_00024_c"}
+{"category": "housenumber-suffix", "search": {"query": "3 c Rue Elise Gervais 42150 La Ricamarie"}, "expected": "42183_0285_00003_c"}
+{"category": "housenumber-suffix", "search": {"query": "2 c Rue du Père Kolbe 59770 Marly"}, "expected": "59383_0672_00002_c"}
+{"category": "housenumber-suffix", "search": {"query": "1 c Rue des Sources 25310 Thulay"}, "expected": "25562_0123_00001_c"}
+{"category": "housenumber-suffix", "search": {"query": "16 c Rue de la Paix 67160 Siegen"}, "expected": "67466_0018_00016_c"}
+{"category": "housenumber-suffix", "search": {"query": "7 c Grande Rue 80110 Démuin"}, "expected": "80237_0260_00007_c"}
+{"category": "housenumber-suffix", "search": {"query": "815 c Voie des Vignes 26530 Le Grand-Serre"}, "expected": "26143_0058_00815_c"}
+{"category": "housenumber-suffix", "search": {"query": "14 c Faubourg Victor Hugo 97110 Pointe-à-Pitre"}, "expected": "97120_0770_00014_c"}
+{"category": "housenumber-suffix", "search": {"query": "35 c Cours du 19 Novembre 1944 57690 Créhange"}, "expected": "57159_0820_00035_c"}
+{"category": "housenumber-suffix", "search": {"query": "5 c All de l’Abba Nd du Grand Marche 77100 Meaux"}, "expected": "77284_0003_00005_c"}
+{"category": "housenumber-suffix", "search": {"query": "335 c Lieu Dit Les Basses Guettes 72250 Parigné-l'Évêque"}, "expected": "72231_9zi0b3_00335_c"}
+{"category": "housenumber-suffix", "search": {"query": "65 c Grand Rue 59780 Camphin-en-Pévèle"}, "expected": "59124_0340_00065_c"}
+{"category": "housenumber-suffix", "search": {"query": "2 d Allée de Montaby 60128 Mortefontaine"}, "expected": "60432_0050_00002_d"}
+{"category": "housenumber-suffix", "search": {"query": "27 d Rue Marius Chanteur 21000 Dijon"}, "expected": "21231_5655_00027_d"}
+{"category": "housenumber-suffix", "search": {"query": "1183 d Avenue d'Avignon 84700 Sorgues"}, "expected": "84129_0060_01183_d"}
+{"category": "housenumber-suffix", "search": {"query": "3 d Ruelle du Cimetière 10170 Orvilliers-Saint-Julien"}, "expected": "10274_0008_00003_d"}
+{"category": "housenumber-suffix", "search": {"query": "31 d Quartier Cap Cabaret 97227 Sainte-Anne"}, "expected": "97226_9rm8ur_00031_d"}
+{"category": "housenumber-suffix", "search": {"query": "12 d la bonnetiere 44450 Divatte-sur-Loire"}, "expected": "44029_qe5mlp_00012_d"}
+{"category": "housenumber-suffix", "search": {"query": "154 e Rue du Tram 38620 Massieu"}, "expected": "38222_0094_00154_e"}
+{"category": "housenumber-suffix", "search": {"query": "39 e Rue de Revaut 21490 Saint-Julien"}, "expected": "21555_0560_00039_e"}
+{"category": "housenumber-suffix", "search": {"query": "7 e Rue de la Bleich 68000 Colmar"}, "expected": "68066_0430_00007_e"}
+{"category": "housenumber-suffix", "search": {"query": "402 e Montée des Vraies Richesses 04100 Manosque"}, "expected": "04112_1170_00402_e"}
+{"category": "housenumber-suffix", "search": {"query": "1 e Hlm les Aspres 66300 Thuir"}, "expected": "66210_cqbie3_00001_e"}
+{"category": "housenumber-suffix", "search": {"query": "360 e Vignes du Barillot 10500 Dienville"}, "expected": "10123_b100_00360_e"}
+{"category": "housenumber-suffix", "search": {"query": "17 f Rue du Château 77100 Nanteuil-lès-Meaux"}, "expected": "77330_0070_00017_f"}
+{"category": "housenumber-suffix", "search": {"query": "51 f Rue de Touraine 59112 Annœullin"}, "expected": "59011_0380_00051_f"}
+{"category": "housenumber-suffix", "search": {"query": "4 f Avenue Paul Girard 10500 Dienville"}, "expected": "10123_0340_00004_f"}
+{"category": "housenumber-suffix", "search": {"query": "1 f Residence Michel Colucchi 62680 Méricourt"}, "expected": "62570_a430_00001_f"}
+{"category": "housenumber-suffix", "search": {"query": "4 f Lieu Dit le Breuil Poignard 27190 Burey"}, "expected": "27120_497t0k_00004_f"}
+{"category": "housenumber-suffix", "search": {"query": "1117 f Quartier la Mamisse 97290 Le Marin"}, "expected": "97217_11nxxa_01117_f"}
+{"category": "housenumber-suffix", "search": {"query": "225 g Rue du Temple 26160 Le Poët-Laval"}, "expected": "26243_0150_00225_g"}
+{"category": "housenumber-suffix", "search": {"query": "18 g Rue du Maréchal de Lattre de Tassigny 01100 Oyonnax"}, "expected": "01283_0460_00018_g"}
+{"category": "housenumber-suffix", "search": {"query": "8 g Place Rimbaud 62260 Auchel"}, "expected": "62048_gauai2_00008_g"}
+{"category": "housenumber-suffix", "search": {"query": "10 g Hameau des Haies 59149 Cousolre"}, "expected": "59157_0480_00010_g"}
+{"category": "housenumber-suffix", "search": {"query": "94 g Lotissement de l'abbaye 74140 Sciez"}, "expected": "74263_02lghq_00094_g"}
+{"category": "housenumber-suffix", "search": {"query": "9 g Montée Gaston Benoit 30110 Sainte-Cécile-d'Andorge"}, "expected": "30239_z2bmy8_00009_g"}
+{"category": "housenumber-suffix", "search": {"query": "16 h Avenue des Gramenières 13580 La Fare-les-Oliviers"}, "expected": "13037_3050_00016_h"}
+{"category": "housenumber-suffix", "search": {"query": "3 h Avenue des Eglantines 69680 Chassieu"}, "expected": "69271_0192_00003_h"}
+{"category": "housenumber-suffix", "search": {"query": "76 h Rue de Chalezeule 25000 Besançon"}, "expected": "25056_0820_00076_h"}
+{"category": "housenumber-suffix", "search": {"query": "1 h Residence Jean Ferrat 62128 Croisilles"}, "expected": "62259_mu0i7u_00001_h"}
+{"category": "housenumber-suffix", "search": {"query": "1900 h Traonvouez 29233 Cléder"}, "expected": "29030_2g8flg_01900_h"}
+{"category": "housenumber-suffix", "search": {"query": "81 h Chaussee du Vouldy 10000 Troyes"}, "expected": "10387_5440_00081_h"}
+{"category": "housenumber-suffix", "search": {"query": "10 t Rue de la Montee 59551 Attiches"}, "expected": "59022_0180_00010_t"}
+{"category": "housenumber-suffix", "search": {"query": "1 t Rue du Chantier 37120 Richelieu"}, "expected": "37196_0089_00001_t"}
+{"category": "housenumber-suffix", "search": {"query": "1 t Rue de l'Etang 90330 Chaux"}, "expected": "90023_0050_00001_t"}
+{"category": "housenumber-suffix", "search": {"query": "479 t R de Plantret 73120 Courchevel"}, "expected": "73227_2575_00479_t"}
+{"category": "housenumber-suffix", "search": {"query": "105 t Cours du Maréchal de Lattre de Tassigny 33210 Langon"}, "expected": "33227_0910_00105_t"}
+{"category": "housenumber-suffix", "search": {"query": "31 t Passage Aubry 50100 Cherbourg-en-Cotentin"}, "expected": "50129_0206_00031_t"}
+{"category": "housenumber-suffix", "search": {"query": "9 bis Rue des Alouettes 94500 Champigny-sur-Marne"}, "expected": "94017_0075_00009_bis"}
+{"category": "housenumber-suffix", "search": {"query": "2 bis Rue des Camps de Ville 10400 La Saulsotte"}, "expected": "10367_0055_00002_bis"}
+{"category": "housenumber-suffix", "search": {"query": "1 bis Rue de Dampierre 25460 Étupes"}, "expected": "25228_0190_00001_bis"}
+{"category": "housenumber-suffix", "search": {"query": "411 bis Avenue Joseph Roumanille 84810 Aubignan"}, "expected": "84004_0765_00411_bis"}
+{"category": "housenumber-suffix", "search": {"query": "20 bis Route de Mont-de-marsan 33840 Captieux"}, "expected": "33095_0063_00020_bis"}
+{"category": "housenumber-suffix", "search": {"query": "8 bis Avenue Saint-Rémy 93200 Saint-Denis"}, "expected": "93066_8875_00008_bis"}
+{"category": "housenumber-suffix", "search": {"query": "12 bis Rue du Paradis 37110 Neuville-sur-Brenne"}, "expected": "37169_0260_00012_bis"}
+{"category": "housenumber-suffix", "search": {"query": "6 bis Châtain 23460 Le Monteil-au-Vicomte"}, "expected": "23134_uo6ui3_00006_bis"}
+{"category": "housenumber-suffix", "search": {"query": "55 bis Cours Albert Manuel 14600 Honfleur"}, "expected": "14333_0030_00055_bis"}
+{"category": "housenumber-suffix", "search": {"query": "4 bis Montee de la Pierre Ronde 34980 Montferrier-sur-Lez"}, "expected": "34169_0129_00004_bis"}
+{"category": "housenumber-suffix", "search": {"query": "3 bis Les Vieux Ifs 76660 Wanchy-Capval"}, "expected": "76749_b048_00003_bis"}
+{"category": "housenumber-suffix", "search": {"query": "3 bis Hameau du Mousseau 78720 Dampierre-en-Yvelines"}, "expected": "78193_44qdbe_00003_bis"}
+{"category": "housenumber-suffix", "search": {"query": "5 bis Passage Lemoine 94000 Créteil"}, "expected": "94028_5150_00005_bis"}
+{"category": "housenumber-suffix", "search": {"query": "23 bis Grande Rue 60510 La Rue-Saint-Pierre"}, "expected": "60559_0007_00023_bis"}
+{"category": "housenumber-suffix", "search": {"query": "1 ter Place du Château 36170 Chazelet"}, "expected": "36049_0010_00001_ter"}
+{"category": "housenumber-suffix", "search": {"query": "44 ter Rue Clément Ader Prolongée 03410 Domérat"}, "expected": "03101_0240_00044_ter"}
+{"category": "housenumber-suffix", "search": {"query": "55 ter Rue de l'Artoire 78690 Les Essarts-le-Roi"}, "expected": "78220_0020_00055_ter"}
+{"category": "housenumber-suffix", "search": {"query": "1 ter Poisson 72610 Saint-Paterne - Le Chevain"}, "expected": "72308_skd7cf_00001_ter"}
+{"category": "housenumber-suffix", "search": {"query": "14 ter Servitude Haereraaroa 98714 Papeete"}, "expected": "98735_8330zh_00014_ter"}
+{"category": "housenumber-suffix", "search": {"query": "24 ter Le Grand Chemin 38590 Brézins"}, "expected": "38058_b013_00024_ter"}
+{"category": "housenumber-suffix", "search": {"query": "19 quater Rue Charles de Gaulle 51140 Châlons-sur-Vesle"}, "expected": "51109_0005_00019_quater"}
+{"category": "housenumber-suffix", "search": {"query": "1 quater Route des Meulières 16440 Roullet-Saint-Estèphe"}, "expected": "16287_0390_00001_quater"}
+{"category": "housenumber-suffix", "search": {"query": "4 quater Rue des Barrys 43100 Brioude"}, "expected": "43040_0130_00004_quater"}
+{"category": "housenumber-suffix", "search": {"query": "5 quater la brehardiere 44450 Divatte-sur-Loire"}, "expected": "44029_saukmp_00005_quater"}
+{"category": "housenumber-suffix", "search": {"query": "51 quater Residence du Chateau d’Eau 59215 Abscon"}, "expected": "59002_cwp2mi_00051_quater"}
+{"category": "housenumber-suffix", "search": {"query": "59 quater Grande Rue 89160 Ancy-le-Franc"}, "expected": "89005_0170_00059_quater"}
+{"category": "housenumber-letter-of-name", "search": {"query": "260 A Traversa 20242 Vezzani"}, "expected": "2b347_sepksc_00260"}
+{"category": "housenumber-letter-of-name", "search": {"query": "6 à Rémois 88170 Longchamp-sous-Châtenois"}, "expected": "88274_i1bwa0_00006"}
+{"category": "housenumber-letter-of-name", "search": {"query": "6 A Cuddetta 20140 Petreto-Bicchisano"}, "expected": "2a211_bxtrhg_00006"}
+{"category": "housenumber-letter-of-name", "search": {"query": "375 A Riventusana 20250 Riventosa"}, "expected": "2b260_y2ggct_00375"}
+{"category": "housenumber-letter-of-name", "search": {"query": "635 A Sorba 20170 Levie"}, "expected": "2a142_1qzj3w_00635"}
+{"category": "housenumber-letter-of-name", "search": {"query": "39 A Chjappata 20214 Montegrosso"}, "expected": "2b167_d2g0op_00039"}
+{"category": "housenumber-letter-of-name", "search": {"query": "110 A Cima 20226 Speloncato"}, "expected": "2b290_cu5xmk_00110"}
+{"category": "housenumber-letter-of-name", "search": {"query": "3 A Currintina 20143 Fozzano"}, "expected": "2a118_99jp6x_00003"}
+{"category": "housenumber-letter-of-name", "search": {"query": "4168 E strette di u Lancone 20232 Olmeta-di-Tuda"}, "expected": "2b188_rntzx3_04168"}
+{"category": "housenumber-letter-of-name", "search": {"query": "123 E Piazze 20218 Castifao"}, "expected": "2b080_7hbkl9_00123"}
+{"category": "housenumber-letter-of-name", "search": {"query": "66 E Piazze 20214 Calenzana"}, "expected": "2b049_1cyk6t_00066"}
+{"category": "housenumber-letter-of-name", "search": {"query": "309 E Calanche 20226 Speloncato"}, "expected": "2b290_gj6ozj_00309"}
+{"category": "housenumber-letter-of-name", "search": {"query": "100 E Case Suprane 20250 Casanova"}, "expected": "2b074_rtb2r2_00100"}
+{"category": "housenumber-letter-of-name", "search": {"query": "2 E Strette 20235 Bisinchi"}, "expected": "2b039_snvm1u_00002"}
+{"category": "housenumber-letter-of-name", "search": {"query": "8 E Terrazze 20213 Pruno"}, "expected": "2b252_wiv4cr_00008"}
+{"category": "housenumber-letter-of-name", "search": {"query": "2 E Spiluncelle 20141 Marignana"}, "expected": "2a154_pxpfpx_00002"}
+{"category": "housenumber-letter-of-name", "search": {"query": "103 i preschi 20232 Oletta"}, "expected": "2b185_jodwsy_00103"}
+{"category": "housenumber-letter-of-name", "search": {"query": "4 I Casi 20243 Isolaccio-di-Fiumorbo"}, "expected": "2b135_28wx0u_00004"}
+{"category": "housenumber-letter-of-name", "search": {"query": "4 I Grotti 20230 Pero-Casevecchie"}, "expected": "2b210_xj0ubz_00004"}
+{"category": "housenumber-letter-of-name", "search": {"query": "20 I Panconi 20140 Sollacaro"}, "expected": "2a284_je4ebd_00020"}
+{"category": "housenumber-letter-of-name", "search": {"query": "63 I Lecci - Marina d'Agosta III 20166 Albitreccia"}, "expected": "2a008_96xkkp_00063"}
+{"category": "housenumber-letter-of-name", "search": {"query": "8 I Mulineddi 20113 Olmeto"}, "expected": "2a189_d0a8sy_00008"}
+{"category": "housenumber-letter-of-name", "search": {"query": "1095 I Pioppi 20220 Aregno"}, "expected": "2b020_lqrwvf_01095"}
+{"category": "housenumber-letter-of-name", "search": {"query": "2 I Campi 20220 Aregno"}, "expected": "2b020_oam8l2_00002"}
+{"category": "housenumber-letter-of-name", "search": {"query": "8 U Passu di Pinghinella 20147 Partinello"}, "expected": "2a203_log8ih_00008"}
+{"category": "housenumber-letter-of-name", "search": {"query": "22 U Chjassu Mozzu 20226 Speloncato"}, "expected": "2b290_re64o4_00022"}
+{"category": "housenumber-letter-of-name", "search": {"query": "84 U Curdoghju 20229 Rapaggio"}, "expected": "2b256_rcr4mr_00084"}
+{"category": "housenumber-letter-of-name", "search": {"query": "9 U Poghju di Lozzi 20224 Lozzi"}, "expected": "2b147_h4zjax_00009"}
+{"category": "housenumber-letter-of-name", "search": {"query": "14 U Valdu 20128 Grosseto-Prugna"}, "expected": "2a130_7huafn_00014"}
+{"category": "housenumber-letter-of-name", "search": {"query": "38 U Poghju 20270 Tallone"}, "expected": "2b320_e9ns5w_00038"}
+{"category": "housenumber-letter-of-name", "search": {"query": "72 U Strittò 20133 Carbuccia"}, "expected": "2a062_dunm5w_00072"}
+{"category": "housenumber-letter-of-name", "search": {"query": "1055 U Giambotto 20215 Venzolasca"}, "expected": "2b343_qigogm_01055"}
+{"category": "housenumber-letter-of-name", "search": {"query": "31 l'Asnerie 50480 Audouville-la-Hubert"}, "expected": "50021_ug9gjf_00031"}
+{"category": "housenumber-letter-of-name", "search": {"query": "22 L’Ermitage 88370 Plombières-les-Bains"}, "expected": "88351_76cqz8_00022"}
+{"category": "housenumber-letter-of-name", "search": {"query": "1 L’Ermitage 10110 Ville-sur-Arce"}, "expected": "10427_lwfhm6_00001"}
+{"category": "housenumber-letter-of-name", "search": {"query": "11 l'aubretière 85170 Le Poiré-sur-Vie"}, "expected": "85178_h8upv0_00011"}
+{"category": "housenumber-letter-of-name", "search": {"query": "410 L'Aiguille 07400 Aubignas"}, "expected": "07020_jwc2pt_00410"}
+{"category": "housenumber-letter-of-name", "search": {"query": "2 l'audraire 85700 Saint-Mesmin"}, "expected": "85254_k8obhg_00002"}
+{"category": "housenumber-letter-of-name", "search": {"query": "2 L’Espace des Erables 33670 Créon"}, "expected": "33140_n97vca_00002"}
+{"category": "housenumber-letter-of-name", "search": {"query": "50 L’Hôpital 56430 Néant-sur-Yvel"}, "expected": "56145_dxgptg_00050"}
+{"category": "housenumber-letter-of-name", "search": {"query": "1245 D’170 Route de Beaumont 32380 Mauroux"}, "expected": "32248_zk6orq_01245"}
+{"category": "housenumber-letter-of-name", "search": {"query": "5 D’110 78200 Ménerville"}, "expected": "78385_0014_00005"}
+{"category": "housenumber-letter-of-name", "search": {"query": "2 D 629 Le GRAVAS 11140 Campagna-de-Sault"}, "expected": "11062_syt6p7_00002"}
+{"category": "housenumber-letter-of-name", "search": {"query": "2637 D’218 32700 Sainte-Mère"}, "expected": "32395_vnxds7_02637"}
+{"category": "housenumber-letter-of-name", "search": {"query": "6 D'Rd 80 - Villatiers 63740 Gelles"}, "expected": "63163_0171_00006"}
+{"category": "housenumber-letter-of-name", "search": {"query": "345 D’71 83630 Artignosc-sur-Verdon"}, "expected": "83005_0hov9n_00345"}
+{"category": "housenumber-letter-of-name", "search": {"query": "407 D’2211 06910 Amirat"}, "expected": "06002_0410_00407"}
+{"category": "housenumber-letter-of-name", "search": {"query": "10 D'Rd 110 Rte du Looweg 59380 Quaëdypre"}, "expected": "59478_0100_00010"}
+{"category": "housenumber-letter-of-name", "search": {"query": "70 r Mulsant 42300 Roanne"}, "expected": "42187_2100_00070"}
+{"category": "housenumber-letter-of-name", "search": {"query": "19 r Dupleix 69330 Meyzieu"}, "expected": "69282_0382_00019"}
+{"category": "housenumber-letter-of-name", "search": {"query": "159 r Florival 68530 Buhl"}, "expected": "68058_0340_00159"}
+{"category": "housenumber-letter-of-name", "search": {"query": "1 r Descartes 59280 Armentières"}, "expected": "59017_0580_00001"}
+{"category": "housenumber-letter-of-name", "search": {"query": "6 r Colson 54110 Varangéville"}, "expected": "54549_0020_00006"}
+{"category": "housenumber-letter-of-name", "search": {"query": "3 r Dufétel 78150 Le Chesnay-Rocquencourt"}, "expected": "78158_0370_00003"}
+{"category": "housenumber-letter-of-name", "search": {"query": "356 r Wilson 50110 Cherbourg-en-Cotentin"}, "expected": "50129_3243_00356"}
+{"category": "housenumber-letter-of-name", "search": {"query": "4 r Moilimou 97615 Dzaoudzi"}, "expected": "97608_0631_00004"}
+{"category": "housenumber-letter-of-name", "search": {"query": "19 r Cambronne 76610 Le Havre"}, "expected": "76351_1135_00019"}
+{"category": "housenumber-letter-of-name", "search": {"query": "26 r Diderot 21500 Montbard"}, "expected": "21425_0590_00026"}
+{"category": "housenumber-letter-of-name", "search": {"query": "8 r Courte 66600 Rivesaltes"}, "expected": "66164_0260_00008"}
+{"category": "housenumber-letter-of-name", "search": {"query": "41 r Dixmude 29780 Plouhinec"}, "expected": "29197_0165_00041"}
+{"category": "housenumber-letter-of-name", "search": {"query": "83 r Molière 91330 Yerres"}, "expected": "91691_2680_00083"}
+{"category": "housenumber-letter-of-name", "search": {"query": "26 r Montgolfier 62219 Longuenesse"}, "expected": "62525_0392_00026"}
+{"category": "housenumber-letter-of-name", "search": {"query": "4 r Haute 10260 Courtenot"}, "expected": "10109_0040_00004"}
+{"category": "housenumber-letter-of-name", "search": {"query": "19 r Gutenberg 79000 Niort"}, "expected": "79191_2513_00019"}
+{"category": "housenumber-letter-of-name", "search": {"query": "68 r Chaudoir 59410 Anzin"}, "expected": "59014_0130_00068"}
+{"category": "housenumber-letter-of-name", "search": {"query": "8 r Godard 35400 Saint-Malo"}, "expected": "35288_3640_00008"}
+{"category": "housenumber-letter-of-name", "search": {"query": "2 r Principale 51800 Somme-Bionne"}, "expected": "51543_0060_00002"}
+{"category": "housenumber-letter-of-name", "search": {"query": "42 r Neuve 29900 Concarneau"}, "expected": "29039_2578_00042"}
+{"category": "housenumber-letter-of-name", "search": {"query": "16 r Principale 57220 Charleville-sous-Bois"}, "expected": "57128_0100_00016"}
+{"category": "housenumber-letter-of-name", "search": {"query": "7 r Talrich 66700 Argelès-sur-Mer"}, "expected": "66008_0471_00007"}
+{"category": "housenumber-letter-of-name", "search": {"query": "8 r Pinede 15170 Neussargues-Moissac"}, "expected": "15141_0071_00008"}
+{"category": "housenumber-letter-of-name", "search": {"query": "4 r Bayard 38370 Les Roches-de-Condrieu"}, "expected": "38340_0020_00004"}
+{"category": "housenumber-letter-of-name", "search": {"query": "1 r Noël 94600 Choisy-le-Roi"}, "expected": "94022_6630_00001"}
+{"category": "housenumber-letter-of-name", "search": {"query": "39 r Condé 71200 Le Creusot"}, "expected": "71153_1170_00039"}
+{"category": "housenumber-letter-of-name", "search": {"query": "541 r Chantelouse 36360 Villentrois-Faverolles-en-Berry"}, "expected": "36244_l87sm1_00541"}
+{"category": "housenumber-letter-of-name", "search": {"query": "65 r Béteille 12000 Rodez"}, "expected": "12202_0190_00065"}
+{"category": "housenumber-letter-of-name", "search": {"query": "56 r Pereire 78100 Saint-Germain-en-Laye"}, "expected": "78551_1445_00056"}
+{"category": "housenumber-letter-of-name", "search": {"query": "10 r Galilée 44340 Bouguenais"}, "expected": "44020_1581_00010"}
+{"category": "housenumber-letter-of-name", "search": {"query": "18 r Newton 28000 Chartres"}, "expected": "28085_2535_00018"}
+{"category": "housenumber-letter-of-name", "search": {"query": "51 r Peyroutic 33210 Preignac"}, "expected": "33337_gn0l9f_00051"}
+{"category": "housenumber-letter-of-name", "search": {"query": "10 r Garonne 82400 Valence"}, "expected": "82186_0250_00010"}
+{"category": "housenumber-letter-of-name", "search": {"query": "42 r Gambetta 47400 Tonneins"}, "expected": "47310_0430_00042"}
+{"category": "housenumber-letter-of-name", "search": {"query": "11 r Beethoven 57970 Yutz"}, "expected": "57757_0050_00011"}
+{"category": "housenumber-letter-of-name", "search": {"query": "132 r Philiomèle 62190 Lillers"}, "expected": "62516_0560_00132"}
+{"category": "housenumber-letter-of-name", "search": {"query": "15 r Centrale 79000 Niort"}, "expected": "79191_0840_00015"}
+{"category": "housenumber-letter-of-name", "search": {"query": "9 r Turenne 10000 Troyes"}, "expected": "10387_5180_00009"}
+{"category": "housenumber-letter-of-name", "search": {"query": "5 r Kléber 68390 Sausheim"}, "expected": "68300_0503_00005"}
+{"category": "housenumber-letter-of-name", "search": {"query": "41 r Ampère 93400 Saint-Ouen-sur-Seine"}, "expected": "93070_0049_00041"}
+{"category": "housenumber-other-number", "search": {"query": "SARL Dupont BP 123 ZA du Moulin 17 Rue des Hortensias 29430 Lanhouarneau"}, "expected": "29111_0400_00017"}
+{"category": "housenumber-other-number", "search": {"query": "Société Martin CS 40055 467 Route de Targon 33410 Cardan"}, "expected": "33098_wqp4vf_00467"}
+{"category": "housenumber-other-number", "search": {"query": "ZI Nord lot 7 16 Rue Jean Bart 71200 Le Creusot"}, "expected": "71153_2120_00016"}
+{"category": "housenumber-other-number", "search": {"query": "Bât 3 résidence les Pins 11 Rue Magellan 49460 Montreuil-Juigné"}, "expected": "49214_0206_00011"}
+{"category": "housenumber-other-number", "search": {"query": "Bâtiment 12 15 Route de Lormes 89200 Avallon"}, "expected": "89025_1310_00015"}
+{"category": "housenumber-other-number", "search": {"query": "Appt 25 19 rue du Commerce 63540 Romagnat"}, "expected": "63307_0090_00019"}
+{"category": "housenumber-other-number", "search": {"query": "Appartement 4 villa Bellevue 2 Lotissement Beausejour 53640 Hardanges"}, "expected": "53114_0023_00002"}
+{"category": "housenumber-other-number", "search": {"query": "Escalier 4 porte 12 10 Allée de la Douaire 35520 La Chapelle-des-Fougeretz"}, "expected": "35059_0626_00010"}
+{"category": "housenumber-other-number", "search": {"query": "3e étage 8 Rue Louis Auber 76000 Rouen"}, "expected": "76540_5020_00008"}
+{"category": "housenumber-other-number", "search": {"query": "1er étage résidence du Parc 15 Rue du Jardin Alpin 38114 Vaujany"}, "expected": "38527_0225_00015"}
+{"category": "housenumber-other-number", "search": {"query": "Résidence Bellevue 2 29 Chemin de Serres 11000 Carcassonne"}, "expected": "11069_4330_00029"}
+{"category": "housenumber-other-number", "search": {"query": "Hall 6 12 Rue de la Pépinière 89100 Sens"}, "expected": "89387_4090_00012"}
+{"category": "housenumber-other-number", "search": {"query": "SCI du 8 mai 5 Rue Juliette Drouet 35300 Fougères"}, "expected": "35115_1020_00005"}
+{"category": "housenumber-other-number", "search": {"query": "Centre commercial 2000 2 Place Dufy 95400 Villiers-le-Bel"}, "expected": "95680_0287_00002"}
+{"category": "housenumber-other-number", "search": {"query": "SARL Dupont BP 123 ZA du Moulin 2 Rue Joseph Chavernac 34490 Murviel-lès-Béziers"}, "expected": "34178_jfte9e_00002"}
+{"category": "housenumber-other-number", "search": {"query": "Société Martin CS 40055 6 Impasse des Gilbarts 45270 Mézières-en-Gâtinais"}, "expected": "45205_0115_00006"}
+{"category": "housenumber-other-number", "search": {"query": "ZI Nord lot 7 170 Impasse du Pied du Vent 24210 La Bachellerie"}, "expected": "24020_0217_00170"}
+{"category": "housenumber-other-number", "search": {"query": "Bât 3 résidence les Pins 22 Traverse Gaston Cremieux 13500 Martigues"}, "expected": "13056_0763_00022"}
+{"category": "housenumber-other-number", "search": {"query": "Bâtiment 12 32 Rue de la Theaudais 35780 La Richardais"}, "expected": "35241_0243_00032"}
+{"category": "housenumber-other-number", "search": {"query": "Appt 25 44 Chemin des Auberges 05800 Le Glaizil"}, "expected": "05062_0025_00044"}
+{"category": "housenumber-other-number", "search": {"query": "Appartement 4 villa Bellevue 1073 Chemin de Cayssié Grand 81330 Vabre"}, "expected": "81305_0085_01073"}
+{"category": "housenumber-other-number", "search": {"query": "Escalier 4 porte 12 17 Chemin des Grenadiers 97450 Saint-Louis"}, "expected": "97414_1jcsjy_00017"}
+{"category": "housenumber-other-number", "search": {"query": "3e étage 4 Rue du Vau de Nangis 89290 Quenne"}, "expected": "89319_0225_00004"}
+{"category": "housenumber-other-number", "search": {"query": "1er étage résidence du Parc 2 Rue des Commelles 52160 Rouelles"}, "expected": "52437_0015_00002"}
+{"category": "housenumber-other-number", "search": {"query": "Résidence Bellevue 2 18 Chaussée des Prêtres 02350 Liesse-Notre-Dame"}, "expected": "02430_0237_00018"}
+{"category": "housenumber-other-number", "search": {"query": "Hall 6 46 Chemin des Chèvres 42330 Saint-Bonnet-les-Oules"}, "expected": "42206_0170_00046"}
+{"category": "housenumber-other-number", "search": {"query": "SCI du 8 mai 3 Impasse des futaies 85300 Challans"}, "expected": "85047_6120_00003"}
+{"category": "housenumber-other-number", "search": {"query": "Centre commercial 2000 3 Chemin du Figuier 11110 Salles-d'Aude"}, "expected": "11370_0043_00003"}
+{"category": "housenumber-other-number", "search": {"query": "SARL Dupont BP 123 ZA du Moulin 1526 Route de la Laiterie 61170 Saint-Léger-sur-Sarthe"}, "expected": "61415_0026_01526"}
+{"category": "housenumber-other-number", "search": {"query": "Société Martin CS 40055 16 Route du Blanc 37350 Barrou"}, "expected": "37019_0010_00016"}
+{"category": "housenumber-other-number", "search": {"query": "ZI Nord lot 7 5 Route de l'Hermitage 42440 Noirétable"}, "expected": "42159_0121_00005"}
+{"category": "housenumber-other-number", "search": {"query": "Bât 3 résidence les Pins 67 Avenue de la Libération 26000 Valence"}, "expected": "26362_5270_00067"}
+{"category": "housenumber-other-number", "search": {"query": "Bâtiment 12 54 Rue de la Croix 49350 Gennes-Val-de-Loire"}, "expected": "49261_0100_00054"}
+{"category": "housenumber-other-number", "search": {"query": "Appt 25 1 Rue d'Ourseiras (La Matelle) 63570 Auzat-la-Combelle"}, "expected": "63022_pejrf9_00001"}
+{"category": "housenumber-other-number", "search": {"query": "Appartement 4 villa Bellevue 22 Rue Pres de la Chaux 70400 Champey"}, "expected": "70121_0002_00022"}
+{"category": "housenumber-other-number", "search": {"query": "Escalier 4 porte 12 2 Route de Saint-Ybars 31550 Marliac"}, "expected": "31319_7mufie_00002"}
+{"category": "housenumber-other-number", "search": {"query": "3e étage 23 Avenue de Mun 93600 Aulnay-sous-Bois"}, "expected": "93005_2500_00023"}
+{"category": "housenumber-other-number", "search": {"query": "1er étage résidence du Parc 1 Impasse de la Forêt 50240 Saint-Laurent-de-Terregatte"}, "expected": "50500_t90szc_00001"}
+{"category": "housenumber-other-number", "search": {"query": "Résidence Bellevue 2 5 Rue du Roi 10110 Loches-sur-Ource"}, "expected": "10199_0130_00005"}
+{"category": "housenumber-other-number", "search": {"query": "Hall 6 12 Route de l'Océan 33480 Sainte-Hélène"}, "expected": "33417_0040_00012"}
+{"category": "housenumber-other-number", "search": {"query": "SCI du 8 mai 113 Rue Aristide Briand 73190 Challes-les-Eaux"}, "expected": "73064_0040_00113"}
+{"category": "housenumber-other-number", "search": {"query": "Centre commercial 2000 29 Route du Colombier 24750 Cornille"}, "expected": "24135_0140_00029"}
+{"category": "housenumber-other-number", "search": {"query": "SARL Dupont BP 123 ZA du Moulin 58 Lot du Bois de la Perreuse 45220 Saint-Firmin-des-Bois"}, "expected": "45275_rz2s8g_00058"}
+{"category": "housenumber-other-number", "search": {"query": "Société Martin CS 40055 2460 Chemin Saint Pierre 83790 Pignans"}, "expected": "83092_govqj0_02460"}
+{"category": "housenumber-other-number", "search": {"query": "ZI Nord lot 7 4 le Chalonge 44810 La Chevallerais"}, "expected": "44221_s7hufs_00004"}
+{"category": "housenumber-other-number", "search": {"query": "Bât 3 résidence les Pins 6 Résidence Paulette Sarazin 27150 Étrépagny"}, "expected": "27226_hk7u3o_00006"}
+{"category": "housenumber-other-number", "search": {"query": "Bâtiment 12 5 Route des Sablières 86380 Saint-Martin-la-Pallu"}, "expected": "86281_0050_00005"}
+{"category": "housenumber-other-number", "search": {"query": "Appt 25 132 Chemin de Curguet 47200 Marcellus"}, "expected": "47156_0003_00132"}
+{"category": "housenumber-other-number", "search": {"query": "Appartement 4 villa Bellevue 1 Rue des Cerisiers 57640 Argancy"}, "expected": "57028_0016_00001"}
+{"category": "housenumber-other-number", "search": {"query": "Escalier 4 porte 12 1 Rue Lalo 30900 Nîmes"}, "expected": "30189_4645_00001"}
+{"category": "housenumber-other-number", "search": {"query": "3e étage 1 Route de Suzel 38890 Vignieu"}, "expected": "38546_0800_00001"}
+{"category": "housenumber-other-number", "search": {"query": "1er étage résidence du Parc 5 Rue de la Croix 25160 Oye-et-Pallet"}, "expected": "25442_0027_00005"}
+{"category": "housenumber-other-number", "search": {"query": "Résidence Bellevue 2 2 Impasse la Varenne 49112 Verrières-en-Anjou"}, "expected": "49323_1032_00002"}
+{"category": "housenumber-other-number", "search": {"query": "Hall 6 20 Rue Thiers 55120 Clermont-en-Argonne"}, "expected": "55117_0170_00020"}
+{"category": "housenumber-other-number", "search": {"query": "SCI du 8 mai 12 Rue des halles 44430 Le Loroux-Bottereau"}, "expected": "44084_0413_00012"}
+{"category": "housenumber-other-number", "search": {"query": "Centre commercial 2000 1437 Route de Neufchâtel 76230 Bois-Guillaume"}, "expected": "76108_0730_01437"}
+{"category": "housenumber-other-number", "search": {"query": "SARL Dupont BP 123 ZA du Moulin 10 Rue Eugène Pottier 42100 Saint-Étienne"}, "expected": "42218_3330_00010"}
+{"category": "housenumber-other-number", "search": {"query": "Société Martin CS 40055 29 Route de Montmarault 03390 Blomard"}, "expected": "03032_znjqfk_00029"}
+{"category": "housenumber-other-number", "search": {"query": "ZI Nord lot 7 1 Rue André Gatoux 62000 Arras"}, "expected": "62041_0255_00001"}
+{"category": "housenumber-other-number", "search": {"query": "Bât 3 résidence les Pins 4 Rue du Goulet 95640 Marines"}, "expected": "95370_0420_00004"}
+{"category": "housenumber-other-number", "search": {"query": "Bâtiment 12 36 Rue saint-aubin 85130 Tiffauges"}, "expected": "85293_0440_00036"}
+{"category": "housenumber-other-number", "search": {"query": "Appt 25 51 Rue Paul Desjardins 89230 Pontigny"}, "expected": "89307_0240_00051"}
+{"category": "housenumber-other-number", "search": {"query": "Appartement 4 villa Bellevue 4 Rue de l'Europe 53440 Aron"}, "expected": "53008_0031_00004"}
+{"category": "housenumber-other-number", "search": {"query": "Escalier 4 porte 12 61 Impasse Marius Vandomme 59279 Loon-Plage"}, "expected": "59359_0301_00061"}
+{"category": "housenumber-other-number", "search": {"query": "3e étage 6 Allée Jasmin Café 97240 Le François"}, "expected": "97210_4q14r4_00006"}
+{"category": "housenumber-other-number", "search": {"query": "1er étage résidence du Parc 307 Rue du Gouffre 24260 Le Bugue"}, "expected": "24067_1390_00307"}
+{"category": "housenumber-other-number", "search": {"query": "Résidence Bellevue 2 19 Rue du Colonel Fabien 94110 Arcueil"}, "expected": "94003_1475_00019"}
+{"category": "housenumber-other-number", "search": {"query": "Hall 6 8 Rue de la Fauvette 44350 Guérande"}, "expected": "44069_0843_00008"}
+{"category": "housenumber-other-number", "search": {"query": "SCI du 8 mai 30 Rue du Clos Vallières 59380 Téteghem-Coudekerque-Village"}, "expected": "59588_0291_00030"}
+{"category": "housenumber-other-number", "search": {"query": "Centre commercial 2000 28 Rue de Bellevue 50470 Cherbourg-en-Cotentin"}, "expected": "50129_2756_00028"}
+{"category": "housenumber-other-number", "search": {"query": "SARL Dupont BP 123 ZA du Moulin 3 Rue d’Urthaburu 64500 Saint-Jean-de-Luz"}, "expected": "64483_1933_00003"}
+{"category": "housenumber-other-number", "search": {"query": "Société Martin CS 40055 21 Rue Fleming 78120 Rambouillet"}, "expected": "78517_0265_00021"}
+{"category": "housenumber-other-number", "search": {"query": "ZI Nord lot 7 5 Allée des Cygnes 54300 Lunéville"}, "expected": "54329_0375_00005"}
+{"category": "housenumber-other-number", "search": {"query": "Bât 3 résidence les Pins 1 Penanster 56560 Guiscriff"}, "expected": "56081_0gxrln_00001"}
+{"category": "housenumber-other-number", "search": {"query": "Bâtiment 12 2 Impasse des renaudières 85220 Saint-Maixent-sur-Vie"}, "expected": "85239_5upc1k_00002"}
+{"category": "housenumber-other-number", "search": {"query": "Appt 25 246 Impasse de la Patgwenn 56390 Grand-Champ"}, "expected": "56067_0308_00246"}
+{"category": "housenumber-other-number", "search": {"query": "Appartement 4 villa Bellevue 3 Rue du Musseau 71510 Essertenne"}, "expected": "71191_0100_00003"}
+{"category": "housenumber-other-number", "search": {"query": "Escalier 4 porte 12 1 Place de l'Elevage 87430 Verneuil-sur-Vienne"}, "expected": "87201_wj7wwu_00001"}
+{"category": "housenumber-other-number", "search": {"query": "3e étage 87 Rue Farnous Roupy 97139 Les Abymes"}, "expected": "97101_tge0t3_00087"}
+{"category": "housenumber-other-number", "search": {"query": "1er étage résidence du Parc 21 Rue de Haigneville 54290 Bayon"}, "expected": "54054_0279_00021"}
+{"category": "housenumber-other-number", "search": {"query": "Résidence Bellevue 2 81 Rue Pasteur 54150 Norroy-le-Sec"}, "expected": "54402_0200_00081"}
+{"category": "housenumber-other-number", "search": {"query": "Hall 6 12 Square des 5 quarts 85300 Challans"}, "expected": "85047_5108_00012"}
+{"category": "housenumber-other-number", "search": {"query": "SCI du 8 mai 13 Route du Lac 83170 Vins-sur-Caramy"}, "expected": "83151_ymlcth_00013"}
+{"category": "housenumber-other-number", "search": {"query": "Centre commercial 2000 5 Rue d'Aquitaine 67116 Reichstett"}, "expected": "67389_0100_00005"}
+{"category": "housenumber-other-number", "search": {"query": "SARL Dupont BP 123 ZA du Moulin 30 Rue de la Martinerie 87480 Saint-Priest-Taurion"}, "expected": "87178_0122_00030"}
+{"category": "housenumber-other-number", "search": {"query": "Société Martin CS 40055 1 Chemin des Etangs 77690 La Genevraye"}, "expected": "77202_0065_00001"}
+{"category": "housenumber-other-number", "search": {"query": "ZI Nord lot 7 29 Rue Barenton 35160 Breteil"}, "expected": "35040_0087_00029"}
+{"category": "housenumber-other-number", "search": {"query": "Bât 3 résidence les Pins 2 Promenade de la Barre 64600 Anglet"}, "expected": "64024_0180_00002"}
+{"category": "housenumber-other-number", "search": {"query": "Bâtiment 12 9 Rue Paul Eluard 59300 Aulnoy-lez-Valenciennes"}, "expected": "59032_0550_00009"}
+{"category": "housenumber-other-number", "search": {"query": "Appt 25 5 Rue des Charmilles 79200 Saurais"}, "expected": "79306_0015_00005"}
+{"category": "housenumber-other-number", "search": {"query": "Appartement 4 villa Bellevue 11 Rue du Bras d’Or 62170 Écuires"}, "expected": "62289_0050_00011"}
+{"category": "housenumber-other-number", "search": {"query": "Escalier 4 porte 12 4 Rue de Bois 02270 Mortiers"}, "expected": "02529_0005_00004"}
+{"category": "housenumber-other-number", "search": {"query": "3e étage 8 Rue de Las Clabettes 64400 Poey-d'Oloron"}, "expected": "64449_0050_00008"}
+{"category": "housenumber-other-number", "search": {"query": "1er étage résidence du Parc 1281 Route de Saint-Robert 97123 Baillif"}, "expected": "97104_0487_01281"}
+{"category": "housenumber-other-number", "search": {"query": "Résidence Bellevue 2 267 Rue du Plateau 34790 Grabels"}, "expected": "34116_0068_00267"}
+{"category": "housenumber-other-number", "search": {"query": "Hall 6 5 Place de la Mairie 23000 Sainte-Feyre"}, "expected": "23193_0045_00005"}
+{"category": "housenumber-other-number", "search": {"query": "SCI du 8 mai 12 Rue Bellevue 50300 Saint-Jean-de-la-Haize"}, "expected": "50489_0005_00012"}
+{"category": "housenumber-other-number", "search": {"query": "Centre commercial 2000 6 Impasse du Mont Blanc 31200 Toulouse"}, "expected": "31555_6028_00006"}
+{"category": "housenumber-other-number", "search": {"query": "SARL Dupont BP 123 ZA du Moulin 21 Rue de l'Andelle 27460 Alizay"}, "expected": "27008_0005_00021"}
+{"category": "housenumber-other-number", "search": {"query": "Société Martin CS 40055 111 Rue des Camomilles 13120 Gardanne"}, "expected": "13041_0332_00111"}
+{"category": "housenumber-other-number", "search": {"query": "ZI Nord lot 7 169 Rue des Elies 88600 Laval-sur-Vologne"}, "expected": "88261_0057_00169"}
+{"category": "housenumber-other-number", "search": {"query": "Bât 3 résidence les Pins 54 Rue du gabio 85800 Saint-Gilles-Croix-de-Vie"}, "expected": "85222_0690_00054"}
+{"category": "housenumber-other-number", "search": {"query": "Bâtiment 12 45 Impasse des Corsaires 56360 Le Palais"}, "expected": "56152_haknju_00045"}
+{"category": "housenumber-other-number", "search": {"query": "Appt 25 6 La Johannade 63380 Montel-de-Gelat"}, "expected": "63237_yjze4p_00006"}
+{"category": "housenumber-other-number", "search": {"query": "Appartement 4 villa Bellevue 27 Rue du Champ De Foire 72510 Mansigné"}, "expected": "72182_0019_00027"}
+{"category": "housenumber-other-number", "search": {"query": "Escalier 4 porte 12 8 Rue de Kerglas 29200 Brest"}, "expected": "29019_2696_00008"}
+{"category": "housenumber-other-number", "search": {"query": "3e étage 1 La Rabotiere 35610 Saint-Georges-de-Gréhaigne"}, "expected": "35270_m9afnw_00001"}
+{"category": "housenumber-other-number", "search": {"query": "1er étage résidence du Parc 26 Rue de la Duchesse Anne 44350 Saint-Molf"}, "expected": "44183_0080_00026"}
+{"category": "housenumber-other-number", "search": {"query": "Résidence Bellevue 2 127 Avenue du Casino 59123 Bray-Dunes"}, "expected": "59107_0520_00127"}
+{"category": "housenumber-other-number", "search": {"query": "Hall 6 14 Avenue de Pierroton 33610 Cestas"}, "expected": "33122_1855_00014"}
+{"category": "housenumber-other-number", "search": {"query": "SCI du 8 mai 8 Rue Chico Mendes 27200 Vernon"}, "expected": "27681_0661_00008"}
+{"category": "housenumber-other-number", "search": {"query": "Centre commercial 2000 5 Rue de Gaulle 17370 Saint-Trojan-les-Bains"}, "expected": "17411_0180_00005"}
+{"category": "housenumber-other-number", "search": {"query": "SARL Dupont BP 123 ZA du Moulin 24 Rue Lapeyre 33780 Soulac-sur-Mer"}, "expected": "33514_0222_00024"}
+{"category": "housenumber-other-number", "search": {"query": "Société Martin CS 40055 4 Rue du Verger 29140 Melgven"}, "expected": "29146_0910_00004"}
+{"category": "housenumber-other-number", "search": {"query": "ZI Nord lot 7 16 Rue Ronsard 33160 Saint-Médard-en-Jalles"}, "expected": "33449_0982_00016"}
+{"category": "housenumber-other-number", "search": {"query": "Bât 3 résidence les Pins 984 Chemin du Clos de la Colle 83690 Tourtour"}, "expected": "83139_xctisk_00984"}
+{"category": "housenumber-other-number", "search": {"query": "Bâtiment 12 13 Route de Bordeaux 24100 Saint-Laurent-des-Vignes"}, "expected": "24437_0012_00013"}
+{"category": "housenumber-other-number", "search": {"query": "Appt 25 11 Rue Hector Berlioz 93290 Tremblay-en-France"}, "expected": "93073_0713_00011"}
+{"category": "housenumber-other-number", "search": {"query": "Appartement 4 villa Bellevue 101 Rue du Canada 71200 Le Creusot"}, "expected": "71153_0700_00101"}
+{"category": "housenumber-other-number", "search": {"query": "Escalier 4 porte 12 5 Rue d’Arras Prolongee 62153 Ablain-Saint-Nazaire"}, "expected": "62001_0021_00005"}
+{"category": "housenumber-other-number", "search": {"query": "3e étage 26 Route du Vaurecent 50200 Monthuchon"}, "expected": "50345_0014_00026"}
+{"category": "housenumber-other-number", "search": {"query": "1er étage résidence du Parc 37 Allée Paul Cezanne 83250 La Londe-les-Maures"}, "expected": "83071_0109_00037"}
+{"category": "housenumber-other-number", "search": {"query": "Résidence Bellevue 2 7 Cite de Prat Tudal 29430 Plouescat"}, "expected": "29185_61aej9_00007"}
+{"category": "housenumber-other-number", "search": {"query": "Hall 6 8 Rue Romaine 44190 Boussay"}, "expected": "44022_0530_00008"}
+{"category": "housenumber-other-number", "search": {"query": "SCI du 8 mai 107 Route de Roquefavour 13122 Ventabren"}, "expected": "13114_pnd4nh_00107"}
+{"category": "housenumber-other-number", "search": {"query": "Centre commercial 2000 21 Square de la Butte 91070 Bondoufle"}, "expected": "91086_0170_00021"}
+{"category": "housenumber-other-number", "search": {"query": "SARL Dupont BP 123 ZA du Moulin 2 La Boussarde 35730 Pleurtuit"}, "expected": "35228_beeihl_00002"}
+{"category": "housenumber-other-number", "search": {"query": "Société Martin CS 40055 14 Avenue de Courcelles 52600 Celsoy"}, "expected": "52090_0040_00014"}
+{"category": "housenumber-other-number", "search": {"query": "ZI Nord lot 7 31 Rue du Lavoir 03400 Yzeure"}, "expected": "03321_0952_00031"}
+{"category": "housenumber-other-number", "search": {"query": "Bât 3 résidence les Pins 4925 Route de Vaudagne 74310 Les Houches"}, "expected": "74143_0872_04925"}
+{"category": "housenumber-other-number", "search": {"query": "Bâtiment 12 6 Rue de l'Aigrette 34410 Sérignan"}, "expected": "34299_0444_00006"}
+{"category": "housenumber-other-number", "search": {"query": "Appt 25 12 Rue Louis Graves 60000 Beauvais"}, "expected": "60057_1930_00012"}
+{"category": "housenumber-other-number", "search": {"query": "Appartement 4 villa Bellevue 64 Rue Cambronne 62100 Calais"}, "expected": "62193_0680_00064"}
+{"category": "housenumber-other-number", "search": {"query": "Escalier 4 porte 12 443 Avenue du Général de Gaulle 77120 Mouroux"}, "expected": "77320_0633_00443"}
+{"category": "housenumber-other-number", "search": {"query": "3e étage 2 Rue de Champvans 25110 Baume-les-Dames"}, "expected": "25047_0310_00002"}
+{"category": "housenumber-other-number", "search": {"query": "1er étage résidence du Parc 211 Rue des Etangs 01170 Crozet"}, "expected": "01135_0033_00211"}
+{"category": "housenumber-other-number", "search": {"query": "Résidence Bellevue 2 155 Avenue de Toulouse 81200 Aussillon"}, "expected": "81021_1140_00155"}
+{"category": "housenumber-other-number", "search": {"query": "Hall 6 35 Route des Lacs 33680 Le Porge"}, "expected": "33333_0100_00035"}
+{"category": "housenumber-other-number", "search": {"query": "SCI du 8 mai 9 Avenue du Chesnay 93330 Neuilly-sur-Marne"}, "expected": "93050_0180_00009"}
+{"category": "housenumber-other-number", "search": {"query": "Centre commercial 2000 12 Rue Johnny Hallyday 38230 Charvieu-Chavagneux"}, "expected": "38085_0591_00012"}
+{"category": "housenumber-in-name", "search": {"query": "Rue du 8 Mai 1945 Lavardac"}, "expected": "47143_0105"}
+{"category": "housenumber-in-name", "search": {"query": "Rue du 19 Mars 1962 Couthenans"}, "expected": "70184_2mgyhz"}
+{"category": "housenumber-in-name", "search": {"query": "Place du 8 Mai 1945 La Bastide-de-Bousignac"}, "expected": "09039_wu3ldw"}
+{"category": "housenumber-in-name", "search": {"query": "Rue du 28 Janvier 1944 Saint-Jeoire"}, "expected": "74241_0089"}
+{"category": "housenumber-in-name", "search": {"query": "Rue du 8 Mai 1945 Villeneuve-d'Ascq"}, "expected": "59009_4980"}
+{"category": "housenumber-in-name", "search": {"query": "Rue du 8 Mai 1945 Marsanne"}, "expected": "26176_0164"}
+{"category": "housenumber-in-name", "search": {"query": "Rue du 29 Janvier 1944 Cognin-les-Gorges"}, "expected": "38117_0090"}
+{"category": "housenumber-in-name", "search": {"query": "Avenue du 18 Juin 1940 Jurançon"}, "expected": "64284_0880"}
+{"category": "housenumber-in-name", "search": {"query": "Rue du 19 Mars 1962 Fronton"}, "expected": "31202_0035"}
+{"category": "housenumber-in-name", "search": {"query": "Rue du 7 Août Guewenheim"}, "expected": "68115_0250"}
+{"category": "housenumber-in-name", "search": {"query": "Rue du 11 Novembre 1918 Charnizay"}, "expected": "37061_0055"}
+{"category": "housenumber-in-name", "search": {"query": "Rue du 18 Mai 1944 Francheval"}, "expected": "08179_0125"}
+{"category": "housenumber-in-name", "search": {"query": "Rue du 29 Aout 1944 Orival"}, "expected": "76486_0500"}
+{"category": "housenumber-in-name", "search": {"query": "Rue du 14 Septembre 1944 Mirecourt"}, "expected": "88304_0490"}
+{"category": "housenumber-in-name", "search": {"query": "Place du 11 Novembre Montayral"}, "expected": "47185_gxztmk"}
+{"category": "housenumber-in-name", "search": {"query": "Rue du 19 Mars 1962 Montchanin"}, "expected": "71310_0105"}
+{"category": "housenumber-in-name", "search": {"query": "Place du 20 aout 1914 Schneckenbusch"}, "expected": "57637_wn115s"}
+{"category": "housenumber-in-name", "search": {"query": "Avenue du 11 Novembre 1918 Saint-Brevin-les-Pins"}, "expected": "44154_2148"}
+{"category": "housenumber-in-name", "search": {"query": "Avenue du 14 Juillet Aulnay-sous-Bois"}, "expected": "93005_3000"}
+{"category": "housenumber-in-name", "search": {"query": "Avenue du 17 Juillet 1944 Neuvy-sur-Loire"}, "expected": "58193_0055"}
+{"category": "housenumber-in-name", "search": {"query": "Rue du 26 Aout 1944 Bry-sur-Marne"}, "expected": "94015_9650"}
+{"category": "housenumber-in-name", "search": {"query": "Rue du 11 Novembre 1918 Vierzon"}, "expected": "18279_2485"}
+{"category": "housenumber-in-name", "search": {"query": "Rue du 8 Mai 1945 Lempdes-sur-Allagnon"}, "expected": "43120_0345"}
+{"category": "housenumber-in-name", "search": {"query": "Rue du 8 Mai 1945 Brienon-sur-Armançon"}, "expected": "89055_0235"}
+{"category": "housenumber-in-name", "search": {"query": "Place du 30 Aout Bessancourt"}, "expected": "95060_0610"}
+{"category": "housenumber-in-name", "search": {"query": "Place 14 Juillet Pezens"}, "expected": "11288_0066"}
+{"category": "housenumber-in-name", "search": {"query": "Rue du 19 Mars 1962 Léognan"}, "expected": "33238_0178"}
+{"category": "housenumber-in-name", "search": {"query": "Rue du 8 Mai 1945 Chagny"}, "expected": "71073_0980"}
+{"category": "housenumber-in-name", "search": {"query": "Rue du 11 Novembre Isigny-sur-Mer"}, "expected": "14342_1040"}
+{"category": "housenumber-in-name", "search": {"query": "Rue du 11 Novembre La Roche-Blanche"}, "expected": "63302_0230"}
+{"category": "housenumber-in-name", "search": {"query": "Place du 19 Mars Saint-Ciers-du-Taillon"}, "expected": "17317_0021"}
+{"category": "housenumber-in-name", "search": {"query": "Place du 11 Novembre 1918 Bondy"}, "expected": "93010_6700"}
+{"category": "housenumber-in-name", "search": {"query": "Rue du 9 Février Rumersheim-le-Haut"}, "expected": "68291_0285"}
+{"category": "housenumber-in-name", "search": {"query": "Rue du 19 Mars 1962 Clessé"}, "expected": "71135_0060"}
+{"category": "housenumber-in-name", "search": {"query": "Avenue du 14 Juillet 1789 Alleins"}, "expected": "13003_0285"}
+{"category": "housenumber-in-name", "search": {"query": "Chemin rural n°32 Sente Tripeau Saint-Sauveur"}, "expected": "60597_34jk8m"}
+{"category": "housenumber-in-name", "search": {"query": "Route Départementale D 15 Saint-Joseph"}, "expected": "97224_o4thuq"}
+{"category": "housenumber-in-name", "search": {"query": "Chemin Rural 56 Couzon-au-Mont-d'Or"}, "expected": "69068_eoghvb"}
+{"category": "housenumber-in-name", "search": {"query": "Chemin rural n°207 Saint-Aubin-de-Médoc"}, "expected": "33376_0j5t7f"}
+{"category": "housenumber-in-name", "search": {"query": "Route Rd 506 - Vialleix Saint-Quintin-sur-Sioule"}, "expected": "63390_0055"}
+{"category": "housenumber-in-name", "search": {"query": "Route Nationale 20 Campsas"}, "expected": "82027_1nkg4a"}
+{"category": "housenumber-in-name", "search": {"query": "Route Départementale 7 Le Diamant"}, "expected": "97206_h07bby"}
+{"category": "housenumber-in-name", "search": {"query": "Vc 6 Chemin de Castaignet Saint-Martin-d'Armagnac"}, "expected": "32390_4egorr"}
+{"category": "housenumber-in-name", "search": {"query": "Route Départementale 906 Crêches-sur-Saône"}, "expected": "71150_30xhka"}
+{"category": "housenumber-in-name", "search": {"query": "Chemin Rural 32 Saint-Romain-au-Mont-d'Or"}, "expected": "69233_8jwq55"}
+{"category": "housenumber-in-name", "search": {"query": "Chemin rural n°143 Saint-Médard-en-Jalles"}, "expected": "33449_ydwd22"}
+{"category": "housenumber-in-name", "search": {"query": "Route Nationale 15 Vironvay"}, "expected": "27697_0040"}
+{"category": "housenumber-in-name", "search": {"query": "Chemin Rural n°21 du Port Morand Chécy"}, "expected": "45089_blkeie"}
+{"category": "housenumber-in-name", "search": {"query": "Route Départementale RD 201 Dietwiller"}, "expected": "68072_8qaca2"}
+{"category": "housenumber-in-name", "search": {"query": "Voie communale 115 Acigné"}, "expected": "35001_ko1t8t"}
+{"category": "housenumber-in-name", "search": {"query": "Route Départementale 41 Fignières"}, "expected": "80311_1d8y8g"}
+{"category": "housenumber-in-name", "search": {"query": "Chemin Rural 51 Couzon-au-Mont-d'Or"}, "expected": "69068_7faiw7"}
+{"category": "housenumber-in-name", "search": {"query": "Chemin de Perpignan-à-Villeneuve-de-la-Raho (RD 91) Perpignan"}, "expected": "66136_lo3axm"}
+{"category": "housenumber-in-name", "search": {"query": "Rd 8043 Chilly"}, "expected": "08121_0009"}
+{"category": "housenumber-in-name", "search": {"query": "Route Départementale 1085 Châteauvilain"}, "expected": "38091_0125"}
+{"category": "housenumber-in-name", "search": {"query": "Route Départementale 113 Morainvilliers"}, "expected": "78431_a4fbeg"}
+{"category": "housenumber-in-name", "search": {"query": "Route Nationale No74 Gemeaux"}, "expected": "21290_0650"}
+{"category": "housenumber-in-name", "search": {"query": "Route Nationale 7 Saint-Gérand-le-Puy"}, "expected": "03235_0302"}
+{"category": "housenumber-in-name", "search": {"query": "Route RD 1001 Mouflers"}, "expected": "80574_cc6rvx"}
+{"category": "housenumber-in-name", "search": {"query": "Route Departementale 167 A Méjannes-le-Clap"}, "expected": "30164_82aed2"}
+{"category": "housenumber-in-name", "search": {"query": "Chemin Rural N°31 Dit de Maurens Gimont"}, "expected": "32147_ugyihj"}
+{"category": "housenumber-in-name", "search": {"query": "Route Départementale 468 Petit-Landau"}, "expected": "68254_0090"}
+{"category": "housenumber-in-name", "search": {"query": "Route Nationale 7 Saint-Maurice-l'Exil"}, "expected": "38425_0308"}
+{"category": "housenumber-in-name", "search": {"query": "Chemin Departemental N 26 Moussy-le-Neuf"}, "expected": "77322_0540"}
+{"category": "housenumber-in-name", "search": {"query": "Route Départementale D 24 Montreuil-des-Landes"}, "expected": "35192_zf3rle"}
+{"category": "housenumber-in-name", "search": {"query": "Route Departementale 26 Trépail"}, "expected": "51580_x3f7t1"}
+{"category": "housenumber-in-name", "search": {"query": "Chemin Rural 157 de la Cartarié Béziers"}, "expected": "34032_X145"}
+{"category": "housenumber-in-name", "search": {"query": "Chemin Departemental 104 Barentin"}, "expected": "76057_B004"}
+{"category": "housenumber-in-name", "search": {"query": "RD 903 Plo de la Jasse Villemagne"}, "expected": "11428_58r2eq"}
+{"category": "housenumber-in-name", "search": {"query": "Chemin Rural 30 Irigny"}, "expected": "69100_4j9edp"}
+{"category": "housenumber-in-name", "search": {"query": "Boulevard 21e Régiment Aviation Nancy"}, "expected": "54395_5310"}
+{"category": "housenumber-in-name", "search": {"query": "Rue de la 5ème Division Blindée Wettolsheim"}, "expected": "68365_0065"}
+{"category": "housenumber-in-name", "search": {"query": "le Square des 12 Contemporaines Salon-de-Provence"}, "expected": "13103_0001"}
+{"category": "housenumber-in-name", "search": {"query": "10 rue du Moulin 08270 SERY Sery"}, "expected": "08415_doc3qr"}
+{"category": "housenumber-in-name", "search": {"query": "Rue de la 5ème Division Blindée Colmar"}, "expected": "68066_0790"}
+{"category": "housenumber-in-name", "search": {"query": "Rue des 3 Fontaines Échandelys"}, "expected": "63142_95sxan"}
+{"category": "housenumber-in-name", "search": {"query": "Residence Cottages de la Plage Al44 Merlimont"}, "expected": "62571_A030"}
+{"category": "housenumber-in-name", "search": {"query": "Impasse de Poligny 4 Rognac"}, "expected": "13081_x9fj6j"}
+{"category": "housenumber-in-name", "search": {"query": "25 Avenue des Aulnois Dordives"}, "expected": "45127_kumpfm"}
+{"category": "housenumber-in-name", "search": {"query": "W 29 bis Coubertin Pierrelatte"}, "expected": "26235_r4tdih"}
+{"category": "housenumber-in-name", "search": {"query": "Lotissement le Petit Prince 1 Saint-Saturnin-lès-Avignon"}, "expected": "84119_A057"}
+{"category": "housenumber-in-name", "search": {"query": "Rue 1889 Gagny"}, "expected": "93032_2120"}
+{"category": "housenumber-in-name", "search": {"query": "Rue des 2 Eaux Bort-les-Orgues"}, "expected": "19028_0321"}
+{"category": "housenumber-in-name", "search": {"query": "Chemin Dep 964 Mouzon"}, "expected": "08311_0454"}
+{"category": "housenumber-in-name", "search": {"query": "Entre 2 Ponts Les Salelles"}, "expected": "48185_0080"}
+{"category": "housenumber-in-name", "search": {"query": "Rue des 3 Rois Frontenay-Rohan-Rohan"}, "expected": "79130_0450"}
+{"category": "housenumber-in-name", "search": {"query": "Chemin des 4 Vouges Sainte-Marie-d'Attez"}, "expected": "27578_0118"}
+{"category": "housenumber-in-name", "search": {"query": "Rue de la Girafe 1827 Chagny"}, "expected": "71073_0789"}
+{"category": "housenumber-in-name", "search": {"query": "Rue des 4 Pins Rognac"}, "expected": "13081_7134"}
+{"category": "housenumber-in-name", "search": {"query": "Rue des 3 Tilleuls Bailleul"}, "expected": "59043_xzfv0r"}
+{"category": "housenumber-in-name", "search": {"query": "Avenue du 5e Corps (Vouël) Tergnier"}, "expected": "02738_2279"}
+{"category": "housenumber-in-name", "search": {"query": "Dn7 Pourrières"}, "expected": "83097_18s3c6"}
+{"category": "housenumber-in-name", "search": {"query": "Rue du 4ème Zouave Val-d'Oire-et-Gartempe"}, "expected": "87028_0220"}
+{"category": "housenumber-in-name", "search": {"query": "A Charlas 2 Gimont"}, "expected": "32147_ex8vpu"}
+{"category": "housenumber-in-name", "search": {"query": "Avenue des 3 Ormes Canohès"}, "expected": "66038_0392"}
+{"category": "housenumber-in-name", "search": {"query": "Rue du Roi Albert 1er Villeneuve-Saint-Georges"}, "expected": "94078_1605"}
+{"category": "housenumber-in-name", "search": {"query": "Allée des 4 Chemins Plumelec"}, "expected": "56172_0119"}
+{"category": "housenumber-in-name", "search": {"query": "Chemin des 12 Arches Saint-Just-Saint-Rambert"}, "expected": "42279_kk7eqm"}
+{"category": "housenumber-in-name", "search": {"query": "Lotissement des Genets 2 Questembert"}, "expected": "56184_D573"}
+{"category": "housenumber-in-name", "search": {"query": "Impasse Paul Cezanne 2 Rognac"}, "expected": "13081_sn5764"}
+{"category": "housenumber-in-name", "search": {"query": "Bat Saphir - 69 à 80 Yvetot"}, "expected": "76758_a9uaki"}
+{"category": "housenumber-in-name", "search": {"query": "Impasse 49 rue Martin audenet Saint-Pierre-des-Corps"}, "expected": "37233_e9d4p9"}
+{"category": "housenumber-in-name", "search": {"query": "Rue du 174e Rmif Puttelange-aux-Lacs"}, "expected": "57556_0955"}
+{"category": "housenumber-in-name", "search": {"query": "12 rue de la Noue Azy-le-Vif"}, "expected": "58021_d9cao3"}
+{"category": "housenumber-in-name", "search": {"query": "Lotissement les Garrigues 2 Sussargues"}, "expected": "34307_vszeg0"}
+{"category": "housenumber-in-name", "search": {"query": "Rue du 15 Septembre 1944 Grande-Synthe"}, "expected": "59271_0595"}
+{"category": "housenumber-in-name", "search": {"query": "Passage du 19 Mars 1962 Val-Revermont"}, "expected": "01426_0317"}
+{"category": "housenumber-in-name", "search": {"query": "Rue du 15 Aout 1944 Pont-Saint-Esprit"}, "expected": "30202_0910"}
+{"category": "housenumber-in-name", "search": {"query": "Rue du 8 Mai 1945 Pont-d'Ain"}, "expected": "01304_0177"}
+{"category": "housenumber-in-name", "search": {"query": "Rue du 19 Mars 1962 Ville-en-Blaisois"}, "expected": "52528_0013"}
+{"category": "housenumber-in-name", "search": {"query": "Rue du 8 Mai 1945 Plateau d'Hauteville"}, "expected": "01185_0311"}
+{"category": "housenumber-in-name", "search": {"query": "Place du 19 mars 1962 Pont-de-Buis-lès-Quimerch"}, "expected": "29302_ww5tvy"}
+{"category": "housenumber-in-name", "search": {"query": "Rue du 8 Mai 1945 Vieux-Condé"}, "expected": "59616_0445"}
+{"category": "housenumber-in-name", "search": {"query": "Rue du 11 Novembre 1918 Pont-de-Chéruy"}, "expected": "38316_0251"}
+{"category": "housenumber-in-name", "search": {"query": "Rue du 21 août 1944 Mont-près-Chambord"}, "expected": "41150_0255"}
+{"category": "housenumber-in-name", "search": {"query": "Rue du 8 Mai 1945 Villeneuve-sur-Lot"}, "expected": "47323_2955"}
+{"category": "housenumber-in-name", "search": {"query": "Rue du 8 Mai 1945 Pont-sur-Sambre"}, "expected": "59467_0119"}
+{"category": "housenumber-in-name", "search": {"query": "Rue du 11 Novembre 1918 Val d'Oingt"}, "expected": "69024_0400"}
+{"category": "housenumber-in-name", "search": {"query": "Rue de l'Appel du 18 Juin 1940 Bois-Guillaume"}, "expected": "76108_0572"}
+{"category": "housenumber-in-name", "search": {"query": "Rue du 8 Mai 1945 Château-Gontier-sur-Mayenne"}, "expected": "53062_0710"}
+{"category": "housenumber-in-name", "search": {"query": "Rue du 8 Mai 1945 Beaulieu-sur-Dordogne"}, "expected": "19019_0060"}
+{"category": "housenumber-in-name", "search": {"query": "Rue du 11 Novembre 1918 Pont-Hébert"}, "expected": "50409_eglpuu"}
+{"category": "housenumber-in-name", "search": {"query": "Rue du 8 Mai 1945 Villeneuve-du-Paréage"}, "expected": "09339_0053"}
+{"category": "housenumber-in-name", "search": {"query": "Rue du 11 Novembre 1918 Vieux-Reng"}, "expected": "59618_0080"}
+{"category": "housenumber-in-name", "search": {"query": "Place du 19 Mars 1962 Mont Lozère et Goulet"}, "expected": "48027_tzog4b"}
+{"category": "housenumber-in-name", "search": {"query": "Rue du 22 Aout 1944 Bois-le-Roi"}, "expected": "27073_0042"}
+{"category": "housenumber-in-name", "search": {"query": "Place du 8 mai 1945 Ville-la-Grand"}, "expected": "74305_0215"}
+{"category": "housenumber-in-name", "search": {"query": "Rue du 8 Mai 1945 Pont-l'Abbé"}, "expected": "29220_0465"}
+{"category": "housenumber-in-name", "search": {"query": "Rue du 8 Mai 1945 Chasse-sur-Rhône"}, "expected": "38087_0231"}
+{"category": "housenumber-in-name", "search": {"query": "Rue du 19 Mars 1962 Bel-Air-Val-d'Ance"}, "expected": "48038_bz9qlt"}
+{"category": "housenumber-in-name", "search": {"query": "Rue du 19 Mars 1962 Chasse-sur-Rhône"}, "expected": "38087_0235"}
+{"category": "housenumber-in-name", "search": {"query": "Rue du 7 Août 1944 Bourg-Blanc"}, "expected": "29015_0023"}
+{"category": "housenumber-in-name", "search": {"query": "Rue du 8 Mai 1945 Petite-Forêt"}, "expected": "59459_0376"}
+{"category": "housenumber-in-name", "search": {"query": "Place du 19 Mars 1962 Beauregard-Baret"}, "expected": "26039_0120"}
+{"category": "housenumber-in-name", "search": {"query": "Square du 19 Mars 1962 Petit-Bourg"}, "expected": "97118_0523"}
+{"category": "housenumber-in-name", "search": {"query": "Rue du 8 Mai 1945 Pont-à-Marcq"}, "expected": "59466_0150"}
+{"category": "housenumber-in-name", "search": {"query": "Rue du 8 Mai 1945 Pont-Saint-Esprit"}, "expected": "30202_0445"}
+{"category": "housenumber-in-name", "search": {"query": "Rue du 19 Mars 1962 Pont-Croix"}, "expected": "29218_0140"}
+{"category": "housenumber-in-name", "search": {"query": "place du 19 mars 1962 Porte-des-Bonnevaux"}, "expected": "38479_0642"}
+{"category": "housenumber-suffix-no-type", "search": {"query": "9 a Cadereau 30900 Nîmes"}, "expected": "30189_1380_00009_a"}
+{"category": "housenumber-suffix-no-type", "search": {"query": "10 a Geffental 68610 Lautenbachzell"}, "expected": "68178_0080_00010_a"}
+{"category": "housenumber-suffix-no-type", "search": {"query": "2 a Saint Quentin 89470 Monéteau"}, "expected": "89263_0670_00002_a"}
+{"category": "housenumber-suffix-no-type", "search": {"query": "2 a Pins 25550 Bavans"}, "expected": "25048_0610_00002_a"}
+{"category": "housenumber-suffix-no-type", "search": {"query": "23 a Fillière 74570 Fillière"}, "expected": "74282_thpbxg_00023_a"}
+{"category": "housenumber-suffix-no-type", "search": {"query": "5 a Concise 74200 Thonon-les-Bains"}, "expected": "74281_0400_00005_a"}
+{"category": "housenumber-suffix-no-type", "search": {"query": "11 a Première Armée Française 90100 Delle"}, "expected": "90033_ptavqp_00011_a"}
+{"category": "housenumber-suffix-no-type", "search": {"query": "181 a Beauvallon 97115 Sainte-Rose"}, "expected": "97129_v0p6oh_00181_a"}
+{"category": "housenumber-suffix-no-type", "search": {"query": "176 a Montrond 42210 Marclopt"}, "expected": "42135_0035_00176_a"}
+{"category": "housenumber-suffix-no-type", "search": {"query": "12 a Jean Jaurès 62575 Blendecques"}, "expected": "62139_0520_00012_a"}
+{"category": "housenumber-suffix-no-type", "search": {"query": "1 a Jean-Baptiste Lully 13200 Arles"}, "expected": "13004_2832_00001_a"}
+{"category": "housenumber-suffix-no-type", "search": {"query": "922 a Moutha 40330 Amou"}, "expected": "40002_0072_00922_a"}
+{"category": "housenumber-suffix-no-type", "search": {"query": "1 a L 'Avançée 56290 Port-Louis"}, "expected": "56181_0050_00001_a"}
+{"category": "housenumber-suffix-no-type", "search": {"query": "1 a Fontaine 57070 Saint-Julien-lès-Metz"}, "expected": "57616_3tq78h_00001_a"}
+{"category": "housenumber-suffix-no-type", "search": {"query": "21 a Carmes 67100 Strasbourg"}, "expected": "67482_1030_00021_a"}
+{"category": "housenumber-suffix-no-type", "search": {"query": "184 a Souché 79000 Niort"}, "expected": "79191_5200_00184_a"}
+{"category": "housenumber-suffix-no-type", "search": {"query": "1 a Général Herr 25150 Pont-de-Roide-Vermondans"}, "expected": "25463_0360_00001_a"}
+{"category": "housenumber-suffix-no-type", "search": {"query": "29 a Moulin 59990 Rombies-et-Marchipont"}, "expected": "59505_0240_00029_a"}
+{"category": "housenumber-suffix-no-type", "search": {"query": "21 a Woustviller 57200 Sarreguemines"}, "expected": "57631_1560_00021_a"}
+{"category": "housenumber-suffix-no-type", "search": {"query": "189 a Gypiere 84210 Pernes-les-Fontaines"}, "expected": "84088_0230_00189_a"}
+{"category": "housenumber-suffix-no-type", "search": {"query": "38 a Rébunière 35760 Montgermont"}, "expected": "35189_0189_00038_a"}
+{"category": "housenumber-suffix-no-type", "search": {"query": "27 a Principale 68210 Hecken"}, "expected": "68125_0060_00027_a"}
+{"category": "housenumber-suffix-no-type", "search": {"query": "37 a Eglise 25260 Étouvans"}, "expected": "25224_0120_00037_a"}
+{"category": "housenumber-suffix-no-type", "search": {"query": "41 a Violettes 68400 Riedisheim"}, "expected": "68271_0890_00041_a"}
+{"category": "housenumber-suffix-no-type", "search": {"query": "21 a Pierre Philippe 56100 Lorient"}, "expected": "56121_4510_00021_a"}
+{"category": "housenumber-suffix-no-type", "search": {"query": "1 b Gare 34600 Hérépian"}, "expected": "34119_0065_00001_b"}
+{"category": "housenumber-suffix-no-type", "search": {"query": "154 b Sablières 26110 Mirabel-aux-Baronnies"}, "expected": "26182_4ocoqc_00154_b"}
+{"category": "housenumber-suffix-no-type", "search": {"query": "15 b Tréfilerie 93120 La Courneuve"}, "expected": "93027_9160_00015_b"}
+{"category": "housenumber-suffix-no-type", "search": {"query": "2 b Désiré Desmettre 59700 Marcq-en-Barœul"}, "expected": "59378_0530_00002_b"}
+{"category": "housenumber-suffix-no-type", "search": {"query": "6 b Croix 17260 Saint-Simon-de-Pellouaille"}, "expected": "17404_0031_00006_b"}
+{"category": "housenumber-suffix-no-type", "search": {"query": "3 bis Bomy 62560 Reclinghem"}, "expected": "62696_0040_00003_bis"}
+{"category": "housenumber-suffix-no-type", "search": {"query": "3 bis Port 14670 Troarn"}, "expected": "14712_0172_00003_bis"}
+{"category": "housenumber-suffix-no-type", "search": {"query": "4 bis Pins 84510 Caumont-sur-Durance"}, "expected": "84034_0101_00004_bis"}
+{"category": "housenumber-suffix-no-type", "search": {"query": "32 bis Gambetta 60250 Mouy"}, "expected": "60439_0215_00032_bis"}
+{"category": "housenumber-suffix-no-type", "search": {"query": "1001 bis Yahoue 98809 Le Mont-Dore"}, "expected": "98817_852q5j_01001_bis"}
+{"category": "housenumber-suffix-no-type", "search": {"query": "62 c Neuve 84400 Villars"}, "expected": "84145_0037_00062_c"}
+{"category": "housenumber-suffix-no-type", "search": {"query": "137 c Colline 83200 Toulon"}, "expected": "83137_1690_00137_c"}
+{"category": "housenumber-suffix-no-type", "search": {"query": "9 c Isards 65200 Bagnères-de-Bigorre"}, "expected": "65059_0565_00009_c"}
+{"category": "housenumber-suffix-no-type", "search": {"query": "23 c Saint Antoine 24700 Le Pizou"}, "expected": "24329_0086_00023_c"}
+{"category": "housenumber-suffix-no-type", "search": {"query": "3 c Bergère 42170 Saint-Just-Saint-Rambert"}, "expected": "42279_0150_00003_c"}
+{"category": "housenumber-number-of-name", "search": {"query": "8 Mai 1945 Meurchin"}, "expected": "62573_0280"}
+{"category": "housenumber-number-of-name", "search": {"query": "19 Mars 1962 Grignols"}, "expected": "33195_w3rorb"}
+{"category": "housenumber-number-of-name", "search": {"query": "8 Mai 1945 Bagnères-de-Bigorre"}, "expected": "65059_lhs37l"}
+{"category": "housenumber-number-of-name", "search": {"query": "11 Novembre 1918 Le Plessier-Rozainvillers"}, "expected": "80628_0380"}
+{"category": "housenumber-number-of-name", "search": {"query": "4 Septembre Quillan"}, "expected": "11304_0680"}
+{"category": "housenumber-number-of-name", "search": {"query": "11 Novembre Saint-Laurent-en-Gâtines"}, "expected": "37224_0090"}
+{"category": "housenumber-number-of-name", "search": {"query": "8 Mai Grand-Couronne"}, "expected": "76319_0370"}
+{"category": "housenumber-number-of-name", "search": {"query": "8 Mai Lugny-Champagne"}, "expected": "18132_vm3hoe"}
+{"category": "housenumber-number-of-name", "search": {"query": "8 Mai 1945 Lubersac"}, "expected": "19121_o1hge8"}
+{"category": "housenumber-number-of-name", "search": {"query": "8 Mars Le Port"}, "expected": "97407_0786"}
+{"category": "housenumber-number-of-name", "search": {"query": "4 Septembre Gray"}, "expected": "70279_0500"}
+{"category": "housenumber-number-of-name", "search": {"query": "8 Mai 1945 Mios"}, "expected": "33284_0056"}
+{"category": "housenumber-number-of-name", "search": {"query": "3 Maisons Chaligny"}, "expected": "54111_1000"}
+{"category": "housenumber-number-of-name", "search": {"query": "8 Mai 1945 Pujaut"}, "expected": "30209_0afm4z"}
+{"category": "housenumber-number-of-name", "search": {"query": "8 Mai 1945 Autrèche"}, "expected": "37009_0120"}
+{"category": "housenumber-number-of-name", "search": {"query": "8 Mai Hesdin-la-Forêt"}, "expected": "62447_0828"}
+{"category": "housenumber-number-of-name", "search": {"query": "19 Mars 1962 Conflans-sur-Lanterne"}, "expected": "70168_0130"}
+{"category": "housenumber-number-of-name", "search": {"query": "24 Août Auxerre"}, "expected": "89024_7220"}
+{"category": "housenumber-number-of-name", "search": {"query": "8 Mai 1945 Farbus"}, "expected": "62324_6j9rib"}
+{"category": "housenumber-number-of-name", "search": {"query": "14 Juillet Baslieux"}, "expected": "54049_0280"}
+{"category": "housenumber-number-of-name", "search": {"query": "19 Mars 1962 Linards"}, "expected": "87086_0100"}
+{"category": "housenumber-number-of-name", "search": {"query": "6 Septembre 1914 Sens"}, "expected": "89387_5040"}
+{"category": "housenumber-number-of-name", "search": {"query": "11 Novembre Saint-Leu-d'Esserent"}, "expected": "60584_0520"}
+{"category": "housenumber-number-of-name", "search": {"query": "8 Mai 1945 Cenon"}, "expected": "33119_1201"}
+{"category": "housenumber-number-of-name", "search": {"query": "18 Juillet 1944 Grentheville"}, "expected": "14319_0036"}
+{"category": "housenumber-number-of-name", "search": {"query": "3 Tilleuls Vignoles"}, "expected": "21684_0260"}
+{"category": "housenumber-number-of-name", "search": {"query": "3 Moulins Pouzay"}, "expected": "37188_0100"}
+{"category": "housenumber-number-of-name", "search": {"query": "4 Chemins Lacrost"}, "expected": "71248_A029"}
+{"category": "housenumber-number-of-name", "search": {"query": "3 Chênes Bouhet"}, "expected": "17057_0032"}
+{"category": "housenumber-number-of-name", "search": {"query": "4 Vents Pleyben"}, "expected": "29162_0718"}
+{"category": "housenumber-number-of-name", "search": {"query": "3 Saules Luzarches"}, "expected": "95352_0989"}
+{"category": "housenumber-number-of-name", "search": {"query": "3 Soleils La Chapelle-Saint-Luc"}, "expected": "10081_2280"}
+{"category": "housenumber-number-of-name", "search": {"query": "3 Freres Fraboulet Hémonstoir"}, "expected": "22075_0054"}
+{"category": "housenumber-number-of-name", "search": {"query": "4 Vents Siccieu-Saint-Julien-et-Carisieu"}, "expected": "38488_0850"}
+{"category": "housenumber-number-of-name", "search": {"query": "1 de Bolquère à Via Bolquère"}, "expected": "66020_txi7yc"}
+{"category": "housenumber-number-of-name", "search": {"query": "4 Vents Gadencourt"}, "expected": "27273_0013"}
+{"category": "housenumber-number-of-name", "search": {"query": "2 Anges Illiers-Combray"}, "expected": "28196_pmncy6"}
+{"category": "housenumber-number-of-name", "search": {"query": "5 sous Castelsarrasin"}, "expected": "82033_1775"}
+{"category": "housenumber-number-of-name", "search": {"query": "7 Lots Grézieu-la-Varenne"}, "expected": "69094_0174"}
+{"category": "housenumber-number-of-name", "search": {"query": "4 Vents Orphin"}, "expected": "78470_0127"}
+{"category": "housenumber-number-of-name", "search": {"query": "2 Ruisseaux Sainte-Maxime"}, "expected": "83115_0819"}
+{"category": "housenumber-number-of-name", "search": {"query": "3 Sources Dampierre"}, "expected": "39190_0119"}
+{"category": "housenumber-number-of-name", "search": {"query": "5 Routes Parnac"}, "expected": "36150_B168"}
+{"category": "housenumber-number-of-name", "search": {"query": "3 bans Claudon"}, "expected": "88105_6sfge6"}
+{"category": "housenumber-number-of-name", "search": {"query": "3 Pins Clichy-sous-Bois"}, "expected": "93014_0905"}
+{"category": "housenumber-number-of-name", "search": {"query": "2 Frères Béziers"}, "expected": "34032_2600"}
+{"category": "housenumber-number-of-name", "search": {"query": "3 Mousquetaires Oloron-Sainte-Marie"}, "expected": "64422_1710"}
+{"category": "housenumber-number-of-name", "search": {"query": "4 Vents Bagnols-sur-Cèze"}, "expected": "30028_0955"}
+{"category": "housenumber-number-of-name", "search": {"query": "3 Paves La Mothe-Saint-Héray"}, "expected": "79184_0390"}
+{"category": "housenumber-number-of-name", "search": {"query": "3 Chenes Angoulême"}, "expected": "16015_4079"}
+{"category": "housenumber-number-of-name", "search": {"query": "8 Rue du 8 Mai 1945 Boissy-Saint-Léger"}, "expected": "94004_0181_00008"}
+{"category": "housenumber-number-of-name", "search": {"query": "4 Rue des 4 Vents Saint-Louis-et-Parahou"}, "expected": "11352_0020_00004"}
+{"category": "housenumber-number-of-name", "search": {"query": "11 Avenue du 11 Novembre 1918 Solignac"}, "expected": "87192_0035_00011"}
+{"category": "housenumber-number-of-name", "search": {"query": "4 Lieu Dit les 4 Maisons Mesnils-sur-Iton"}, "expected": "27198_jotzl0_00004"}
+{"category": "housenumber-number-of-name", "search": {"query": "3 Rue des 3 Rivieres Voulon"}, "expected": "86296_0177_00003"}
+{"category": "housenumber-number-of-name", "search": {"query": "19 Rue du 19 Mars 1962 Chomérac"}, "expected": "07066_0321_00019"}
+{"category": "housenumber-number-of-name", "search": {"query": "8 Rue du 8 Mai 1945 Froidestrées"}, "expected": "02337_0030_00008"}
+{"category": "housenumber-number-of-name", "search": {"query": "3 Rue des 3 Chenes Saint-Pardoux-Soutiers"}, "expected": "79285_0281_00003"}
+{"category": "housenumber-number-of-name", "search": {"query": "11 Rue du 11 Novembre Chambois"}, "expected": "27032_0064_00011"}
+{"category": "housenumber-number-of-name", "search": {"query": "19 Allee du 19 Mars 1962 Saint-Thibault-des-Vignes"}, "expected": "77438_0186_00019"}
+{"category": "housenumber-number-of-name", "search": {"query": "7 Rue des Martyrs du 7 Août 1944 Pleubian"}, "expected": "22195_aml182_00007"}
+{"category": "housenumber-number-of-name", "search": {"query": "8 Place du 8 Mai 1945 Lusignan"}, "expected": "86139_e4xtku_00008"}
+{"category": "housenumber-number-of-name", "search": {"query": "4 Lotissement le Clos des 4 Rues Chadeleuf"}, "expected": "63073_o9ps0p_00004"}
+{"category": "housenumber-number-of-name", "search": {"query": "3 Rue des 3 Dugois Valdoie"}, "expected": "90099_0417_00003"}
+{"category": "housenumber-number-of-name", "search": {"query": "8 Rue du 8 Mai 1945 Anet"}, "expected": "28007_0611_00008"}
+{"category": "housenumber-number-of-name", "search": {"query": "8 Avenue du 8 Mai 1945 Le Cailar"}, "expected": "30059_wfrhmd_00008"}
+{"category": "housenumber-number-of-name", "search": {"query": "2 Place du 2 Octobre 1944 Saint-Maurice-sur-Moselle"}, "expected": "88426_0580_00002"}
+{"category": "housenumber-number-of-name", "search": {"query": "8 Rue du 8 Mai 1945 Boves"}, "expected": "80131_h21z0h_00008"}
+{"category": "housenumber-number-of-name", "search": {"query": "8 Avenue du 8 Mai 1945 Le Bouscat"}, "expected": "33069_0813_00008"}
+{"category": "housenumber-number-of-name", "search": {"query": "4 Clos des 4 Feuilles Pontoise"}, "expected": "95500_1577_00004"}
+{"category": "housenumber-letter-of-name", "search": {"query": "241 r de fayet saint quentin"}, "expected": "02691_2195_00241"}
+{"category": "housenumber-suffix-no-type", "search": {"query": "2 A corniche", "citycode": "76103"}, "expected": "76103_2700_00002_a"}
+{"category": "housenumber-number-of-name", "search": {"query": "8 mai 1945", "citycode": "58194"}, "expected": "58194_2820"}
+{"category": "housenumber-number-of-name", "search": {"query": "rue 8 mai 1945", "citycode": "58194"}, "expected": "58194_2820"}
+{"category": "housenumber-number-of-name", "search": {"query": "12 rue 8 mai 1945", "citycode": "58194"}, "expected": "58194_2820_00012"}
+{"category": "housenumber-number-of-name", "search": {"query": "14 juillet", "citycode": "64445"}, "expected": "64445_3580"}
+{"category": "housenumber-number-of-name", "search": {"query": "avenue 14 juillet", "citycode": "64445"}, "expected": "64445_3580"}
+{"category": "housenumber-number-of-name", "search": {"query": "10 avenue 14 juillet", "citycode": "64445"}, "expected": "64445_3580_00010"}
+{"category": "housenumber-number-of-name", "search": {"query": "6 regiment infanterie", "citycode": "02439"}, "expected": "02439_i5qluy"}
+{"category": "housenumber-number-of-name", "search": {"query": "rue 6 regiment infanterie", "citycode": "02439"}, "expected": "02439_i5qluy"}
+{"category": "housenumber-number-of-name", "search": {"query": "8 rue 6 regiment infanterie", "citycode": "02439"}, "expected": "02439_i5qluy_00008"}
