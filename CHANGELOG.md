@@ -14,6 +14,7 @@
 - Python 3.15 is supported, and Redis 7.2 or later (was documented up to 8.0).
 - Accepted versions: falcon 4.0.2 to 5 excluded, redis-py 7.4.1 to 8 excluded (was 6.4.0), hiredis 3.4.1 to 4 excluded in the `perf` extra.
 - The ngram and editdistance libraries are no longer dependencies.
+- addok can connect to Redis as a user, with TLS and with a client certificate: `REDIS` takes `username`, `ssl`, `ssl_ca_certs`, `ssl_certfile` and `ssl_keyfile`.
 - The temporary `setuptools < 81` build pin is removed; building requires setuptools 77 or later.
 - Searches use less CPU, in addok and in Redis, with the same results.
 - A search with `type=housenumber` and no housenumber in the query returns at once.
