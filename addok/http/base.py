@@ -9,7 +9,8 @@ import falcon
 from addok.config import config
 from addok.core import reverse, search
 from addok.db import DB
-from addok.helpers import cells, is_latitude, is_longitude
+from addok.ds import DS
+from addok.helpers import cells, is_latitude, is_longitude, keys
 from addok.helpers.text import EntityTooLarge
 
 notfound_logger = None
@@ -232,11 +233,32 @@ class Reverse(View):
 
 
 class Health(View):
+    def fail(self, reason):
+        raise falcon.HTTPServiceUnavailable(description=reason)
+
     def on_get(self, req, resp):
+        try:
+            info = DB.info()
+            if info.get("loading"):
+                # Redis answers INFO while it loads its data, but searches fail.
+                self.fail("Redis is loading its data")
+            token = next(DB.scan_iter(match=keys.token_key("*"), count=100), None)
+            documents = DB.zrange(token, 0, 9) if token else []
+        except DB.Error:
+            self.fail("Redis is unavailable")
+        if not documents:
+            self.fail("The index is empty")
+        try:
+            # Several ones, as an import can be replacing one of them.
+            found = any(DS.fetch(*documents))
+        except Exception:  # Each document store has its own errors.
+            self.fail("The document store is unavailable")
+        if not found:
+            self.fail("The document store does not have the documents of the index")
         return self.json(
             req,
             resp,
-            {"status": "HEALTHY", "redis_version": DB.info().get("redis_version")},
+            {"status": "HEALTHY", "redis_version": info.get("redis_version")},
         )
 
 
