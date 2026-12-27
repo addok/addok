@@ -1,54 +1,7 @@
 """Tests for Redis database helpers."""
-from addok.db import _extract_redis_config, get_redis_params
+import redis
 
-
-def test_extract_redis_config_with_all_params():
-    """Test extraction of Redis config with all parameters."""
-    config_section = {
-        "host": "redis.example.com",
-        "port": 6380,
-        "db": 5,
-        "password": "secret123",
-        "unix_socket_path": "/var/run/redis.sock",
-    }
-
-    result = _extract_redis_config(config_section)
-
-    assert result["host"] == "redis.example.com"
-    assert result["port"] == 6380
-    assert result["db"] == 5
-    assert result["password"] == "secret123"
-    assert result["unix_socket_path"] == "/var/run/redis.sock"
-
-
-def test_extract_redis_config_with_minimal_params():
-    """Test extraction with minimal parameters."""
-    config_section = {
-        "host": "localhost",
-        "port": 6379,
-        "db": 0,
-    }
-
-    result = _extract_redis_config(config_section)
-
-    assert result["host"] == "localhost"
-    assert result["port"] == 6379
-    assert result["db"] == 0
-    assert result["password"] is None
-    assert result["unix_socket_path"] is None
-
-
-def test_extract_redis_config_handles_missing_keys():
-    """Test extraction handles missing keys gracefully."""
-    config_section = {}
-
-    result = _extract_redis_config(config_section)
-
-    assert result["host"] is None
-    assert result["port"] is None
-    assert result["db"] is None
-    assert result["password"] is None
-    assert result["unix_socket_path"] is None
+from addok.db import get_redis_params
 
 
 def test_get_redis_params_returns_structured_dict():
@@ -66,7 +19,7 @@ def test_get_redis_params_returns_structured_dict():
     assert isinstance(result["use_redis_documents"], bool)
 
     # Should have standard Redis connection keys
-    for key in ["host", "port", "db", "password", "unix_socket_path"]:
+    for key in ["host", "port", "db", "unix_socket_path"]:
         assert key in result["indexes"]
         assert key in result["documents"]
 
@@ -91,3 +44,31 @@ def test_get_redis_params_detects_redis_document_store(config):
     # Should correctly identify if using Redis for documents
     expected = addok_config.DOCUMENT_STORE == ds.RedisStore
     assert result["use_redis_documents"] == expected
+
+
+def test_get_redis_params_takes_a_user_and_tls(config):
+    config.REDIS = {
+        "host": "redis.example.com",
+        "username": "user",
+        "ssl": True,
+        "ssl_ca_certs": "/path/to/ca.crt",
+        "indexes": {"db": 5},
+        "documents": {"db": 6, "username": "other"},
+    }
+    result = get_redis_params()
+    assert result["indexes"] == {
+        "host": "redis.example.com",
+        "username": "user",
+        "ssl": True,
+        "ssl_ca_certs": "/path/to/ca.crt",
+        "db": 5,
+    }
+    assert result["documents"] == {**result["indexes"], "db": 6, "username": "other"}
+    # Creating a client does not connect.
+    pool = redis.Redis(**result["indexes"]).connection_pool
+    assert pool.connection_class is redis.SSLConnection
+
+
+def test_get_redis_params_ignores_other_keys(config):
+    config.REDIS = {"host": "redis.example.com", "db": 5, "decode_responses": True}
+    assert get_redis_params()["indexes"] == {"host": "redis.example.com", "db": 5}

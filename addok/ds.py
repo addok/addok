@@ -1,5 +1,5 @@
 from addok.config import config
-from addok.db import DB, RedisProxy
+from addok.db import DB, RedisProxy, get_redis_params
 from addok.helpers import keys
 
 
@@ -44,15 +44,7 @@ def on_load():
     DS.instance = config.DOCUMENT_STORE()
     # Do not create connection if not using this store class.
     if config.DOCUMENT_STORE == RedisStore:
-        params = config.REDIS.copy()
-        params.update(config.REDIS.get("documents", {}))
-        _DB.connect(
-            host=params.get("host"),
-            port=params.get("port"),
-            db=params.get("db"),
-            password=params.get("password"),
-            unix_socket_path=params.get("unix_socket_path"),
-        )
+        _DB.connect(**get_redis_params()["documents"])
 
 
 def store_documents(docs):
