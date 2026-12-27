@@ -82,6 +82,26 @@ And of course, same for the port.
 
 To use Redis through a Unix socket, use `unix_socket_path` key.
 
+To connect as a Redis user, use `username` key. To use TLS, use `ssl` and
+`ssl_ca_certs` keys, plus `ssl_certfile` and `ssl_keyfile` if Redis requires a
+client certificate. For example:
+
+    import os
+
+    REDIS = {
+        'host': 'myhost',
+        'username': 'myuser',
+        'password': os.environ['REDIS_PASSWORD'],
+        'ssl': True,
+        'ssl_ca_certs': '/path/to/ca.crt',
+        'indexes': {
+            'db': 0,
+        },
+        'documents': {
+            'db': 1,
+        }
+    }
+
 
 #### LOG_DIR (path)
 Path to the directory Addok will write its log files to (see `LOG_QUERIES`,
