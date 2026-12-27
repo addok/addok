@@ -10,7 +10,7 @@
   "series": {
     "complete": "Full addresses (number, street, postcode, city), and without postcode, from housenumbers drawn uniformly from the export.",
     "degraded": "Addresses with a typo, in upper case without accents, abbreviated (r, av, bd, st…), city first, or with extra words (company, building, CEDEX…).",
-    "generic": "Street, locality and municipality names alone, many shared by several places; street names with a postcode.",
+    "generic": "Street, locality and municipality names alone, many shared by several places; street names with a postcode; municipalities that have several postcodes, with one of the others than the first (33800 Bordeaux); postcodes of Paris, Lyon and Marseille, whose right answer is the arrondissement (75016 Paris), or the whole city (75000 Paris).",
     "filters": "Filters matching the query (street name with type=street, full address with housenumber, locality name with locality), several types at once, citycode, postcode.",
     "frequent-filters": "Frequent words (rue, chemin, saint, le, la…) with type, citycode and postcode filters, smaller or larger than the words.",
     "reverse": "Points within about 50 m of housenumbers, and housenumber positions with a type filter. Points 0.5 to 20 km away from anything (countryside, mountains, sea, borders). The 5 or 100 nearest results, in town and in the countryside.",

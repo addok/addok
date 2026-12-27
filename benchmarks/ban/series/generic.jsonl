@@ -1598,3 +1598,133 @@
 {"category": "generic-municipality", "search": {"query": "Tourville-sur-Sienne"}}
 {"category": "generic-municipality", "search": {"query": "Arc-en-Barrois"}}
 {"category": "generic-municipality", "search": {"query": "Villers-Faucon"}}
+{"category": "generic-municipality-postcode", "search": {"query": "33800 Bordeaux"}, "expected": "33063"}
+{"category": "generic-municipality-postcode", "search": {"query": "66100 Perpignan"}, "expected": "66136"}
+{"category": "generic-municipality-postcode", "search": {"query": "81990 Puygouzon"}, "expected": "81218"}
+{"category": "generic-municipality-postcode", "search": {"query": "Calenzana 20260"}, "expected": "2B049"}
+{"category": "generic-municipality-postcode", "search": {"query": "74370 Epagny Metz-Tessy"}, "expected": "74112"}
+{"category": "generic-municipality-postcode", "search": {"query": "Chaumes-en-Retz 44680"}, "expected": "44005"}
+{"category": "generic-municipality-postcode", "search": {"query": "27240 Mesnils-sur-Iton"}, "expected": "27198"}
+{"category": "generic-municipality-postcode", "search": {"query": "Saint-Maurice-Navacelles 34520"}, "expected": "34277"}
+{"category": "generic-municipality-postcode", "search": {"query": "89710 Montholon"}, "expected": "89003"}
+{"category": "generic-municipality-postcode", "search": {"query": "Petit-Caux 76910"}, "expected": "76618"}
+{"category": "generic-municipality-postcode", "search": {"query": "20170 San-Gavino-di-Carbini"}, "expected": "2A300"}
+{"category": "generic-municipality-postcode", "search": {"query": "Cohennoz 73590"}, "expected": "73088"}
+{"category": "generic-municipality-postcode", "search": {"query": "76850 Val-de-Scie"}, "expected": "76034"}
+{"category": "generic-municipality-postcode", "search": {"query": "Loir en Vallée 72340"}, "expected": "72262"}
+{"category": "generic-municipality-postcode", "search": {"query": "24290 Coly-Saint-Amand"}, "expected": "24364"}
+{"category": "generic-municipality-postcode", "search": {"query": "Trenal 39570"}, "expected": "39537"}
+{"category": "generic-municipality-postcode", "search": {"query": "67590 Ohlungen"}, "expected": "67359"}
+{"category": "generic-municipality-postcode", "search": {"query": "Ventalon en Cévennes 48240"}, "expected": "48152"}
+{"category": "generic-municipality-postcode", "search": {"query": "50490 Saint-Sauveur-Villages"}, "expected": "50550"}
+{"category": "generic-municipality-postcode", "search": {"query": "Mana 97360"}, "expected": "97306"}
+{"category": "generic-municipality-postcode", "search": {"query": "16300 Lignières-Ambleville"}, "expected": "16186"}
+{"category": "generic-municipality-postcode", "search": {"query": "Marbois 27240"}, "expected": "27157"}
+{"category": "generic-municipality-postcode", "search": {"query": "31440 Boutx"}, "expected": "31085"}
+{"category": "generic-municipality-postcode", "search": {"query": "Juvigny Val d'Andaine 61330"}, "expected": "61211"}
+{"category": "generic-municipality-postcode", "search": {"query": "51190 Blancs-Coteaux"}, "expected": "51612"}
+{"category": "generic-municipality-postcode", "search": {"query": "Bagnères-de-Bigorre 65710"}, "expected": "65059"}
+{"category": "generic-municipality-postcode", "search": {"query": "14330 Isigny-sur-Mer"}, "expected": "14342"}
+{"category": "generic-municipality-postcode", "search": {"query": "Thoras 43580"}, "expected": "43245"}
+{"category": "generic-municipality-postcode", "search": {"query": "97417 Saint-Denis"}, "expected": "97411"}
+{"category": "generic-municipality-postcode", "search": {"query": "Saint-Just-sur-Viaur 12800"}, "expected": "12235"}
+{"category": "generic-municipality-postcode", "search": {"query": "85340 Les Sables-d'Olonne"}, "expected": "85194"}
+{"category": "generic-municipality-postcode", "search": {"query": "Mur-sur-Allier 63115"}, "expected": "63226"}
+{"category": "generic-municipality-postcode", "search": {"query": "01410 Chézery-Forens"}, "expected": "01104"}
+{"category": "generic-municipality-postcode", "search": {"query": "Bellevigne-en-Layon 49750"}, "expected": "49345"}
+{"category": "generic-municipality-postcode", "search": {"query": "15260 Neuvéglise-sur-Truyère"}, "expected": "15142"}
+{"category": "generic-municipality-postcode", "search": {"query": "Segré-en-Anjou Bleu 49520"}, "expected": "49331"}
+{"category": "generic-municipality-postcode", "search": {"query": "98785 Arutua"}, "expected": "98713"}
+{"category": "generic-municipality-postcode", "search": {"query": "Antibes 06600"}, "expected": "06004"}
+{"category": "generic-municipality-postcode", "search": {"query": "27400 Terres de Bord"}, "expected": "27412"}
+{"category": "generic-municipality-postcode", "search": {"query": "Saint-Genest-Lachamp 07190"}, "expected": "07239"}
+{"category": "generic-municipality-postcode", "search": {"query": "20256 Corbara"}, "expected": "2B093"}
+{"category": "generic-municipality-postcode", "search": {"query": "Sap-en-Auge 61470"}, "expected": "61460"}
+{"category": "generic-municipality-postcode", "search": {"query": "21390 Le Val-Larrey"}, "expected": "21272"}
+{"category": "generic-municipality-postcode", "search": {"query": "Porte des Pierres Dorées 69640"}, "expected": "69114"}
+{"category": "generic-municipality-postcode", "search": {"query": "14540 Valambray"}, "expected": "14005"}
+{"category": "generic-municipality-postcode", "search": {"query": "Champclause 43430"}, "expected": "43053"}
+{"category": "generic-municipality-postcode", "search": {"query": "01380 Boissey"}, "expected": "01050"}
+{"category": "generic-municipality-postcode", "search": {"query": "Vexin-sur-Epte 27510"}, "expected": "27213"}
+{"category": "generic-municipality-postcode", "search": {"query": "68630 Bennwihr"}, "expected": "68026"}
+{"category": "generic-municipality-postcode", "search": {"query": "Meudon 92360"}, "expected": "92048"}
+{"category": "generic-municipality-postcode", "search": {"query": "49750 Val-du-Layon"}, "expected": "49292"}
+{"category": "generic-municipality-postcode", "search": {"query": "Rots 14980"}, "expected": "14543"}
+{"category": "generic-municipality-postcode", "search": {"query": "61600 Bagnoles de l'Orne Normandie"}, "expected": "61483"}
+{"category": "generic-municipality-postcode", "search": {"query": "Saint-Martin-aux-Buneaux 76540"}, "expected": "76613"}
+{"category": "generic-municipality-postcode", "search": {"query": "79160 Beugnon-Thireuil"}, "expected": "79077"}
+{"category": "generic-municipality-postcode", "search": {"query": "Saint-Maur-des-Fossés 94210"}, "expected": "94068"}
+{"category": "generic-municipality-postcode", "search": {"query": "27520 Les Monts du Roumois"}, "expected": "27062"}
+{"category": "generic-municipality-postcode", "search": {"query": "Carentan-les-Marais 50620"}, "expected": "50099"}
+{"category": "generic-municipality-postcode", "search": {"query": "39200 Nanchez"}, "expected": "39130"}
+{"category": "generic-municipality-postcode", "search": {"query": "Fougerolles-Saint-Valbert 70300"}, "expected": "70245"}
+{"category": "generic-municipality-postcode", "search": {"query": "59254 Ghyvelde"}, "expected": "59260"}
+{"category": "generic-municipality-postcode", "search": {"query": "Val-au-Perche 61260"}, "expected": "61484"}
+{"category": "generic-municipality-postcode", "search": {"query": "37200 Tours"}, "expected": "37261"}
+{"category": "generic-municipality-postcode", "search": {"query": "Belle Vie en Auge 14340"}, "expected": "14527"}
+{"category": "generic-municipality-postcode", "search": {"query": "86170 Saint-Martin-la-Pallu"}, "expected": "86281"}
+{"category": "generic-municipality-postcode", "search": {"query": "Metz 57070"}, "expected": "57463"}
+{"category": "generic-municipality-postcode", "search": {"query": "39210 Arlay"}, "expected": "39017"}
+{"category": "generic-municipality-postcode", "search": {"query": "Saint Géry-Vers 46330"}, "expected": "46268"}
+{"category": "generic-municipality-postcode", "search": {"query": "79290 Val en Vignes"}, "expected": "79063"}
+{"category": "generic-municipality-postcode", "search": {"query": "Ytrac 15130"}, "expected": "15267"}
+{"category": "generic-municipality-postcode", "search": {"query": "67440 Sommerau"}, "expected": "67004"}
+{"category": "generic-municipality-postcode", "search": {"query": "Montpellier 34080"}, "expected": "34172"}
+{"category": "generic-municipality-postcode", "search": {"query": "56800 Val d'Oust"}, "expected": "56197"}
+{"category": "generic-municipality-postcode", "search": {"query": "Domblans 39230"}, "expected": "39199"}
+{"category": "generic-municipality-postcode", "search": {"query": "59380 Téteghem-Coudekerque-Village"}, "expected": "59588"}
+{"category": "generic-municipality-postcode", "search": {"query": "Les Vallées de la Vanne 89320"}, "expected": "89411"}
+{"category": "generic-municipality-postcode", "search": {"query": "33860 Val-de-Livenne"}, "expected": "33380"}
+{"category": "generic-municipality-postcode", "search": {"query": "Toulouse 31200"}, "expected": "31555"}
+{"category": "generic-municipality-postcode", "search": {"query": "98746 Ua-Pou"}, "expected": "98757"}
+{"category": "generic-municipality-postcode", "search": {"query": "Beaupréau-en-Mauges 49600"}, "expected": "49023"}
+{"category": "generic-municipality-postcode", "search": {"query": "38100 Grenoble"}, "expected": "38185"}
+{"category": "generic-municipality-postcode", "search": {"query": "Tahaa 98734"}, "expected": "98745"}
+{"category": "generic-municipality-postcode", "search": {"query": "20166 Cognocoli-Monticchi"}, "expected": "2A091"}
+{"category": "generic-municipality-postcode", "search": {"query": "L'Orée de Mormal 59570"}, "expected": "59006"}
+{"category": "generic-municipality-postcode", "search": {"query": "50730 Saint-Hilaire-du-Harcouët"}, "expected": "50484"}
+{"category": "generic-municipality-postcode", "search": {"query": "Erdre-en-Anjou 49370"}, "expected": "49367"}
+{"category": "generic-municipality-postcode", "search": {"query": "97430 Le Tampon"}, "expected": "97422"}
+{"category": "generic-municipality-postcode", "search": {"query": "Nassandres sur Risle 27300"}, "expected": "27425"}
+{"category": "generic-municipality-postcode", "search": {"query": "39700 Dampierre"}, "expected": "39190"}
+{"category": "generic-municipality-postcode", "search": {"query": "Moorea-Maiao 98729"}, "expected": "98729"}
+{"category": "generic-municipality-postcode", "search": {"query": "01750 Crottet"}, "expected": "01134"}
+{"category": "generic-municipality-postcode", "search": {"query": "Chemillé-en-Anjou 49750"}, "expected": "49092"}
+{"category": "generic-municipality-postcode", "search": {"query": "45100 Orléans"}, "expected": "45234"}
+{"category": "generic-municipality-postcode", "search": {"query": "Souleuvre en Bocage 14350"}, "expected": "14061"}
+{"category": "generic-municipality-postcode", "search": {"query": "49610 Les Garennes sur Loire"}, "expected": "49167"}
+{"category": "generic-municipality-postcode", "search": {"query": "Val d'Arry 14310"}, "expected": "14475"}
+{"category": "generic-municipality-postcode", "search": {"query": "61500 Chailloué"}, "expected": "61081"}
+{"category": "generic-municipality-postcode", "search": {"query": "La Haye 50580"}, "expected": "50236"}
+{"category": "generic-municipality-postcode", "search": {"query": "83700 Saint-Raphaël"}, "expected": "83118"}
+{"category": "generic-municipality-postcode", "search": {"query": "Aÿ-Champagne 51160"}, "expected": "51030"}
+{"category": "generic-arrondissement-postcode", "search": {"query": "75016 Paris"}, "expected": "75116"}
+{"category": "generic-arrondissement-postcode", "search": {"query": "75116 Paris"}, "expected": "75116"}
+{"category": "generic-arrondissement-postcode", "search": {"query": "13012 Marseille"}, "expected": "13212"}
+{"category": "generic-arrondissement-postcode", "search": {"query": "Lyon 69005"}, "expected": "69385"}
+{"category": "generic-arrondissement-postcode", "search": {"query": "13010 Marseille"}, "expected": "13210"}
+{"category": "generic-arrondissement-postcode", "search": {"query": "Paris 75003"}, "expected": "75103"}
+{"category": "generic-arrondissement-postcode", "search": {"query": "75017 Paris"}, "expected": "75117"}
+{"category": "generic-arrondissement-postcode", "search": {"query": "Lyon 69006"}, "expected": "69386"}
+{"category": "generic-arrondissement-postcode", "search": {"query": "13005 Marseille"}, "expected": "13205"}
+{"category": "generic-arrondissement-postcode", "search": {"query": "Paris 75020"}, "expected": "75120"}
+{"category": "generic-arrondissement-postcode", "search": {"query": "13006 Marseille"}, "expected": "13206"}
+{"category": "generic-arrondissement-postcode", "search": {"query": "Paris 75005"}, "expected": "75105"}
+{"category": "generic-arrondissement-postcode", "search": {"query": "75007 Paris"}, "expected": "75107"}
+{"category": "generic-arrondissement-postcode", "search": {"query": "Paris 75001"}, "expected": "75101"}
+{"category": "generic-arrondissement-postcode", "search": {"query": "75008 Paris"}, "expected": "75108"}
+{"category": "generic-arrondissement-postcode", "search": {"query": "Lyon 69002"}, "expected": "69382"}
+{"category": "generic-arrondissement-postcode", "search": {"query": "69007 Lyon"}, "expected": "69387"}
+{"category": "generic-arrondissement-postcode", "search": {"query": "Paris 75019"}, "expected": "75119"}
+{"category": "generic-arrondissement-postcode", "search": {"query": "69001 Lyon"}, "expected": "69381"}
+{"category": "generic-arrondissement-postcode", "search": {"query": "Marseille 13007"}, "expected": "13207"}
+{"category": "generic-arrondissement-postcode", "search": {"query": "13015 Marseille"}, "expected": "13215"}
+{"category": "generic-arrondissement-postcode", "search": {"query": "Paris 75002"}, "expected": "75102"}
+{"category": "generic-arrondissement-postcode", "search": {"query": "75013 Paris"}, "expected": "75113"}
+{"category": "generic-arrondissement-postcode", "search": {"query": "Paris 75010"}, "expected": "75110"}
+{"category": "generic-arrondissement-postcode", "search": {"query": "69003 Lyon"}, "expected": "69383"}
+{"category": "generic-arrondissement-postcode", "search": {"query": "Paris 75011"}, "expected": "75111"}
+{"category": "generic-arrondissement-postcode", "search": {"query": "69004 Lyon"}, "expected": "69384"}
+{"category": "generic-arrondissement-postcode", "search": {"query": "75000 Paris"}, "expected": "75056"}
+{"category": "generic-arrondissement-postcode", "search": {"query": "69000 Lyon"}, "expected": "69123"}
+{"category": "generic-arrondissement-postcode", "search": {"query": "13000 Marseille"}, "expected": "13055"}
