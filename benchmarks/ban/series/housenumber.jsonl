@@ -830,3 +830,120 @@
 {"category": "housenumber-number-of-name", "search": {"query": "6 regiment infanterie", "citycode": "02439"}, "expected": "02439_i5qluy"}
 {"category": "housenumber-number-of-name", "search": {"query": "rue 6 regiment infanterie", "citycode": "02439"}, "expected": "02439_i5qluy"}
 {"category": "housenumber-number-of-name", "search": {"query": "8 rue 6 regiment infanterie", "citycode": "02439"}, "expected": "02439_i5qluy_00008"}
+{"category": "housenumber-adjective", "search": {"query": "SARL Dupont 164 Ancien Chemin des Bertrand 83460 Taradeau"}, "expected": "83134_0002_00164"}
+{"category": "housenumber-adjective", "search": {"query": "Bât 3 résidence les Pins 360 Ancien Chemin de Pinello 20600 Bastia"}, "expected": "2b033_n0swyi_00360"}
+{"category": "housenumber-adjective", "search": {"query": "SARL Dupont BP 123 ZA du Moulin 270 Ancien Chemin de Saint Hilaire 11570 Cavanac"}, "expected": "11085_0103_00270"}
+{"category": "housenumber-adjective", "search": {"query": "SARL Dupont 569 Ancienne Route de Nîmes D936 30360 Vézénobres"}, "expected": "30348_0565_00569"}
+{"category": "housenumber-adjective", "search": {"query": "Bât 3 résidence les Pins 50 Ancienne Route de Clermont 63210 Rochefort-Montagne"}, "expected": "63305_e54pkc_00050"}
+{"category": "housenumber-adjective", "search": {"query": "SARL Dupont BP 123 ZA du Moulin 1994 Ancienne Route de Chartres 45770 Saran"}, "expected": "45302_0090_01994"}
+{"category": "housenumber-adjective", "search": {"query": "SARL Dupont 11 Bas Chemin 59550 Beaurepaire-sur-Sambre"}, "expected": "59061_b034_00011"}
+{"category": "housenumber-adjective", "search": {"query": "Bât 3 résidence les Pins 6 Bas Chemin de Gaye 51230 Pleurs"}, "expected": "51432_b002_00006"}
+{"category": "housenumber-adjective", "search": {"query": "SARL Dupont BP 123 ZA du Moulin 5 Bas Chemin 59550 Beaurepaire-sur-Sambre"}, "expected": "59061_b034_00005"}
+{"category": "housenumber-adjective", "search": {"query": "SARL Dupont 149 Basse Rue 60310 Lagny"}, "expected": "60340_b003_00149"}
+{"category": "housenumber-adjective", "search": {"query": "Bât 3 résidence les Pins 449 Basse Rue 60310 Lagny"}, "expected": "60340_b003_00449"}
+{"category": "housenumber-adjective", "search": {"query": "SARL Dupont BP 123 ZA du Moulin 346 Basse Rue 62350 Mont-Bernanchon"}, "expected": "62584_0020_00346"}
+{"category": "housenumber-adjective", "search": {"query": "SARL Dupont 22 Grand Rue 22100 Dinan"}, "expected": "22050_0700_00022"}
+{"category": "housenumber-adjective", "search": {"query": "Bât 3 résidence les Pins 47 Grand Rue 33250 Saint-Julien-Beychevelle"}, "expected": "33423_0024_00047"}
+{"category": "housenumber-adjective", "search": {"query": "SARL Dupont BP 123 ZA du Moulin 13 Grand Rue 81580 Soual"}, "expected": "81289_0037_00013"}
+{"category": "housenumber-adjective", "search": {"query": "SARL Dupont 36 Grande Rue 88490 Provenchères-et-Colroy"}, "expected": "88361_0220_00036"}
+{"category": "housenumber-adjective", "search": {"query": "Bât 3 résidence les Pins 17 Grande Rue 27510 Tilly"}, "expected": "27644_811pll_00017"}
+{"category": "housenumber-adjective", "search": {"query": "SARL Dupont BP 123 ZA du Moulin 32 Grande Rue 89200 Lucy-le-Bois"}, "expected": "89232_0035_00032"}
+{"category": "housenumber-adjective", "search": {"query": "SARL Dupont 2 Haut Chemin 57590 Hannocourt"}, "expected": "57292_b007_00002"}
+{"category": "housenumber-adjective", "search": {"query": "Bât 3 résidence les Pins 26 Haut Place 35740 Pacé"}, "expected": "35210_b869_00026"}
+{"category": "housenumber-adjective", "search": {"query": "SARL Dupont BP 123 ZA du Moulin 190 Haut Chemin de Talagard 13300 Salon-de-Provence"}, "expected": "13103_h3xw7m_00190"}
+{"category": "housenumber-adjective", "search": {"query": "SARL Dupont 22 Haute Rue 27700 Bouafles"}, "expected": "27097_b024_00022"}
+{"category": "housenumber-adjective", "search": {"query": "Bât 3 résidence les Pins 30 Haute Place 30160 Gagnières"}, "expected": "30120_0070_00030"}
+{"category": "housenumber-adjective", "search": {"query": "SARL Dupont BP 123 ZA du Moulin 409 Haute Rue 14112 Biéville-Beuville"}, "expected": "14068_0079_00409"}
+{"category": "housenumber-adjective", "search": {"query": "SARL Dupont 1 Nouvelle Côte 29241 Locquirec"}, "expected": "29133_c155_00001"}
+{"category": "housenumber-adjective", "search": {"query": "Bât 3 résidence les Pins 66 Nouvelle Route 69210 Lentilly"}, "expected": "69112_2awydl_00066"}
+{"category": "housenumber-adjective", "search": {"query": "SARL Dupont BP 123 ZA du Moulin 25 Nouvelle Route de Paris 77130 Montereau-Fault-Yonne"}, "expected": "77305_higcr5_00025"}
+{"category": "housenumber-adjective", "search": {"query": "SARL Dupont 103 Petit Chemin des Broucouniès 81000 Albi"}, "expected": "81004_0388_00103"}
+{"category": "housenumber-adjective", "search": {"query": "Bât 3 résidence les Pins 1 Petit-chemin de l'Armurié 31770 Colomiers"}, "expected": "31149_0061_00001"}
+{"category": "housenumber-adjective", "search": {"query": "SARL Dupont BP 123 ZA du Moulin 91 Petit Chemin des Croizettes 63500 Issoire"}, "expected": "63178_b112_00091"}
+{"category": "housenumber-adjective", "search": {"query": "SARL Dupont 7 Petite Rue du Rateau 49250 Loire-Authion"}, "expected": "49307_0107_00007"}
+{"category": "housenumber-adjective", "search": {"query": "Bât 3 résidence les Pins 2 Petite Rue Haute 55150 Romagne-sous-les-Côtes"}, "expected": "55437_0040_00002"}
+{"category": "housenumber-adjective", "search": {"query": "SARL Dupont BP 123 ZA du Moulin 48 Petite Route de Steenvoorde 59114 Eecke"}, "expected": "59189_0070_00048"}
+{"category": "housenumber-adjective", "search": {"query": "SARL Dupont 607 Vieille Route de Saint Pee 64500 Saint-Jean-de-Luz"}, "expected": "64483_1990_00607"}
+{"category": "housenumber-adjective", "search": {"query": "Bât 3 résidence les Pins 692 Vieille Route 69490 Vindry-sur-Turdine"}, "expected": "69157_0281_00692"}
+{"category": "housenumber-adjective", "search": {"query": "SARL Dupont BP 123 ZA du Moulin 896 Vieille Route de Lagorce 07150 Vallon-Pont-d'Arc"}, "expected": "07330_0096_00896"}
+{"category": "housenumber-adjective", "search": {"query": "SARL Dupont 46 Vieux Chemin de Paris 95290 L'Isle-Adam"}, "expected": "95313_b076_00046"}
+{"category": "housenumber-adjective", "search": {"query": "Bât 3 résidence les Pins 10 Vieux Chemin de Reims 02860 Bruyères-et-Montbérault"}, "expected": "02128_0131_00010"}
+{"category": "housenumber-adjective", "search": {"query": "SARL Dupont BP 123 ZA du Moulin 35 Vieux Chemin de Saint-Clar 31600 Muret"}, "expected": "31395_b315_00035"}
+{"category": "housenumber-adjective", "search": {"query": "1 Ancien Port 57830 Hertzing"}, "expected": "57320_1mtxmd_00001"}
+{"category": "housenumber-adjective", "search": {"query": "SARL Dupont 12 Ancien Moulin Paulin 52200 Humes-Jorquenay"}, "expected": "52246_wgs7w6_00012"}
+{"category": "housenumber-adjective", "search": {"query": "195 Ancien Grand Chemin de Béziers 34440 Nissan-lez-Enserune"}, "expected": "34183_px9dmw_00195"}
+{"category": "housenumber-adjective", "search": {"query": "7 Ancienne Grande Rue 69480 Anse"}, "expected": "69009_0045_00007"}
+{"category": "housenumber-adjective", "search": {"query": "SARL Dupont 221 Ancienne RN7 42620 Saint-Martin-d'Estréaux"}, "expected": "42257_0039_00221"}
+{"category": "housenumber-adjective", "search": {"query": "181 Ancienne Grande Rue 69380 Châtillon"}, "expected": "69050_0102_00181"}
+{"category": "housenumber-adjective", "search": {"query": "7 Bas Talour 49370 Erdre-en-Anjou"}, "expected": "49367_d370_00007"}
+{"category": "housenumber-adjective", "search": {"query": "SARL Dupont 231 Bas Châtenay 35380 Paimpont"}, "expected": "35211_rcltp1_00231"}
+{"category": "housenumber-adjective", "search": {"query": "2 Bas Quatre 33430 Sauviac"}, "expected": "33507_b006_00002"}
+{"category": "housenumber-adjective", "search": {"query": "43 Basse Noe 35390 La Dominelais"}, "expected": "35098_b029_00043"}
+{"category": "housenumber-adjective", "search": {"query": "SARL Dupont 31 Basse Baroche 68910 Labaroche"}, "expected": "68173_b005_00031"}
+{"category": "housenumber-adjective", "search": {"query": "17 Basse Dauphinais 35133 Romagné"}, "expected": "35243_b022_00017"}
+{"category": "housenumber-adjective", "search": {"query": "1794 Grand Village 56360 Bangor"}, "expected": "56009_b023_01794"}
+{"category": "housenumber-adjective", "search": {"query": "SARL Dupont 130 Grand Claye 49610 Mûrs-Erigné"}, "expected": "49223_b094_00130"}
+{"category": "housenumber-adjective", "search": {"query": "14 Grand Faubourg 31590 Verfeil"}, "expected": "31573_0077_00014"}
+{"category": "housenumber-adjective", "search": {"query": "594 Grande Savane 97250 Le Prêcheur"}, "expected": "97219_b036_00594"}
+{"category": "housenumber-adjective", "search": {"query": "SARL Dupont 561 Grande Corniche Louis-Valery Roussel 83200 Toulon"}, "expected": "83137_8h7dcz_00561"}
+{"category": "housenumber-adjective", "search": {"query": "43 Grande Couture 08000 Villers-Semeuse"}, "expected": "08480_b034_00043"}
+{"category": "housenumber-adjective", "search": {"query": "10 Haut Veneuil 37320 Esvres"}, "expected": "37104_b133_00010"}
+{"category": "housenumber-adjective", "search": {"query": "SARL Dupont 4 Haut Grenit 56500 Plumelin"}, "expected": "56174_b240_00004"}
+{"category": "housenumber-adjective", "search": {"query": "3 Haut Grenit 56500 Plumelin"}, "expected": "56174_b240_00003"}
+{"category": "housenumber-adjective", "search": {"query": "235 Haute Chérinne 35133 La Selle-en-Luitré"}, "expected": "35324_b180_00235"}
+{"category": "housenumber-adjective", "search": {"query": "SARL Dupont 28 Haute Serre 23700 Dontreix"}, "expected": "23073_b118_00028"}
+{"category": "housenumber-adjective", "search": {"query": "1 haute barbelaie 85120 Saint-Hilaire-de-Voust"}, "expected": "85229_b148_00001"}
+{"category": "housenumber-adjective", "search": {"query": "306 Nouvelle Cité Bruno 62119 Dourges"}, "expected": "62274_0mmb9v_00306"}
+{"category": "housenumber-adjective", "search": {"query": "SARL Dupont 414 Nouvelle Cité Bruno 62119 Dourges"}, "expected": "62274_0mmb9v_00414"}
+{"category": "housenumber-adjective", "search": {"query": "449 Nouvelle Cité Bruno 62119 Dourges"}, "expected": "62274_0mmb9v_00449"}
+{"category": "housenumber-adjective", "search": {"query": "6 Petit Moulin 57410 Bettviller"}, "expected": "57074_b176_00006"}
+{"category": "housenumber-adjective", "search": {"query": "SARL Dupont 4 Petit Kério 56920 Noyal-Pontivy"}, "expected": "56151_bcvq2k_00004"}
+{"category": "housenumber-adjective", "search": {"query": "278 Petit Beron 47600 Moncrabeau"}, "expected": "47174_b298_00278"}
+{"category": "housenumber-adjective", "search": {"query": "2 Petite Ferriere 41170 Choue"}, "expected": "41053_b088_00002"}
+{"category": "housenumber-adjective", "search": {"query": "SARL Dupont 5 Petite Basse Rue 79270 La Rochénard"}, "expected": "79229_0247_00005"}
+{"category": "housenumber-adjective", "search": {"query": "4 Petite Duve 08600 Givet"}, "expected": "08190_b067_00004"}
+{"category": "housenumber-adjective", "search": {"query": "9 vieille tarouanne 35340 La Bouëxière"}, "expected": "35031_oqyfq7_00009"}
+{"category": "housenumber-adjective", "search": {"query": "SARL Dupont 11 Vieille Gare 12000 Rodez"}, "expected": "12202_2020_00011"}
+{"category": "housenumber-adjective", "search": {"query": "14 vieille tarouanne 35340 La Bouëxière"}, "expected": "35031_oqyfq7_00014"}
+{"category": "housenumber-adjective", "search": {"query": "95 Vieux Village 07610 Lemps"}, "expected": "07140_b075_00095"}
+{"category": "housenumber-adjective", "search": {"query": "SARL Dupont 11 Vieux Château 87440 Maisonnais-sur-Tardoire"}, "expected": "87091_b114_00011"}
+{"category": "housenumber-adjective", "search": {"query": "4 Vieux Château 56310 Bubry"}, "expected": "56026_h016_00004"}
+{"category": "housenumber-adjective", "search": {"query": "Bât 3 Ancien Presbytère 1218 Route de la Mulatière 01380 Saint-Cyr-sur-Menthon"}, "expected": "01343_0343_01218"}
+{"category": "housenumber-adjective", "search": {"query": "Bât 3 Ancien Bourg 11 Rue des Marnières 25440 Échay"}, "expected": "25209_0020_00011"}
+{"category": "housenumber-adjective", "search": {"query": "Bât 3 Ancien Presbytere 14 Rue Jean Lacam 82240 Septfonds"}, "expected": "82179_0100_00014"}
+{"category": "housenumber-adjective", "search": {"query": "Bât 3 Ancienne Gare 3 Impasse du Lavoir 36170 Saint-Civran"}, "expected": "36187_0601_00003"}
+{"category": "housenumber-adjective", "search": {"query": "Bât 3 Ancienne École 5 Rue martiny 13008 Marseille"}, "expected": "13208_5854_00005"}
+{"category": "housenumber-adjective", "search": {"query": "Bât 3 Ancienne carrière 1622 Route de la Blondière 50530 Sartilly-Baie-Bocage"}, "expected": "50565_ktizmw_01622"}
+{"category": "housenumber-adjective", "search": {"query": "Bât 3 Bas Val 2 Boulevard de Kerneuzec 29300 Quimperlé"}, "expected": "29233_1029_00002"}
+{"category": "housenumber-adjective", "search": {"query": "Bât 3 Bas Morgon 137 Rue du Capitaine Favre 16000 Angoulême"}, "expected": "16015_0770_00137"}
+{"category": "housenumber-adjective", "search": {"query": "Bât 3 Bas Texon 10 Rue du Vallespir 66550 Corneilla-la-Rivière"}, "expected": "66058_0187_00010"}
+{"category": "housenumber-adjective", "search": {"query": "Bât 3 Basse Pleigne 138 Chemin de La Doudié 81340 Le Dourn"}, "expected": "81082_0007_00138"}
+{"category": "housenumber-adjective", "search": {"query": "Bât 3 Basse Valois 25 Rue des Ecoles 64210 Bidart"}, "expected": "64125_0160_00025"}
+{"category": "housenumber-adjective", "search": {"query": "Bât 3 Basse Richardière 2 rue de gavaniere 38120 Saint-Égrève"}, "expected": "38382_0240_00002"}
+{"category": "housenumber-adjective", "search": {"query": "Bât 3 Grand Camp 492 Chemin de Saint Laurent 84340 Entrechaux"}, "expected": "84044_0076_00492"}
+{"category": "housenumber-adjective", "search": {"query": "Bât 3 Grand Gravier 100 Route de la coua 73290 La Motte-Servolex"}, "expected": "73179_0284_00100"}
+{"category": "housenumber-adjective", "search": {"query": "Bât 3 Grand Pont 15 Rue Jean-Pierre Blanchard 83340 Le Luc"}, "expected": "83073_0083_00015"}
+{"category": "housenumber-adjective", "search": {"query": "Bât 3 grande mare 15 Impasse des Capucines 01580 Izernore"}, "expected": "01192_0024_00015"}
+{"category": "housenumber-adjective", "search": {"query": "Bât 3 Grande Ouche 6 Rue René Magritte 34500 Béziers"}, "expected": "34032_6911_00006"}
+{"category": "housenumber-adjective", "search": {"query": "Bât 3 Grande Valette 28 Rue de l’ebaupin 44260 La Chapelle-Launay"}, "expected": "44033_0037_00028"}
+{"category": "housenumber-adjective", "search": {"query": "Bât 3 Haut Grouffau 70 Rue Hilaire de Chardonnet 38150 Salaise-sur-Sanne"}, "expected": "38468_0093_00070"}
+{"category": "housenumber-adjective", "search": {"query": "Bât 3 Haut Pissemare 405 Chemin de la Guillonerie 45500 Autry-le-Châtel"}, "expected": "45016_hkp77i_00405"}
+{"category": "housenumber-adjective", "search": {"query": "Bât 3 Haut Conac 2198 Route de Villefranche 81120 Réalmont"}, "expected": "81222_0110_02198"}
+{"category": "housenumber-adjective", "search": {"query": "Bât 3 Haute Payre 32 Avenue de Vichy 03700 Bellerive-sur-Allier"}, "expected": "03023_1000_00032"}
+{"category": "housenumber-adjective", "search": {"query": "Bât 3 Haute Vallée 3 Rue du Bois Joli 97200 Fort-de-France"}, "expected": "97209_0265_00003"}
+{"category": "housenumber-adjective", "search": {"query": "Bât 3 Haute-Besse 159 Rue Pilatre de Rozier 30900 Nîmes"}, "expected": "30189_6261_00159"}
+{"category": "housenumber-adjective", "search": {"query": "Bât 3 Nouvelle Construction 45 Rue du Général Leclerc 92270 Bois-Colombes"}, "expected": "92009_4150_00045"}
+{"category": "housenumber-adjective", "search": {"query": "Bât 3 Nouvelle Metairie 7 Rue du Bouscarra 31210 Franquevielle"}, "expected": "31197_0005_00007"}
+{"category": "housenumber-adjective", "search": {"query": "Bât 3 Nouvelle scène 20 Impasse des Longanis 97429 Petite-Île"}, "expected": "97405_0368_00020"}
+{"category": "housenumber-adjective", "search": {"query": "Bât 3 Petit Malherbes 16 Rue des Mésanges 72000 Le Mans"}, "expected": "72181_3550_00016"}
+{"category": "housenumber-adjective", "search": {"query": "Bât 3 Petit Milon 5 Rue des Treize Acres 14000 Caen"}, "expected": "14118_7140_00005"}
+{"category": "housenumber-adjective", "search": {"query": "Bât 3 Petit Relans 35 Impasse les Tourterelles 43200 Yssingeaux"}, "expected": "43268_4400_00035"}
+{"category": "housenumber-adjective", "search": {"query": "Bât 3 Petite Voiserie 57 Route de Puits Berteau 18100 Vierzon"}, "expected": "18279_2870_00057"}
+{"category": "housenumber-adjective", "search": {"query": "Bât 3 Petite Porcheresse 10 Rue des Hippocampes 34470 Pérols"}, "expected": "34198_0404_00010"}
+{"category": "housenumber-adjective", "search": {"query": "Bât 3 Petite Langellerie 6 Impasse de la renaissance 85300 Soullans"}, "expected": "85284_0529_00006"}
+{"category": "housenumber-adjective", "search": {"query": "Bât 3 Vieille Vigne 7 Chemin du Moulin 31620 Castelnau-d'Estrétefonds"}, "expected": "31118_0550_00007"}
+{"category": "housenumber-adjective", "search": {"query": "Bât 3 Vieille Boissière 19 Route de la Garde 43260 Saint-Pierre-Eynac"}, "expected": "43218_0220_00019"}
+{"category": "housenumber-adjective", "search": {"query": "Bât 3 Vieille Fonderie 10 Rue Maréchal Juin 11130 Sigean"}, "expected": "11379_0258_00010"}
+{"category": "housenumber-adjective", "search": {"query": "Bât 3 Vieux Pont 43 Rue Anciens Combattants d’Afrique du Nord 59920 Quiévrechain"}, "expected": "59484_mxg9il_00043"}
+{"category": "housenumber-adjective", "search": {"query": "Bât 3 Vieux Village 83 Route de la Gamotrie 44240 Sucé-sur-Erdre"}, "expected": "44201_0158_00083"}
+{"category": "housenumber-adjective", "search": {"query": "Bât 3 Vieux Jinsais 895 Route de Lombron 72160 Connerré"}, "expected": "72090_0527_00895"}
