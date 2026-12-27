@@ -947,3 +947,79 @@
 {"category": "housenumber-adjective", "search": {"query": "Bât 3 Vieux Pont 43 Rue Anciens Combattants d’Afrique du Nord 59920 Quiévrechain"}, "expected": "59484_mxg9il_00043"}
 {"category": "housenumber-adjective", "search": {"query": "Bât 3 Vieux Village 83 Route de la Gamotrie 44240 Sucé-sur-Erdre"}, "expected": "44201_0158_00083"}
 {"category": "housenumber-adjective", "search": {"query": "Bât 3 Vieux Jinsais 895 Route de Lombron 72160 Connerré"}, "expected": "72090_0527_00895"}
+{"category": "housenumber-building", "search": {"query": "Escalier 4 porte 12 21 Rue du soleil levant 85310 Nesmy"}, "expected": "85160_0053_00021"}
+{"category": "housenumber-building", "search": {"query": "Bât 4 Esc 2 Porte 7 8 Allée des Acacias 94440 Villecresnes"}, "expected": "94075_0010_00008"}
+{"category": "housenumber-building", "search": {"query": "Bât. 3 résidence les Pins 63 Rue de la Outarde 01500 Château-Gaillard"}, "expected": "01089_0105_00063"}
+{"category": "housenumber-building", "search": {"query": "Appt n°3 villa Bellevue 20 Rue du Côteau (Le Fuilet) 49270 Montrevault-sur-Èvre"}, "expected": "49218_0478_00020"}
+{"category": "housenumber-building", "search": {"query": "Bloc 2 allée des Pins 12 Rue des Cyclamens 17132 Meschers-sur-Gironde"}, "expected": "17230_0278_00012"}
+{"category": "housenumber-building", "search": {"query": "Immeuble 5 80 Impasse du Couvent 12640 Rivière-sur-Tarn"}, "expected": "12200_vl2w9k_00080"}
+{"category": "housenumber-building", "search": {"query": "Entrée 2 18 Rue de la Roseraie 02200 Soissons"}, "expected": "02722_1930_00018"}
+{"category": "housenumber-building", "search": {"query": "3e étage porte 12 9 Rue la Fontaine 77000 Melun"}, "expected": "77288_1000_00009"}
+{"category": "housenumber-building", "search": {"query": "Bât B appt 12 résidence du Parc 10 Rue du Four 11130 Sigean"}, "expected": "11379_0058_00010"}
+{"category": "housenumber-building", "search": {"query": "Appt 12B résidence Bellevue 17 Rue de Kerloscant 29670 Taulé"}, "expected": "29279_1230_00017"}
+{"category": "housenumber-building", "search": {"query": "Logement 6 cité des Fleurs 92 Rue de Gournay 91100 Corbeil-Essonnes"}, "expected": "91174_2040_00092"}
+{"category": "housenumber-building", "search": {"query": "Bâtiment 3 mail des Lilas 54 Ruelle de l’Eglise 73620 Hauteluce"}, "expected": "73132_0480_00054"}
+{"category": "housenumber-building", "search": {"query": "SARL Dupont hall 3 7 Rue de la Croix Verte 35500 Balazé"}, "expected": "35015_0016_00007"}
+{"category": "housenumber-building", "search": {"query": "Immeuble 2 Rue de la Courtine 77480 Mouy-sur-Seine"}, "expected": "77325_0051_00002"}
+{"category": "housenumber-building", "search": {"query": "Escalier 4 porte 12 155 Avenue de Cestas 33850 Léognan"}, "expected": "33238_0122_00155"}
+{"category": "housenumber-building", "search": {"query": "Bât 4 Esc 2 Porte 7 83 Rue Le Guen de Kérangal 35200 Rennes"}, "expected": "35238_5480_00083"}
+{"category": "housenumber-building", "search": {"query": "Bât. 3 résidence les Pins 38 Rue de l’Étain 29290 Saint-Renan"}, "expected": "29260_0280_00038"}
+{"category": "housenumber-building", "search": {"query": "Appt n°3 villa Bellevue 1 Impasse du Pley 40510 Seignosse"}, "expected": "40296_0307_00001"}
+{"category": "housenumber-building", "search": {"query": "Bloc 2 allée des Pins 69 Avenue Jean Jaurés 92140 Clamart"}, "expected": "92023_4730_00069"}
+{"category": "housenumber-building", "search": {"query": "Immeuble 5 5 Rue M'némosyne 97422 Saint-Paul"}, "expected": "97415_1541_00005"}
+{"category": "housenumber-building", "search": {"query": "Entrée 2 1 Rue Aristide Maillol 18000 Bourges"}, "expected": "18033_0179_00001"}
+{"category": "housenumber-building", "search": {"query": "3e étage porte 12 28 Rue du Trez 29950 Bénodet"}, "expected": "29006_0867_00028"}
+{"category": "housenumber-building", "search": {"query": "Bât B appt 12 résidence du Parc 9 Impasse Coquelin Ainé 76610 Le Havre"}, "expected": "76351_1860_00009"}
+{"category": "housenumber-building", "search": {"query": "Appt 12B résidence Bellevue 85 Rue de la Liberté 77680 Roissy-en-Brie"}, "expected": "77390_0603_00085"}
+{"category": "housenumber-building", "search": {"query": "Logement 6 cité des Fleurs 181 rue de paloque 46350 Calès"}, "expected": "46047_aohks1_00181"}
+{"category": "housenumber-building", "search": {"query": "Bâtiment 3 mail des Lilas 16 Rue des Anciens Moulins 76370 Martin-Église"}, "expected": "76414_0004_00016"}
+{"category": "housenumber-building", "search": {"query": "SARL Dupont hall 3 3 Rue des Combets 21410 Fleurey-sur-Ouche"}, "expected": "21273_0264_00003"}
+{"category": "housenumber-building", "search": {"query": "Immeuble 11 Rue Victor Hugo 54110 Dombasle-sur-Meurthe"}, "expected": "54159_0831_00011"}
+{"category": "housenumber-building", "search": {"query": "Escalier 4 porte 12 3 Chemin de l'Usclade 34390 Saint-Martin-de-l'Arçon"}, "expected": "34273_06bg3b_00003"}
+{"category": "housenumber-building", "search": {"query": "Bât 4 Esc 2 Porte 7 2 Avenue Jean-baptiste Champeval 94000 Créteil"}, "expected": "94028_4710_00002"}
+{"category": "housenumber-building", "search": {"query": "Bât. 3 résidence les Pins 5 Rue Sainte Agathe 57190 Florange"}, "expected": "57221_0640_00005"}
+{"category": "housenumber-building", "search": {"query": "Appt n°3 villa Bellevue 10 Rue de la Buisserole 71150 Rully"}, "expected": "71378_0012_00010"}
+{"category": "housenumber-building", "search": {"query": "Bloc 2 allée des Pins 13 Rue de la Liberté 62980 Vermelles"}, "expected": "62846_0260_00013"}
+{"category": "housenumber-building", "search": {"query": "Immeuble 5 64 Rue Malia Heitekava 98889 Païta"}, "expected": "98821_qydpsf_00064"}
+{"category": "housenumber-building", "search": {"query": "Entrée 2 58 Avenue du Courant 40200 Mimizan"}, "expected": "40184_0570_00058"}
+{"category": "housenumber-building", "search": {"query": "7 Rue de la Reginie escalier 2 résidence les Pins 15250 Naucelles"}, "expected": "15140_0108_00007"}
+{"category": "housenumber-building", "search": {"query": "5 Chemin des Murailles bât 3 porte 4 16220 Orgedeuil"}, "expected": "16250_0120_00005"}
+{"category": "housenumber-building", "search": {"query": "5 Rue de l'Hôtel de Ville appt 12 59620 Aulnoye-Aymeries"}, "expected": "59033_0320_00005"}
+{"category": "housenumber-building", "search": {"query": "15 Rue Marc Chagall escalier 2 résidence les Pins 49770 Longuenée-en-Anjou"}, "expected": "49200_0092_00015"}
+{"category": "housenumber-building", "search": {"query": "9 Rue de Pernes bât 3 porte 4 62134 Boyaval"}, "expected": "62171_0090_00009"}
+{"category": "housenumber-building", "search": {"query": "7 Sente Buffet appt 12 78220 Viroflay"}, "expected": "78686_0150_00007"}
+{"category": "housenumber-building", "search": {"query": "8 Rue Gaston Clos escalier 2 résidence les Pins 66600 Salses-le-Château"}, "expected": "66190_0053_00008"}
+{"category": "housenumber-building", "search": {"query": "Escalier 4 porte 12 39 Domaine du Grand Baud 56130 Nivillac"}, "expected": "56147_3xcb63_00039"}
+{"category": "housenumber-building", "search": {"query": "Bât 4 Esc 2 Porte 7 28 Lotissement Bellefontaine 21490 Bellefond"}, "expected": "21059_a010_00028"}
+{"category": "housenumber-building", "search": {"query": "Bât. 3 résidence les Pins 11 Clos des Chênes 57420 Cuvry"}, "expected": "57162_b100_00011"}
+{"category": "housenumber-building", "search": {"query": "Appt n°3 villa Bellevue 6 Villa Hersent 75015 Paris"}, "expected": "75115_4628_00006"}
+{"category": "housenumber-building", "search": {"query": "Bloc 2 allée des Pins 49 Hameau de la Vallée 14510 Houlgate"}, "expected": "14338_tdgiur_00049"}
+{"category": "housenumber-building", "search": {"query": "Immeuble 5 4 Clos de la Chapelle 56520 Guidel"}, "expected": "56078_0044_00004"}
+{"category": "housenumber-building", "search": {"query": "Entrée 2 9 Clos des Coquelicots 78280 Guyancourt"}, "expected": "78297_0040_00009"}
+{"category": "housenumber-building", "search": {"query": "3e étage porte 12 16 Résidence le Colombier 63330 Pionsat"}, "expected": "63281_a002_00016"}
+{"category": "housenumber-building", "search": {"query": "Bât B appt 12 résidence du Parc 32 Residence de la Tuilerie 62790 Leforest"}, "expected": "62497_u5c8um_00032"}
+{"category": "housenumber-building", "search": {"query": "Appt 12B résidence Bellevue 4 Domaine de Celac 56230 Questembert"}, "expected": "56184_a020_00004"}
+{"category": "housenumber-building", "search": {"query": "Logement 6 cité des Fleurs 12 Lotissement le Moulin du Juge 31330 Merville"}, "expected": "31341_a015_00012"}
+{"category": "housenumber-building", "search": {"query": "Bâtiment 3 mail des Lilas 273 Hameau de Saint Roch 01270 Verjon"}, "expected": "01432_a135_00273"}
+{"category": "housenumber-building", "search": {"query": "SARL Dupont hall 3 16 Residence Parc Beausoleil 13240 Septèmes-les-Vallons"}, "expected": "13106_a503_00016"}
+{"category": "housenumber-building", "search": {"query": "Immeuble 16 Quartier du Vieux Fort 87290 Châteauponsac"}, "expected": "87041_b422_00016"}
+{"category": "housenumber-building", "search": {"query": "Escalier 4 porte 12 14 Clos Saint-Germain d’Auxerre 77176 Savigny-le-Temple"}, "expected": "77445_0452_00014"}
+{"category": "housenumber-building", "search": {"query": "Bât 4 Esc 2 Porte 7 108 Hameau la Verdinière 44810 Héric"}, "expected": "44073_85c7nz_00108"}
+{"category": "housenumber-building", "search": {"query": "Bât. 3 résidence les Pins 13 Lotissement les Amandiers 13940 Mollégès"}, "expected": "13064_a018_00013"}
+{"category": "housenumber-building", "search": {"query": "Appt n°3 villa Bellevue 25 Residence Georges Andre 27940 Courcelles-sur-Seine"}, "expected": "27180_a004_00025"}
+{"category": "housenumber-building", "search": {"query": "Bloc 2 allée des Pins 1 Lotissement des Pins 11800 Badens"}, "expected": "11023_a104_00001"}
+{"category": "housenumber-building", "search": {"query": "Immeuble 5 16 Quartier de la Galoperie 59186 Anor"}, "expected": "59012_0054_00016"}
+{"category": "housenumber-building", "search": {"query": "Entrée 2 2 Résidence Hent Prado 56330 Pluvigner"}, "expected": "56177_a060_00002"}
+{"category": "housenumber-building", "search": {"query": "3e étage porte 12 3 Résidence Joséphine Baker Route de Méricourt 62420 Billy-Montigny"}, "expected": "62133_y869tu_00003"}
+{"category": "housenumber-building", "search": {"query": "Bât B appt 12 résidence du Parc 5 Clos des Châtaigniers 59134 Herlies"}, "expected": "59303_0110_00005"}
+{"category": "housenumber-building", "search": {"query": "Appt 12B résidence Bellevue 140 Residence Clos des Tamaris 34340 Marseillan"}, "expected": "34150_a018_00140"}
+{"category": "housenumber-building", "search": {"query": "Logement 6 cité des Fleurs 31 Résidence des Pyrénées 31130 Balma"}, "expected": "31044_a050_00031"}
+{"category": "housenumber-building", "search": {"query": "Bâtiment 3 mail des Lilas 13 Lotissement des Portes Sévignés 85450 Champagné-les-Marais"}, "expected": "85049_a038_00013"}
+{"category": "housenumber-building", "search": {"query": "SARL Dupont hall 3 21 Lotissement le Moulin Neuf 33113 Saint-Symphorien"}, "expected": "33484_a025_00021"}
+{"category": "housenumber-building", "search": {"query": "Immeuble 9 Résidence Albert de Mun 56500 Locminé"}, "expected": "56117_a002_00009"}
+{"category": "housenumber-building", "search": {"query": "Escalier 4 porte 12 3 Porte de Valenciennes 59570 Bavay"}, "expected": "59053_0820_00003"}
+{"category": "housenumber-building", "search": {"query": "Bât 4 Esc 2 Porte 7 5 Porte de Saint-Florentin 89144 Ligny-le-Châtel"}, "expected": "89227_0330_00005"}
+{"category": "housenumber-building", "search": {"query": "Bât. 3 résidence les Pins 9 Porte d'Enrivière 09600 Laroque-d'Olmes"}, "expected": "09157_b058_00009"}
+{"category": "housenumber-building", "search": {"query": "Appt n°3 villa Bellevue 14 Porte Saint-Jacques 86100 Châtellerault"}, "expected": "86066_l6ejnb_00014"}
+{"category": "housenumber-building", "search": {"query": "Bloc 2 allée des Pins 20 Porte d’Uzan Nord 32340 Miradoux"}, "expected": "32253_er4lqp_00020"}
+{"category": "housenumber-building", "search": {"query": "Immeuble 5 9 Porte Saint Martin 11560 Fleury"}, "expected": "11145_l7qfyf_00009"}
