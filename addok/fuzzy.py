@@ -3,6 +3,7 @@ import string
 from addok.db import DB
 from addok.helpers import keys as dbkeys
 from addok.helpers import blue, white
+from addok.helpers.nearby import add_nearby
 from addok.helpers.search import preprocess_query
 from addok.helpers.text import Token
 from addok.pairs import pair_key
@@ -64,6 +65,27 @@ def fuzzy_collector(helper):
             try_fuzzy(helper, helper.meaningful)
         if helper.bucket_dry and not helper.has_cream() and helper.common:
             try_fuzzy(helper, helper.meaningful, include_common=False)
+
+
+def misspelled_among_commons_collector(helper):
+    """Only unknown and common words, as in "rue de tinseua": correct the unknown
+    ones before the common ones fill the bucket with unrelated documents."""
+    if not helper.fuzzy or not helper.not_found or not helper.common:
+        return
+    if len(helper.not_found) + len(helper.common) < len(helper.tokens):
+        return
+    found = len(helper.bucket)
+    # Shorter ones are more likely the beginning of a word.
+    words = [t for t in helper.not_found if len(t) >= config.MIN_EDGE_NGRAMS]
+    try_fuzzy(helper, words)
+    keys = [t.db_key for t in helper.common]
+    if helper.has_center:
+        add_nearby(helper, (keys + helper.filters, ()))
+    if len(helper.bucket) == found:
+        return
+    if len(helper.bucket) < helper.enough:
+        helper.add_to_bucket(keys)
+    return True
 
 
 def try_fuzzy(helper, tokens, include_common=True):

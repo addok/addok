@@ -322,6 +322,7 @@ RESULTS_COLLECTORS_PYPATHS = [
     "addok.helpers.collectors.only_commons",
     "addok.autocomplete.no_meaningful_but_common_try_autocomplete_collector",
     "addok.autocomplete.only_commons_try_autocomplete_collector",
+    "addok.fuzzy.misspelled_among_commons_collector",
     "addok.helpers.collectors.bucket_with_meaningful",
     "addok.helpers.collectors.reduce_with_other_commons",
     "addok.helpers.collectors.ensure_geohash_results_are_included_if_center_is_given",  # noqa
@@ -412,6 +413,9 @@ Each collector has its own heuristic, for example:
   that deals with case where we have only common tokens. If there is a location bias in
   the request, it also looks for the documents around the center, and no other
   collector runs when enough of them match the query
+- `addok.fuzzy.misspelled_among_commons_collector`: some tokens are not in the index
+  and all the others are common, like `rue de tinseua`. Let's try to correct the
+  unknown ones, before the common ones fill the bucket with unrelated documents
 - `addok.helpers.collectors.ensure_geohash_results_are_included_if_center_is_given`:
   there are more documents than addok can score, and a location bias in the request,
   so let's look for the ones around the center. Geohash sets are read from the

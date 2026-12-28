@@ -10,6 +10,7 @@ from addok.helpers import (
     check_geo_distance_scale,
     collectors,
     haversine_distance,
+    scripts,
 )
 
 
@@ -1274,3 +1275,95 @@ def test_two_unknown_words_should_not_stop_the_search(factory, config, autocompl
     near = factory(name="impasse de la marti", lat=north(4), lon=2)
     results = search("impass ede la marti", lat=40, lon=2, autocomplete=autocomplete)
     assert results[0].id == near["id"]
+
+
+@pytest.fixture
+def frequent_words(factory, config):
+    """More streets with "rue" and "de" than a search can score."""
+    config.COMMON_THRESHOLD = 10
+    config.BUCKET_MAX = 10
+    for i in range(15):
+        factory(name=f"rue de ville{i}", lat=43, lon=5, importance=1)
+
+
+def test_unknown_word_is_corrected_among_frequent_words(factory, frequent_words):
+    expected = factory(name="rue de tinseau")
+    results = search("rue de tinseua")
+    assert results[0].id == expected["id"]
+
+
+def test_first_letters_of_a_word_are_not_corrected(factory, config):
+    config.COMMON_THRESHOLD = 10
+    config.BUCKET_MAX = 10
+    for i in range(12):
+        factory(name="rue de sir john", city=f"Ville{i}")
+    factory(name="rue de siam", importance=1)
+    assert search("rue de si")[0].name == "rue de siam"
+
+
+def test_all_the_corrected_streets_are_not_lost(factory, frequent_words):
+    for i in range(12):
+        factory(name="rue de tinseau", city=f"Ville{i}")
+    results = search("rue de tinseua", limit=5)
+    assert len(results) == 5
+    assert {r.name for r in results} == {"rue de tinseau"}
+
+
+def test_street_near_the_center_is_found_along_with_corrected_ones(
+    factory, frequent_words
+):
+    for i in range(12):
+        factory(name="rue de menhir", city=f"Ville{i}", lat=43, lon=5)
+    near = factory(name="rue de manoir", lat=north(2), lon=2)
+    # One letter away from "menhir", two from "manoir".
+    results = search("rue de manhir", lat=40, lon=2, limit=5)
+    assert results[0].id == near["id"]
+
+
+@pytest.mark.parametrize("autocomplete", [True, False])
+def test_misspelled_street_is_found_with_a_wrong_article(
+    factory, config, frequent_words, autocomplete
+):
+    for i in range(10):
+        factory(name=f"route de bourg{i}")
+    for i in range(15):
+        factory(name=f"chemin du bois{i}")
+    factory(name="route du pupion", postcode="79100")
+    expected = factory(name="route de puyraveau", postcode="79100")
+    results = search(
+        "route du pyuraveau", postcode="79100", autocomplete=autocomplete
+    )
+    assert results[0].id == expected["id"]
+
+
+def test_unknown_word_does_not_matter_when_another_is_not_frequent(
+    factory, frequent_words
+):
+    expected = factory(name="rue de tinseau", city="Peltre")
+    results = search("rue de brizjzzj peltre")
+    assert results[0].id == expected["id"]
+
+
+def test_street_near_the_center_is_found_with_an_unknown_word(
+    factory, config, monkeypatch
+):
+    config.COMMON_THRESHOLD = 2
+    near = factory(name="rue des routes", lat=north(2), lon=2)
+    for city in ("Lille", "Caen", "Brest"):
+        far = factory(name="rue des routes", city=city, lat=43, lon=5)
+    # As when only some of the documents are read: see zinter.lua.
+    ids = [f"d|{far['_id']}".encode()]
+    monkeypatch.setattr(scripts, "zinter", lambda keys, args: ids)
+    results = search(
+        "rue des routes brizjzzj", lat=40, lon=2, limit=1, autocomplete=False
+    )
+    assert results[0].id == near["id"]
+
+
+def test_corrected_word_does_not_hide_the_street(factory, config):
+    config.COMMON_THRESHOLD = 2
+    for city in ("Lille", "Caen", "Brest"):
+        factory(name="rue des frances", city=city)
+    factory(name="ancien passage du menhir et de la rue haute des longues frances")
+    results = search("rue des frances menhri", limit=1)
+    assert [r.name for r in results] == ["rue des frances"]
