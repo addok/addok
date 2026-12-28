@@ -38,6 +38,7 @@
 - Every process returns the same results when a search falls back on groups of related words of the query.
 - A filtered search whose meaningful words find nothing tries its common words within the filters before the filters alone.
 - A latitude or longitude of 0 is taken into account.
+- `/health` answers 503, with the reason, when searches cannot work: Redis is unavailable or still loading its data, the index is empty, or the document store is unavailable or does not have the documents of the index. It answered 500 or 200.
 - `/search` and `/reverse` answer 400 to a `limit` outside 1..100.
 - `/search` and `/reverse` answer 400, instead of failing, to a latitude of 90 and to `nan` coordinates.
 - A document refused at import (no name, empty coordinates) no longer stays partly indexed, which made `/reverse` fail around it. If a valid version was already indexed, it is kept.

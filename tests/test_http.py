@@ -1,5 +1,7 @@
 import pytest
 
+from addok.db import DB
+from addok.ds import DS
 from addok.http import View
 
 
@@ -372,11 +374,58 @@ def test_reverse_should_refuse_a_distance_out_of_range(client, max_distance):
     }
 
 
-def test_health_should_return_ok(client):
+def test_health_should_return_ok(client, factory):
+    factory(name="rue des avions", type="street")
     resp = client.get("/health")
     assert resp.status_code == 200
-    assert "status" in resp.json
     assert resp.json["status"] == "HEALTHY"
+
+
+@pytest.mark.parametrize("command", ["info", "scan_iter"])
+def test_health_should_fail_when_redis_is_unavailable(client, monkeypatch, command):
+    def fail(*args, **kwargs):
+        raise DB.Error
+
+    monkeypatch.setattr(DB.instance, command, fail)
+    resp = client.get("/health")
+    assert resp.status_code == 503
+    assert resp.json["description"] == "Redis is unavailable"
+
+
+def test_health_should_fail_while_redis_is_loading(client, monkeypatch):
+    monkeypatch.setattr(DB.instance, "info", lambda: {"loading": 1})
+    resp = client.get("/health")
+    assert resp.status_code == 503
+    assert resp.json["description"] == "Redis is loading its data"
+
+
+def test_health_should_fail_when_the_index_is_empty(client):
+    resp = client.get("/health")
+    assert resp.status_code == 503
+    assert resp.json["description"] == "The index is empty"
+
+
+def test_health_should_fail_when_document_store_is_unavailable(
+    client, factory, monkeypatch
+):
+    def fetch(*keys):
+        raise OSError
+
+    factory(name="rue des avions", type="street")
+    monkeypatch.setattr(DS.instance, "fetch", fetch)
+    resp = client.get("/health")
+    assert resp.status_code == 503
+    assert resp.json["description"] == "The document store is unavailable"
+
+
+def test_health_should_fail_when_the_documents_are_elsewhere(client, factory):
+    factory(name="rue des avions", type="street")
+    DS.flushdb()
+    resp = client.get("/health")
+    assert resp.status_code == 503
+    assert resp.json["description"] == (
+        "The document store does not have the documents of the index"
+    )
 
 
 def test_multi_value_filters_can_be_disabled(config, client, factory):
