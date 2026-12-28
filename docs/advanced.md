@@ -409,9 +409,7 @@ Each collector has its own heuristic, for example:
   is active.
 - `addok.helpers.collectors.no_available_tokens_abort`: no usable token
 - `addok.helpers.collectors.only_commons`: this is one of the main collectors,
-  that deals with case where we have only common tokens. It intelligently chooses
-  between Redis intersection and manual scan based on token frequency and filter
-  size, using the most selective option available. If there is a location bias in
+  that deals with case where we have only common tokens. If there is a location bias in
   the request, it also looks for the documents around the center, and no other
   collector runs when enough of them match the query
 - `addok.helpers.collectors.ensure_geohash_results_are_included_if_center_is_given`:

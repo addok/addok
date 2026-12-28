@@ -44,11 +44,9 @@ This is where Addok tries to find potential matching documents. The goal is to c
 
 **Optimization strategies:**
 - For **common tokens** (e.g., "rue", "de") with millions of occurrences, Redis intersection can be slow
-- When all tokens are common AND no filter/geohash is present, Addok may use a "manual scan" strategy
-- When **filters** are present, Addok intelligently compares filter size vs token frequency:
-  - If filter is smaller → use Redis intersection (faster)
-  - If both are huge → use manual scan
-- The `INTERSECT_LIMIT` configuration controls when to switch strategies (default: 100,000)
+- When all the tokens are above `INTERSECT_LIMIT` (default: 100,000), Addok only reads the most important documents of the rarest token, and the names that are long enough to hold all the tokens. It uses the intersection when this does not find enough documents
+- As soon as one token is below this limit, or one **filter** is smaller than all the tokens → use Redis intersection
+- A **filter** above this limit is never searched alone, when no document has the other tokens
 
 **Collectors chain:**
 The collection process is controlled by a chain of "collectors" (see `RESULTS_COLLECTORS_PYPATHS` in config). Each collector applies its own heuristic based on:

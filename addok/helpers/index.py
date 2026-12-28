@@ -37,6 +37,18 @@ def extract_tokens(tokens, string, boost):
             tokens[token] = boost
 
 
+def name_scores(words, longest):
+    """Lowest score of a word in a name of `words` - 1 words, then of one more word each
+    time, up to `longest` (see extract_tokens): 4, 2 and 1.33 for 2 and 3, with a boost
+    of 4. Used by zinter.lua."""
+    name = next(f for f in config.FIELDS if f["key"] == config.NAME_FIELD)
+    boost = name.get("boost", config.DEFAULT_BOOST)
+    if words < 2 or callable(boost):  # Not the same for all the documents.
+        return []
+    counts = range(words - 1, max(words, longest) + 1)
+    return [config.DEFAULT_BOOST / count * boost for count in counts]
+
+
 def index_tokens(pipe, tokens, key, **kwargs):
     for token, boost in tokens.items():
         pipe.zadd(keys.token_key(token), mapping={key: boost})

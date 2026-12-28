@@ -346,11 +346,11 @@ order.
     GEO_DISTANCE_SCALE = 5000
 
 #### INTERSECT_LIMIT (int)
-Above this threshold, we avoid intersecting sets directly in Redis and use a manual
-scan instead. When filters are present, the system will compare the size of the
-smallest filter with the token frequency to choose the most efficient strategy:
-if a filter is smaller than the token, Redis intersection will be used regardless
-of this limit.
+Redis is slow to intersect large sets only. When all the words are in at least this
+number of documents ("rue de la"), and no filter is smaller, addok only reads the most
+important documents of the rarest word, and the names that are long enough to hold all
+the words. It intersects the sets when this does not find enough documents, or when a
+word is below this threshold. A filter above it is never searched alone.
 
     INTERSECT_LIMIT = 100000
 
