@@ -33,6 +33,12 @@ what is specific to France, or to the French language, is in plugins.
 To use it with the Base Adresse Nationale, the reference database of the addresses in France,
 follow [its guide](france.md).
 
+## Getting help
+
+- **Ask a question** on the [forum](https://forum.geocommuns.fr/c/adresses/addok-le-geocodeur/17), in
+  French or in English.
+- **Report a problem** in the [issues](https://github.com/addok/addok/issues) on GitHub.
+
 ## Show me the code
 
 The code is published via [GitHub](https://github.com/addok/addok/).
