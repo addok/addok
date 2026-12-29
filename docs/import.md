@@ -23,10 +23,70 @@ the first value will be considered as the active one (for example to display the
 the optional other ones are considered as aliases.
 They will be indexed and searchable though.
 
+The `FIELDS` are the fields that Addok will indexe, and that will be searchable. A document
+can contain many other fields, which will be returned in the final response.
+
+Addok wants at least a `name` field, which can either be named `name`, or have
+another name and have the `type="name"` attribute, or be declared through the
+`NAME_FIELD` configuration key.
+
+If you want to control the internal document ids (usefull for reindexing, for example),
+you need to either declare an `ID_FIELD`, or to have a field `_id` in the document,
+or a field with the `type="id"` attribute.
+
+See [configuration](config.md#fields-list-of-dicts) for more about this setting.
+
+Also, see `BATCH_FILE_LOADER_PYPATH` to load other formats of files.
+
 #### Example
 
-    {"id": "091220245G","type": "street","name": "Chemin du Capitany","postcode": "09000","lat": "42.985755","lon": "1.620815","city": "Foix","departement": "Ariège", "region": "Midi-Pyrénées","importance": 0.4330 ,"housenumbers":{"13": {"lat": 42.984811,"lon": 1.620876},"15": {"lat": 42.984753,"lon": 1.620853},"39": {"lat": 42.983546,"lon": 1.621076},"8": {"lat": 42.985458,"lon": 1.621405},"23": {"lat": 42.984555,"lon": 1.620902},"29": {"lat": 42.984316,"lon": 1.620935},"37": {"lat": 42.983634,"lon": 1.621068},"19": {"lat": 42.984621,"lon": 1.620882},"33": {"lat": 42.983977,"lon": 1.621015},"6": {"lat": 42.985452,"lon": 1.621171},"25": {"lat": 42.984532,"lon": 1.620908},"21": {"lat": 42.984577,"lon": 1.620895},"1": {"lat": 42.986563,"lon": 1.620000},"11bis": {"lat": 42.985138,"lon": 1.621094},"17": {"lat": 42.984682,"lon": 1.620868},"3": {"lat": 42.986394,"lon": 1.620150}}}
-    {"id": "091220259X","type": "street","name": "Avenue du Cardié","postcode": "09000","lat": "42.964308","lon": "1.595493","city": "Foix","departement": "Ariège", "region": "Midi-Pyrénées","importance": 0.4447 ,"housenumbers":{"13": {"lat": 42.964574,"lon": 1.595418},"19": {"lat": 42.964575,"lon": 1.595455},"15": {"lat": 42.964575,"lon": 1.595431},"6": {"lat": 42.964263,"lon": 1.595222},"1bis": {"lat": 42.964322,"lon": 1.596193},"17": {"lat": 42.964575,"lon": 1.595443},"23": {"lat": 42.964298,"lon": 1.594952},"27": {"lat": 42.964245,"lon": 1.594844},"1": {"lat": 42.964357,"lon": 1.596028},"2bis": {"lat": 42.964245,"lon": 1.596177},"4": {"lat": 42.964279,"lon": 1.595486},"2": {"lat": 42.964291,"lon": 1.595999},"8": {"lat": 42.964250,"lon": 1.595043},"5": {"lat": 42.964572,"lon": 1.595620},"33": {"lat": 42.963863,"lon": 1.594884},"9": {"lat": 42.964574,"lon": 1.595389},"31": {"lat": 42.964156,"lon": 1.594847},"21": {"lat": 42.964314,"lon": 1.595171},"11": {"lat": 42.964574,"lon": 1.595406},"7": {"lat": 42.964342,"lon": 1.595551},"35": {"lat": 42.963611,"lon": 1.594916},"3": {"lat": 42.964366,"lon": 1.595803},"25": {"lat": 42.964272,"lon": 1.594840}}}
+One line, reformated, looks like this:
+
+```json
+{
+    "id": "22003_0120",
+    "name": "Rue des Lilas",
+    "postcode": "22100",
+    "citycode": [
+        "22003"
+    ],
+    "oldcitycode": null,
+    "lon": -2.126067,
+    "lat": 48.457051,
+    "x": 321263.77,
+    "y": 6829717.72,
+    "city": [
+        "Aucaleuc"
+    ],
+    "oldcity": null,
+    "context": "22, Côtes-d'Armor, Bretagne",
+    "type": "street",
+    "importance": 0.3562,
+    "housenumbers": {
+        "1": {
+            "id": "22003_0120_00001",
+            "x": 321239.59,
+            "y": 6829718.52,
+            "lon": -2.126394,
+            "lat": 48.457044
+        },
+        "2": {
+            "id": "22003_0120_00002",
+            "x": 321242.31,
+            "y": 6829714.77,
+            "lon": -2.126354,
+            "lat": 48.457012
+        },
+        "4": {
+            "id": "22003_0120_00004",
+            "x": 321309.47,
+            "y": 6829719.77,
+            "lon": -2.125452,
+            "lat": 48.457096
+        }
+    }
+}
+```
 
 #### Update and delete
 

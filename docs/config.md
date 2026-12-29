@@ -167,7 +167,8 @@ FIELDS = [
     {'key': 'postcode',
      'boost': lambda doc: 1.2 if doc.get('type') == 'municipality' else 1},
     {'key': 'city'},
-    {'key': 'housenumbers'}
+    {'key': 'housenumbers'},
+    {'key': 'context'}
 ]
 ```
 
