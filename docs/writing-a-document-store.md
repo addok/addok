@@ -1,27 +1,61 @@
 # Writing a document store
 
-Document stores are particular plugins, as they must follow a strict API.
-Check out existing stores (especially
-[SQLite](https://github.com/addok/addok-sqlite-store)) for inspiration.
+By default, addok stores the documents in Redis, next to the index. A document store puts them
+somewhere else, usually to use less memory. It is a class with four methods.
 
-It has to be a class with 4 methods:
+This one, for example, writes each document in a file. It is a whole store, but only to show how one
+works:
 
-## fetch(self, *keys)
+```python
+from pathlib import Path
 
-Must yield the key and the document for each key passed as parameter.
 
-## upsert(self, *docs)
+class FileStore:
 
-Must insert or update the documents passed as parameters.
+    def __init__(self):
+        self.folder = Path('/tmp/addok-documents')
+        self.folder.mkdir(exist_ok=True)
 
-## remove(self, *keys)
+    def fetch(self, *keys):
+        for key in keys:
+            path = self.folder / key.decode()
+            if path.exists():
+                yield key, path.read_bytes()
 
-Must remove the documents of the keys passed as parameters.
+    def upsert(self, *docs):
+        for key, document in docs:
+            (self.folder / key).write_bytes(document)
 
-## flushdb(self)
+    def remove(self, *keys):
+        for key in keys:
+            (self.folder / key).unlink(missing_ok=True)
 
-Must remove all documents from the database.
-Only used by the `reset` command.
+    def flushdb(self):
+        for path in self.folder.iterdir():
+            path.unlink()
 
-Once your store plugin is compliant, do not forget to update the
-[DOCUMENT_STORE_PYPATH](config.md) setting to test it.
+
+DOCUMENT_STORE_PYPATH = FileStore
+```
+
+You can try it in your [configuration file](config.md#registering-your-custom-config-file). In a
+[plugin](writing-a-plugin.md), give its path instead: `'my_plugin.FileStore'`.
+
+## The methods
+
+- **fetch(\*keys)** yields each key with its document. It skips the documents that it does not have.
+- **upsert(\*docs)** adds documents, or replaces them. It receives pairs: a key and a document.
+- **remove(\*keys)** removes documents. Some of them may not exist.
+- **flushdb()** removes everything. Only `addok reset` calls it.
+
+## Good to know
+
+- **The documents are bytes**: addok has already serialized them, with
+  [DOCUMENT_SERIALIZER_PYPATH](config.md#document_serializer_pypath-python-path). Give them back as they
+  are.
+- **The keys are bytes in `fetch`**, as they come from Redis, but text in `upsert` and `remove`.
+- **A search fetches many documents at once**, often about a hundred: read them in one request, if your
+  database can do it.
+- **An import uses several processes**: they write in the store at the same time.
+
+[addok-sqlite-store](https://github.com/addok/addok-sqlite-store) is a complete example.
