@@ -124,8 +124,10 @@ from the `RESULTS_COLLECTORS` will:
 - add the results in the bucket
 - let the next collector act
 
-Each collector has its own heuristic, for example:
+Each collector has its own heuristic. Here they are, in the order they run:
 
+- `addok.helpers.collectors.housenumber_type_but_no_housenumber_abort`: only housenumbers are
+  wanted (`type=housenumber`), and there is none in the search, so nothing can match
 - `addok.autocomplete.only_commons_but_geohash_try_autocomplete_collector`: there
   are only common tokens (so high cost of intersect), but there is a location bias
   in the request, so let's complete the last token with the documents around the
@@ -138,9 +140,19 @@ Each collector has its own heuristic, for example:
   that deals with case where we have only common tokens. If there is a location bias in
   the request, it also looks for the documents around the center, and no other
   collector runs when enough of them match the query
+- `addok.autocomplete.no_meaningful_but_common_try_autocomplete_collector`: there is no
+  meaningful token, so let's complete the last token, even when autocomplete is off
+- `addok.autocomplete.only_commons_try_autocomplete_collector`: there are only common tokens,
+  so let's also complete the last one with tokens that are not common. No other collector runs
+  when the bucket has results
 - `addok.fuzzy.misspelled_among_commons_collector`: some tokens are not in the index
   and all the others are common, like `rue de tinseua`. Let's try to correct the
   unknown ones, before the common ones fill the bucket with unrelated documents
+- `addok.helpers.collectors.bucket_with_meaningful`: the main one, that looks for the documents
+  that have all the meaningful tokens. If there is only one, and no filter, it adds the rarest
+  of the common tokens
+- `addok.helpers.collectors.reduce_with_other_commons`: the bucket overflows, so let's also ask
+  for the common tokens, one more at a time, from the rarest
 - `addok.helpers.collectors.ensure_geohash_results_are_included_if_center_is_given`:
   there are more documents than addok can score, and a location bias in the request,
   so let's look for the ones around the center. Geohash sets are read from the
@@ -157,7 +169,6 @@ Each collector has its own heuristic, for example:
 - `addok.helpers.collectors.extend_results_reducing_tokens`: that one is a bit
   of a broom wagon: we have few results and no cream until then, let's try with fewer
   tokens
-- …
 
 ### Words in many documents
 
