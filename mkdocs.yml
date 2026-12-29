@@ -13,6 +13,7 @@ nav:
     - Tuning Redis: redis.md
     - Plugins: plugins.md
     - Shell: shell.md
+    - Benchmarks: benchmarks.md
     - Upgrading to 1.4: upgrading-1.4.md
     - Changelog: changelog.md
   - How it works:
