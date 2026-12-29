@@ -1,15 +1,19 @@
 # Installing Addok
 
-## Dependencies
+## Requirements
 
-- Redis >= 7.2
-- python >= 3.10 <= 3.15
+- **Python** 3.10 to 3.15, to run addok.
+- **Redis** 7.2 or later, where addok stores its index and, by default, your documents.
 
 ## Install using a virtualenv
 
-1. Install dependencies:
+These commands are **an example, for Ubuntu 26.04**. They may not work as they are on another
+system (Debian, Arch, macOS, Windows…), or on an older Ubuntu: 24.04, for instance, comes with
+Redis 7.0.
 
-        sudo apt-get install redis-server python3 python3-dev python3-pip python3-venv
+1. Install Python, Redis, and the compiler that one of the dependencies of addok needs:
+
+        sudo apt-get install redis-server python3 python3-dev python3-pip python3-venv g++
 
 1. Create a virtual environment:
 
@@ -19,7 +23,7 @@
 
         source addok/bin/activate
 
-1. install python packages:
+1. Install addok:
 
         pip install addok
 
