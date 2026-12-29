@@ -59,56 +59,36 @@ For advanced configuration (custom separators, Python API usage, etc.), see [FIL
 
 The response is a [GeoJSON](https://geojson.org) feature collection. It has `attribution`
 and `licence` when they are set in the [configuration](config.md).
-Here is an example:
+Here is an example, with the two streets of the [installation](install.md#check-that-it-works):
 
 ```
 {
-    "attribution": "My data",
-    "licence": "My licence",
-    "query": "8 bd du port",
     "type": "FeatureCollection",
     "features": [
         {
-            "properties":
-            {
-                "context": "80, Somme, Picardie",
-                "housenumber": "8",
-                "label": "8 Boulevard du Port 80000 Amiens",
-                "postcode": "80000",
-                "id": "800216590L",
-                "score": 0.3351181818181818,
-                "name": "8 Boulevard du Port",
-                "city": "Amiens",
-                "type": "housenumber"
-            },
-            "geometry":
-            {
+            "type": "Feature",
+            "geometry": {
                 "type": "Point",
-                "coordinates": [2.29009, 49.897446]
+                "coordinates": [-2.126278, 48.456952]
             },
-            "type": "Feature"
-        },
-        {
-            "properties":
-            {
-                "context": "34, H\u00e9rault, Languedoc-Roussillon",
-                "housenumber": "8",
-                "label": "8 Boulevard du Port 34140 M\u00e8ze",
-                "postcode": "34140",
-                "id": "341570770U",
-                "score": 0.3287575757575757,
-                "name": "8 Boulevard du Port",
-                "city": "M\u00e8ze",
-                "type": "housenumber"
-            },
-            "geometry":
-            {
-                "type": "Point",
-                "coordinates": [3.605875, 43.425232]
-            },
-            "type": "Feature"
+            "properties": {
+                "label": "2 Rue des Lilas 22100 Aucaleuc",
+                "score": 0.8490909090909091,
+                "housenumber": "2",
+                "id": "22003_0120",
+                "type": "housenumber",
+                "name": "2 Rue des Lilas",
+                "postcode": "22100",
+                "city": "Aucaleuc",
+                "importance": 0.34,
+                "street": "Rue des Lilas"
+            }
         }
-    ]
+    ],
+    "attribution": "My data",
+    "licence": "My licence",
+    "query": "2 rue des lilas",
+    "limit": 5
 }
 ```
 
