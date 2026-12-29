@@ -4,10 +4,7 @@
 
 For instance: /?type=street&type=housenumber
 
-Addok relies on Redis intersect which only join terms with "AND" and
-doesn't know about "OR".
-
-It would be too costly to make multiple passes for each OR term.
+Yes, the results match one of the values: see the [API](api.md#multi-value-filters).
 
 
 ## Is the position relevant within the input?
@@ -34,7 +31,7 @@ the reality.
 Score is:
 
 - string distance on a 0-1 range scale
-- document importance on a 0-0.1 range scale
+- document importance on a 0-0.1 range scale (0-0.03 if a center has been given)
 - optionally geographical distance on a 0-0.1 range scale
   (if a center has been given)
 

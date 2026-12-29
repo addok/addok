@@ -374,27 +374,24 @@ Then Addok will ask Redis an intersect between those two sorted sets: `w|lila` a
 At this stage, the bucket contains one result (we know it's the "good" result,
 but Addok does not).
 
-One result is not enough for Addok to have confidence it has searched
-enough, so it will now try again with fewer tokens, so in this case, with only
-one token, the less frequent between `w|lila` and `w|aukaleuk`.
+As there are few results, Addok computes their score (see "Scoring results") to extract
+the "cream" from the bucket. The search is compared to the name of the document followed by
+its postcode and its city: "Rue des Lilas 22100 Aucaleuc" is not close enough to "rue des
+lilas Aucaleuc" for Addok to stop here. So it goes on: it looks for tokens that start with
+the last one if autocomplete is active, then for typos, and so on. In the end, it returns
+the only result it has.
 
-It certainly will start by `aukaleuk`, because there is certainly fewer document
-related to `Aucaleuc` city than documents related to `Lilas` in the whole country.
-
-Those results will be added to the bucket. If the bucket contains less than
-`config.BUCKET_MIN`, Addok will issue a new request with the other token.
-
-Addok will again try to extract the "cream" from the bucket, and given it has
-one good result (see "Scoring results"), and it has a bucket with enough results,
-it will return the better scored results and stop here.
+If someone searches "rue des lilas 22100 Aucaleuc", the same result is "cream": without
+autocomplete, Addok returns it and stops here.
 
 This is a very simple version of the bucket heuristic. Basically, each collector
 from the `RESULTS_COLLECTORS` will:
 - try to determine weither it whould act or not according to the bucket state:
     - is it empty ?
-    - does it have few results (less than `config.BUCKET_MIN`) ?
-    - does it overflow (more results than `config.BUCKET_MAX`) ?
-    - does it have cream (results with score > `config.MATCH_THRESHOLD`)
+    - does it have few results (less than the `limit` of the request) ?
+    - does it overflow (`config.BUCKET_MAX` results) ?
+    - does it have cream (at most `config.BUCKET_MIN` results, and one of them with a
+      string score of at least `config.MATCH_THRESHOLD`) ?
 - compute a set of keys to do an intersect in Redis
 - add the results in the bucket
 - let the next collector act
@@ -403,11 +400,11 @@ Each collector has its own heuristic, for example:
 
 - `addok.autocomplete.only_commons_but_geohash_try_autocomplete_collector`: there
   are only common tokens (so high cost of intersect), but there is a location bias
-  in the request, so let's intersect those common tokens PLUS the geohash sets
-  around the center
+  in the request, so let's complete the last token with the documents around the
+  center
 - `addok.helpers.collectors.no_tokens_but_housenumbers_and_geohash` : very specific
-  case for searches starting with a housenumber, like `8 rue des` when autocomplete
-  is active.
+  case for searches with only a housenumber, like `8`, and a location bias. Without
+  autocomplete, the text score of those documents is too low for them to be returned
 - `addok.helpers.collectors.no_available_tokens_abort`: no usable token
 - `addok.helpers.collectors.only_commons`: this is one of the main collectors,
   that deals with case where we have only common tokens. If there is a location bias in
@@ -425,12 +422,13 @@ Each collector has its own heuristic, for example:
 - `addok.autocomplete.autocomplete_meaningful_collector`: complete the last token,
   also around the center if there is a location bias in the request
 - `addok.fuzzy.fuzzy_collector`: we'll try to extend tokens with fuzzy matching
-  to find more results in case the bucket is empty
+  to find more results in case the bucket has few results, and no cream
 - `addok.helpers.collectors.extend_results_extrapoling_relations`: that one tries
   to be smart finding the tokens that are more often seen together, so to do
   intersect with more chance of finding something
 - `addok.helpers.collectors.extend_results_reducing_tokens`: that one is a bit
-  of a broom wagon: we have found nothing until then, let's try with fewer tokens
+  of a broom wagon: we have few results and no cream until then, let's try with fewer
+  tokens
 - …
 
 Example of a custom collector:
@@ -442,7 +440,7 @@ from addok.helpers import keys
 def target_city(helper):
     # Dumb way of targeting only cities when the search string is very small.
     if len(helper.query) <= 4 and not helper.autocomplete:
-        helper.filters.append(keys.filter_key("municipality"))
+        helper.filters.append(keys.filter_key("type", "municipality"))
 
 
 RESULTS_COLLECTORS_PYPATHS = [
