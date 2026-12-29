@@ -4,6 +4,7 @@ nav:
   - Getting started:
     - Installation: install.md
     - Tutorial: tutorial.md
+    - French addresses (BAN): france.md
   - Using addok:
     - HTTP API: api.md
     - Examples: examples.md
