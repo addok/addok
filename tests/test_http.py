@@ -21,8 +21,35 @@ def test_search_should_return_geojson(client, factory):
     assert feature["properties"]["id"]
     assert feature["properties"]["type"]
     assert feature["properties"]["score"]
-    assert "attribution" in resp.json
-    assert "licence" in resp.json
+
+
+ANSWERS = pytest.mark.parametrize(
+    "path, params",
+    [("/search/", {"q": "avions"}), ("/reverse/", {"lat": "44", "lon": "4"})],
+)
+
+
+@ANSWERS
+def test_answers_only_have_what_is_set(client, factory, path, params):
+    factory(name="rue des avions", lat=44, lon=4)
+    resp = client.get(path, query_string=params)
+    assert resp.json["features"]
+    assert not {"version", "attribution", "licence"} & set(resp.json)
+
+
+@ANSWERS
+@pytest.mark.parametrize("value", ["My data", {"streets": "One", "places": "Two"}])
+def test_answers_have_attribution_and_licence(
+    client, factory, config, path, params, value
+):
+    factory(name="rue des avions", lat=44, lon=4)
+    config.ATTRIBUTION = value
+    resp = client.get(path, query_string=params)
+    assert resp.json["attribution"] == value
+    assert "licence" not in resp.json
+    config.LICENCE = value
+    resp = client.get(path, query_string=params)
+    assert resp.json["licence"] == value
 
 
 def test_search_should_have_cors_headers(client, factory):
@@ -97,8 +124,6 @@ def test_reverse_should_return_geojson(client, factory):
     assert feature["properties"]["id"]
     assert feature["properties"]["type"]
     assert feature["properties"]["score"]
-    assert "attribution" in resp.json
-    assert "licence" in resp.json
 
 
 def test_reverse_should_also_accept_lng(client, factory):

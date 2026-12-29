@@ -56,6 +56,17 @@ def test_config_load_exit_if_local_file_is_invalid(capsys, monkeypatch):
     assert "Unable to import" in out
 
 
+def test_attribution_and_licence_can_be_set_by_env_vars(monkeypatch):
+    from addok.config import Config
+
+    monkeypatch.setenv("ADDOK_ATTRIBUTION", "My data")
+    monkeypatch.setenv("ADDOK_LICENCE", "My licence")
+    config = Config()
+    config.load()
+    assert config.ATTRIBUTION == "My data"
+    assert config.LICENCE == "My licence"
+
+
 def test_config_on_load_consume_env_vars(monkeypatch):
     from addok.config import Config
 
