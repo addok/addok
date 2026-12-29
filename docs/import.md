@@ -118,25 +118,6 @@ Then you need to index ngrams:
     addok ngrams
 
 
-### Example with BANO
-
-1. Download [BANO data](http://bano.openstreetmap.fr/data/full.sjson.gz) and
-   uncompress it
-
-2. Run batch command:
-
-        addok batch path/to/full.sjson
-
-3. Index edge ngrams:
-
-        addok ngrams
-
-If you only want a subset of the data (the whole BANO dataset requires 20GB of RAM),
-you can extract it from full file with a command like:
-
-    sed -n 's/"Île-de-France"/&/p' path/to/full.sjson > idf.sjson
-
-
 ## Import from PostgreSQL
 
 
@@ -147,11 +128,11 @@ See [addok-psql](https://github.com/addok/addok-psql) plugin.
 
 `import` command can read from stdin, for example:
 
-    $ addok batch < ~/Data/geo/ban/communes-context.json
+    $ addok batch < path/to/file.sjson
 
 Or:
 
-    $ less ~/Data/geo/ban/communes-context.json | addok batch
+    $ less path/to/file.sjson | addok batch
 
 ## More options
 

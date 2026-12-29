@@ -1,11 +1,10 @@
 # Configuring Addok
 
-By default, Addok is configured for a French database of addresses from France
-*(It may be because it has been initially coded in Paris… ;) )*
+Addok works without any configuration, but certainly you want to define **which fields are
+indexed**, **which filters are available**, or the **attribution** and the **licence** of your
+data, for example.
 
-But certainly your needs are different, and even if you deal with French addresses
-you may want to define **which fields are indexed** or **which filters are
-available** for example.
+For addresses in France, there is [a configuration ready to use](france.md).
 
 *See also [Redis Tuning](redis.md).*
 
@@ -175,7 +174,7 @@ FIELDS = [
 ]
 ```
 
-You can access any fields from your original data source here. For example, `doc.get('type')` refers to the `type` property defined in the BAN json file.
+You can access any fields from your original data source here. For example, `doc.get('type')` refers to the `type` property of the imported document.
 
 Warning: Indexes are computed during the import. If you already imported data, you need to reset and reimport it after you modified this configuration file.
 
@@ -435,9 +434,8 @@ Example: `?type=v1 v2 v3...v15` only considers the first 10 unique values.
 
 #### PROCESSORS_PYPATHS (iterable of Python paths)
 Define the various functions to preprocess the text, before indexing and
-searching. It's an `iterable` of Python paths. Some functions are built in
-(mainly for French at this time, but you can point to any Python function that
-is on the pythonpath).
+searching. It's an `iterable` of Python paths. Some functions are built in,
+but you can point to any Python function that is on the pythonpath.
 
     PROCESSORS_PYPATHS = [
         'addok.helpers.text.tokenize',
