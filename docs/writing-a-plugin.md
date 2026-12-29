@@ -1,138 +1,143 @@
 # Writing a plugin
 
-As usual, the best way to learn is to look at the code: look at the
-[other plugins](plugins.md) for inspiration.
+A plugin is a Python package that addok loads by itself once it is installed. It can bring
+[steps](adding-a-step.md), settings, commands or endpoints of the API.
 
-## Anatomy of a plugin
+## A whole plugin
 
-An Addok plugin is simply a Python module:
-
-- it must be installed in the PYTHONPATH for addok to be able to import it
-- it should have the `addok.ext` entry point if it uses the hooks below
-
-## addok.ext entry point
-
-Note: this is only needed if you want to use hooks within your plugin.
-For example, if the plugin only deals with configuration
-(adding a PROCESSOR, changing the document store, etc), there is no need
-for that.
-
-Add this to your `pyproject.toml`:
-
-```toml
-[project.entry-points."addok.ext"]
-mysuperplugin = "relative.path.to.plugin"
-```
-
-Say for example that the plugin structure is:
+This one completes the German abbreviation of "straße", so that `Hauptstr.` finds `Hauptstraße`. It
+is made of two files:
 
 ```
-mysuperplugin/
+addok-german/
     pyproject.toml
-    README.md
-    mysuperplugin/
+    addok_german/
         __init__.py
-        utils.py
-        hooks.py
 ```
 
-If you put the hooks in `hooks.py`, then your entrypoint should be:
+`pyproject.toml` declares the plugin to addok, with the `addok.ext` entry point:
 
 ```toml
+[project]
+name = "addok-german"
+version = "1.0.0"
+dependencies = ["addok"]
+
 [project.entry-points."addok.ext"]
-mysuperplugin = "mysuperplugin.hooks"
+german = "addok_german"
 ```
 
-## Plugin hooks
+`addok_german/__init__.py` has the step, and adds it to the configuration:
 
-If you have added an entry point to your plugin, addok will look for some hooks
-and call them if you have defined them.
+```python
+from addok.helpers import yielder
 
-Important: those hooks must be in the module defined in the entrypoint.
 
+@yielder
+def complete_street(token):
+    if token.endswith('str'):
+        return token.update(token + 'asse')
+    return token
+
+
+def preconfigure(config):
+    config.PROCESSORS_PYPATHS.insert(2, complete_street)
+```
+
+Install it in the environment of addok:
+
+    pip install -e addok-german
+
+At the next start, addok gives `german==1.0.0` in the list of the loaded plugins. As this one changes
+the index, run `addok reset`, and import your data again.
+
+If the user has their own `PROCESSORS_PYPATHS`, it replaces the one of the plugin. Tell them which line
+to add: here, `'addok_german.complete_street'`.
+
+## Hooks
+
+`preconfigure` is a hook: a function that addok calls if the module of the entry point has it. All of
+them are optional.
 
 ### preconfigure(config)
 
-Modifies the config object before the configuration file of the user is loaded (for example to
-set default values, that users can change in their file).
+Changes the configuration before addok reads the file of the user. This is the place for the default
+value of your own settings, that users can then change in their file or with an environment variable:
 
+```python
+def preconfigure(config):
+    config.MY_SETTING = 10
+```
+
+In your functions, read it with `from addok.config import config`, then `config.MY_SETTING`.
 
 ### configure(config)
 
-Modifies the config object after the configuration file of the user has been loaded.
-
+Changes the configuration after the file of the user and the environment variables. What you set here
+replaces what the user chose.
 
 ### register_http_endpoint(api)
 
-Adds new endpoints to the HTTP API. It uses [Falcon](http://falcon.readthedocs.io/)
-so each [view](http://falcon.readthedocs.io/en/stable/api/request_and_response.html)
-must comply with Falcon's contract:
+Adds endpoints to the API. It uses [Falcon](https://falcon.readthedocs.io/), and each
+[view](https://falcon.readthedocs.io/en/stable/api/request_and_response.html) follows its rules:
 
 ```python
-class MyFalconView:
+class Hello:
 
-    def on_get(self, req, resp, myparameter):
-        resp.text = do_something(myparameter)
-        resp.status = 200
-        resp.content_type = 'text/html'
+    def on_get(self, req, resp, name):
+        resp.media = {'hello': name}
+
 
 def register_http_endpoint(api):
-    api.add_route('/path/{myparameter}', MyFalconView())
+    api.add_route('/hello/{name}', Hello())
 ```
 
 ### register_http_middleware(middlewares)
 
-Adds new middlewares to the HTTP API. It uses [Falcon](http://falcon.readthedocs.io/)
-so each [middleware](http://falcon.readthedocs.io/en/stable/api/middleware.html)
-must comply with Falcon's contract:
+Adds [middlewares](https://falcon.readthedocs.io/en/stable/api/middleware.html) to the API, to do
+something at each request:
 
 ```python
-class MyFalconMiddleware:
-
-    def process_request(self, req, resp):
-        ...
-
-    def process_resource(self, req, resp, resource, params):
-        ...
+class PoweredBy:
 
     def process_response(self, req, resp, resource, req_succeeded):
-        ...
+        resp.set_header('X-Powered-By', 'addok')
+
 
 def register_http_middleware(middlewares):
-    middlewares.append(MyFalconMiddleware())
+    middlewares.append(PoweredBy())
 ```
 
 ### register_command(subparsers)
 
-Registers a command for the command line of Addok.
+Adds a command to the command line of addok. It uses
+[argparse](https://docs.python.org/3/library/argparse.html):
 
 ```python
-def my_callable(*args):
-    # `args` are parsed from command-line.
-    do_whatever_with(args)
+def hello(args):
+    print('Hello', args.name)
 
 
 def register_command(subparsers):
-    parser = subparsers.add_parser('mycommand', help='Documentation.')
-    parser.set_defaults(func=my_callable)
+    parser = subparsers.add_parser('hello', help='Say hello')
+    parser.add_argument('name')
+    parser.set_defaults(func=hello)
 ```
 
 ### register_shell_command(cmd)
 
-Registers a command for the shell of Addok. The name of the function must start with
-`do_`, followed by the name of the command in upper case.
-
-The first line of the command docstring will be displayed when using `HELP`
-in the shell and the whole docstring will be displayed when using
-`HELP WHATEVER`.
+Adds a command to the [shell](shell.md) of addok. The function receives the shell, and the text typed
+after the command:
 
 ```python
-def do_WHATEVER(cmd, remaining_string):
-    """Allow to use the `WHATEVER` command within the shell."""
-    # `cmd` is the Cmd instance.
-    # `remaining_string` is everything typed by the user after the
-    # command name.
+def do_HELLO(cmd, text):
+    """Say hello.
+    HELLO world"""
+    print('Hello', text)
+
 
 def register_shell_command(cmd):
-    cmd.register_command(do_WHATEVER)
+    cmd.register_command(do_HELLO)
 ```
+
+`HELP` gives the first line of its documentation, and `HELP HELLO` all of it.
