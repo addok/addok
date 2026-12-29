@@ -39,6 +39,6 @@ which.
 
 ## Your plugin?
 
-See [how to write a plugin](extending.md#writing-a-plugin). If you published one, tell us so that we
+See [how to write a plugin](writing-a-plugin.md). If you published one, tell us so that we
 list it here: add it to [this page](https://github.com/addok/addok/edit/main/docs/plugins.md), and
 open a pull request.

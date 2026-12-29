@@ -21,7 +21,9 @@ nav:
     - Searching: searching.md
     - Ranking: scoring.md
   - Extending addok:
-    - Search steps and plugins: extending.md
+    - Adding a search step: adding-a-search-step.md
+    - Writing a plugin: writing-a-plugin.md
+    - Writing a document store: writing-a-document-store.md
 theme: readthedocs
 extra_javascript:
   - path: mermaid.mjs

@@ -1,32 +1,9 @@
-# Extending addok
+# Writing a plugin
 
-## Adding a search step
+As usual, best way to learn is to look at the code: look at the
+[other plugins](plugins.md) for inspiration.
 
-Example of a custom collector:
-
-```python
-from addok.helpers import keys
-
-
-def target_city(helper):
-    # Dumb way of targeting only cities when the search string is very small.
-    if len(helper.query) <= 4 and not helper.autocomplete:
-        helper.filters.append(keys.filter_key("type", "municipality"))
-
-
-RESULTS_COLLECTORS_PYPATHS = [
-    "addok.autocomplete.only_commons_but_geohash_try_autocomplete_collector",
-    ...,
-    target_city,
-    ...
-]
-```
-
-## Writing a plugin
-
-As usual, best way to learn is to look at the code: look at the other plugins for inspiration.
-
-### Anatomy of a plugin
+## Anatomy of a plugin
 
 An Addok plugin is simply a python module:
 
@@ -34,7 +11,7 @@ An Addok plugin is simply a python module:
 - it should have the `addok.ext` entry point in case it needs to use the API
   end points
 
-### addok.ext entry point
+## addok.ext entry point
 
 Note: this is only needed if you want to use hooks within your plugin.
 For example, if the plugin only deals with configuration
@@ -67,7 +44,7 @@ If you put the hooks in `hooks.py`, then your entrypoint should be:
 mysuperplugin = "mysuperplugin.hooks"
 ```
 
-### Plugins hooks
+## Plugins hooks
 
 If you have added an entry point to your plugin, addok will look for some hooks
 and call them if you have defined them.
@@ -75,18 +52,18 @@ and call them if you have defined them.
 Important: those hooks must be in the module defined in the entrypoint.
 
 
-#### preconfigure(config)
+### preconfigure(config)
 
 Allow to modify config object before user local config is loaded (for example
 to set defaults overridable by the plugin user in their local config).
 
 
-#### configure(config)
+### configure(config)
 
 Allow to modify config object after user local config has been loaded.
 
 
-#### register_http_endpoint(api)
+### register_http_endpoint(api)
 
 Add new endpoints to the HTTP API. It uses [Falcon](http://falcon.readthedocs.io/)
 so each [view](http://falcon.readthedocs.io/en/stable/api/request_and_response.html)
@@ -104,7 +81,7 @@ def register_http_endpoint(api):
     api.add_route('/path/{myparameter}', MyFalconView())
 ```
 
-#### register_http_middleware(middlewares)
+### register_http_middleware(middlewares)
 
 Add new middlewares to the HTTP API. It uses [Falcon](http://falcon.readthedocs.io/)
 so each [middleware](http://falcon.readthedocs.io/en/stable/api/middleware.html)
@@ -126,7 +103,7 @@ def register_http_middleware(middlewares):
     middlewares.append(MyFalconMiddleware())
 ```
 
-#### register_command(subparsers):
+### register_command(subparsers):
 
 Register command for Addok CLI.
 
@@ -141,7 +118,7 @@ def register_command(subparsers):
     parser.set_defaults(func=my_callable)
 ```
 
-#### register_shell_command(cmd):
+### register_shell_command(cmd):
 
 Register command for Addok shell. The command must start with `do_` to
 be registered as a command and the command must be uppercase.
@@ -160,31 +137,3 @@ def do_WHATEVER(cmd, remaining_string):
 def register_shell_command(cmd):
     cmd.register_command(do_WHATEVER)
 ```
-
-## Writing a store plugin
-
-Document stores are particular plugins given they must follow a strict API.
-Again, check out existing stores (especially
-[SQLite](https://github.com/addok/addok-sqlite-store)) for inspiration.
-
-It has to be a class with 4 methods:
-
-### fetch(self, *keys)
-
-Must yield a key and the associated document for each passed keys.
-
-### upsert(self, *docs)
-
-Must up(date or ins)ert documents passed as parameters.
-
-### remove(self, *keys)
-
-Must remove documents related to passed keys.
-
-#### flushdb(self)
-
-Must remove all documents from the database.
-Only in use by the `reset` command.
-
-Once your store plugin is compliant, do not forget to update the
-[DOCUMENT_STORE_PYPATH](config.md) setting to test it.

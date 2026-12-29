@@ -22,7 +22,8 @@ coordinates, such as points of interest or kilometer markers.
   [tune Redis](redis.md), add [plugins](plugins.md), and inspect the index with the
   [shell](shell.md).
 - **Understanding** [how it works](how-it-works.md): how addok indexes, searches and ranks.
-- **[Extending addok](extending.md)** with a search step or a plugin.
+- **Extending addok** with a [search step](adding-a-search-step.md), a
+  [plugin](writing-a-plugin.md) or a [document store](writing-a-document-store.md).
 
 ## Addok and French addresses
 
