@@ -22,7 +22,7 @@ nav:
     - Searching: searching.md
     - Ranking: scoring.md
   - Extending addok:
-    - Adding a search step: adding-a-search-step.md
+    - Adding a step: adding-a-step.md
     - Writing a plugin: writing-a-plugin.md
     - Writing a document store: writing-a-document-store.md
 theme: readthedocs

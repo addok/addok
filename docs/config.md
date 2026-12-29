@@ -378,6 +378,18 @@ order.
 
     GEO_DISTANCE_SCALE = 5000
 
+### INDEXERS_PYPATHS (iterable of Python paths)
+What writes each document in the [index](indexing.md#indexing).
+
+    INDEXERS_PYPATHS = [
+        'addok.helpers.index.HousenumbersIndexer',
+        'addok.helpers.index.FieldsIndexer',
+        'addok.pairs.PairsIndexer',
+        'addok.autocomplete.EdgeNgramIndexer',
+        'addok.helpers.index.FiltersIndexer',
+        'addok.helpers.index.GeohashIndexer',
+    ]
+
 ### INTERSECT_LIMIT (int)
 Redis is slow to intersect large sets only. When all the words are in at least this
 number of documents ("rue de la"), and no filter is smaller, addok only reads the most
@@ -532,6 +544,16 @@ the others receives what the previous one returned.
 
     RESULTS_FORMATTERS_PYPATHS = [
         'addok.helpers.formatters.geojson',
+    ]
+
+### SEARCH_PREPROCESSORS_PYPATHS (iterable of Python paths)
+What cuts a search into words, and [sorts them](searching.md) before the results are collected.
+
+    SEARCH_PREPROCESSORS_PYPATHS = [
+        'addok.helpers.search.tokenize',
+        'addok.helpers.search.search_tokens',
+        'addok.helpers.search.select_tokens',
+        'addok.helpers.search.set_should_match_threshold',
     ]
 
 ### SEARCH_RESULT_PROCESSORS_PYPATHS (iterable of Python paths)
