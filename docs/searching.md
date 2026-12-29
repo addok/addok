@@ -166,6 +166,14 @@ Each collector has its own heuristic, for example:
 - As soon as one token is below this limit, or one **filter** is smaller than all the tokens → use Redis intersection
 - A **filter** above this limit is never searched alone, when no document has the other tokens
 
+## Order of the words
+
+Is the position relevant within the input? For instance: "33 bd Bordeaux Troyes" vs. "bd de Troyes 33 Bordeaux"
+
+Quick answer: No. Not all countries use the same order for addresses.
+Even in one country we can have some subtilities as stated by
+the example above.
+
 ## Filters
 
 Filters are also indexed as `set` in Redis, and are used in the intersect when

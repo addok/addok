@@ -7,7 +7,6 @@ nav:
   - Using addok:
     - HTTP API: api.md
     - Examples: examples.md
-    - FAQ: faq.md
   - Running an instance:
     - Importing data: import.md
     - Configuration: config.md
