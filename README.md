@@ -113,7 +113,7 @@ Addok powers the official French national address database with:
 ## 💡 Learn More
 
 - 📖 [Documentation](http://addok.readthedocs.org/en/latest/)
-- 🎓 [Tutorial](http://addok.readthedocs.org/en/latest/tutorial/)
+- 🎓 [Installation](http://addok.readthedocs.org/en/latest/install/)
 - 💬 [Community Forum](https://forum.geocommuns.fr/c/adresses/addok-le-geocodeur/17) (French & English welcome)
 - 🐛 [Report an issue](https://github.com/addok/addok/issues)
 

@@ -22,6 +22,9 @@ You can also use the `--config` argument when running the `addok` command line.
 
 The default config file is in `addok/config/default.py`.
 
+If searches return nothing, or very weird results, the data may have been imported with
+another configuration than the one used to search: run `addok reset`, and import it again.
+
 ## Using env vars
 
 Any specific config key can be declared using an env var, using the key itself,
