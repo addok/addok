@@ -25,6 +25,17 @@ def test_search_should_return_geojson(client, factory):
     assert "licence" in resp.json
 
 
+def test_answers_have_no_version(client, factory):
+    factory(name="rue des avions", lat=44, lon=4)
+    for path, params in (
+        ("/search/", {"q": "avions"}),
+        ("/reverse/", {"lat": "44", "lon": "4"}),
+    ):
+        resp = client.get(path, query_string=params)
+        assert resp.json["features"]
+        assert "version" not in resp.json
+
+
 def test_search_should_have_cors_headers(client, factory):
     factory(name="rue des avions")
     resp = client.get("/search/", query_string={"q": "avions"})

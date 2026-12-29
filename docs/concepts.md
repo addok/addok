@@ -66,7 +66,7 @@ Documents importances and geographical positions may also be taken into account.
 
 ## HTTP API
 
-Addok provides an [API](api.md) to query the indexed data via HTTP. It has been developed with performance as a key constraint. By default, it serves results as *flat* [GeoCodeJSON](https://github.com/geocoders/geocodejson-spec/).
+Addok provides an [API](api.md) to query the indexed data via HTTP. It has been developed with performance as a key constraint. By default, it serves results as [GeoJSON](https://geojson.org).
 
 The API has three entry points by default but you can extend it. One is to perform a search query, the second is about reverse geocoding (see below) and the last one is for retrieving a document.
 

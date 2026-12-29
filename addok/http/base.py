@@ -128,7 +128,6 @@ class View:
     ):
         results = {
             "type": "FeatureCollection",
-            "version": "draft",
             "features": [r.format() for r in results],
             "attribution": config.ATTRIBUTION,
             "licence": config.LICENCE,

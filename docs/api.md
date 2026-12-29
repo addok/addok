@@ -57,7 +57,7 @@ For advanced configuration (custom separators, Python API usage, etc.), see [FIL
 
 #### Response format
 
-The response format follows the [GeoCodeJSON spec](https://github.com/geocoders/geocodejson-spec).
+The response is a [GeoJSON](https://geojson.org) feature collection.
 Here is an example:
 
 ```
@@ -66,7 +66,6 @@ Here is an example:
     "licence": "ODbL",
     "query": "8 bd du port",
     "type": "FeatureCollection",
-    "version": "draft",
     "features": [
         {
             "properties":
