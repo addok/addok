@@ -57,13 +57,14 @@ For advanced configuration (custom separators, Python API usage, etc.), see [FIL
 
 #### Response format
 
-The response is a [GeoJSON](https://geojson.org) feature collection.
+The response is a [GeoJSON](https://geojson.org) feature collection. It has `attribution`
+and `licence` when they are set in the [configuration](config.md).
 Here is an example:
 
 ```
 {
-    "attribution": "BANO",
-    "licence": "ODbL",
+    "attribution": "My data",
+    "licence": "My licence",
     "query": "8 bd du port",
     "type": "FeatureCollection",
     "features": [

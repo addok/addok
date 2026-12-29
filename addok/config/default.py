@@ -170,13 +170,13 @@ GEO_DISTANCE_SCALE = 5000
 # Default score for the relation token => document
 DEFAULT_BOOST = 1.0
 
-# Data attribution
+# Data attribution, not returned when empty
 # Can also be an object {source: attribution}
-ATTRIBUTION = "BANO"
+ATTRIBUTION = ""
 
-# Data licence
+# Data licence, not returned when empty
 # Can also be an object {source: licence}
-LICENCE = "ODbL"
+LICENCE = ""
 
 # Available filters (remember that every filter means bigger index)
 FILTERS = ["type", "postcode"]

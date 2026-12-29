@@ -129,9 +129,11 @@ class View:
         results = {
             "type": "FeatureCollection",
             "features": [r.format() for r in results],
-            "attribution": config.ATTRIBUTION,
-            "licence": config.LICENCE,
         }
+        if config.ATTRIBUTION:
+            results["attribution"] = config.ATTRIBUTION
+        if config.LICENCE:
+            results["licence"] = config.LICENCE
         if query:
             results["query"] = query
         if filters:

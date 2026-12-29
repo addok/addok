@@ -124,7 +124,7 @@ matters given that it is a chain of processors.
 #### ATTRIBUTION (string or dict)
 
 The attribution of the data that will be used in the API results. Can be a
-simple string, or a dict.
+simple string, or a dict. There is none by default, and the API does not return it.
 
     ATTRIBUTION = 'OpenStreetMap Contributors'
     # Or
@@ -186,6 +186,7 @@ filter means bigger index.
 
 #### LICENCE (string or dict)
 The licence of the data returned by the API. Can be a simple string, or a dict.
+There is none by default, and the API does not return it.
 
     LICENCE = "ODbL"
     # Or
