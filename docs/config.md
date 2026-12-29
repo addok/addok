@@ -24,25 +24,59 @@ The default config file is in `addok/config/default.py`.
 If searches return nothing, or very weird results, the data may have been imported with
 another configuration than the one used to search: run `addok reset`, and import it again.
 
-## Using env vars
+## Using environment variables
 
-Any specific config key can be declared using an env var, using the key itself,
-prefixed by `ADDOK_`. For example, to override `BATCH_WORKERS`, one may do
-something like this:
+Most settings can also be set with an environment variable: take the name of the setting, and add
+`ADDOK_` before it. This also works for the settings of the plugins.
 
     ADDOK_BATCH_WORKERS=12 addok batch
 
-A setting that defaults to `True` or `False` takes `true` or `false`, `yes` or
-`no`, `on` or `off` (in any case), or a number: `ADDOK_SLOW_QUERIES=500`. Any
-other value stops addok at startup.
+**An environment variable wins over the configuration file**, which wins over the default values.
 
-## Environment settings
+How to write the value depends on the type of the setting:
+
+| Type | How to write it | Example |
+|---|---|---|
+| Number | as it is | `ADDOK_MIN_SCORE=0.3` |
+| Text | as it is | `ADDOK_ATTRIBUTION="OpenStreetMap Contributors"` |
+| List | separated by commas, without spaces | `ADDOK_FILTERS=type,postcode,citycode` |
+| `True` or `False` | `true` or `false`, `yes` or `no`, `on` or `off` | `ADDOK_LOG_QUERIES=true` |
+
+A list replaces the whole list of the configuration file, it does not add to it. `SLOW_QUERIES`
+takes `false` or a number: `ADDOK_SLOW_QUERIES=500`.
+
+Addok does not start if it cannot read a value, such as `ADDOK_MIN_SCORE=low`.
+
+**`FIELDS` and `EXTRA_FIELDS` can only be set in the configuration file**, as they are lists of
+dicts.
+
+### Variables for Redis
+
+`REDIS` is a dict, so `ADDOK_REDIS` does not work either. Use these variables instead, **without
+`ADDOK_`**:
+
+| Variable | Default |
+|---|---|
+| `REDIS_HOST` | `localhost` |
+| `REDIS_PORT` | `6379` |
+| `REDIS_SOCKET`, the path of a Unix socket, used instead of the host and the port | none |
+| `REDIS_DB_INDEXES`, the number of the database for the index | `0` |
+| `REDIS_DB_DOCUMENTS`, the number of the database for the documents | `1` |
+
+For example:
+
+    REDIS_HOST=myhost REDIS_PORT=6380 addok serve
+
+**They are ignored if your configuration file defines [`REDIS`](#redis-dict).** For a user, a
+password or TLS, there is no variable: define `REDIS` in the configuration file.
+
+## System settings
 
 Some settings are used to define how addok will deal with the system it's
 installed on.
 
 #### REDIS (dict)
-Defines the Redis database settings:
+Defines the Redis database settings. There are also [variables for it](#variables-for-redis).
 
     REDIS = {
         'host': 'localhost',
@@ -107,8 +141,7 @@ client certificate. For example:
 
 #### LOG_DIR (path)
 Path to the directory Addok will write its log files to (see `LOG_QUERIES`,
-`LOG_NOT_FOUND` and `SLOW_QUERIES`). Can also be overridden from the
-environment variable `ADDOK_LOG_DIR`.
+`LOG_NOT_FOUND` and `SLOW_QUERIES`).
 
     LOG_DIR = 'path/to/dir'
 
