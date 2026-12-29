@@ -8,7 +8,7 @@ By default, Addok expect a [line delimited JSON stream](http://en.wikipedia.org/
 as input file. This means *one JSON object per line*.
 
 
-#### Keys
+### Keys
 The expected keys are the ones declared in the `FIELDS` attribute of your
 [configuration](config.md), plus some special cases:
 
@@ -40,7 +40,7 @@ See [configuration](config.md#fields-list-of-dicts) for more about this setting.
 
 Also, see `BATCH_FILE_LOADER_PYPATH` to load other formats of files.
 
-#### Example
+### Example
 
 One line, reformated, looks like this:
 
@@ -90,7 +90,7 @@ One line, reformated, looks like this:
 }
 ```
 
-#### Update and delete
+### Update and delete
 
 If you want to manage diffs, you can add an `_action` key with one of the
 following values:
@@ -103,12 +103,12 @@ values for a filter (`type=housenumber+street`) or with several filters
 (`type=street&postcode=75001`) may not reflect the documents added or changed
 by the import until it ends.
 
-#### Tuning Redis
+### Tuning Redis
 
 Make sure to check the [Redis tuning tips](redis.md).
 
 
-#### Command line
+### Command line
 To run the actual import:
 
     addok batch path/to/file.sjson

@@ -81,17 +81,17 @@ Rue des Lilas 22440 Ploufragan (WmvQ | importance: 0.056/0.1, str_distance: 0.9
 
 Here are the available commands:
 
-#### AUTOCOMPLETE
+### AUTOCOMPLETE
 Shows autocomplete results for a given token.
 
     AUTOCOMPLETE lil
 
-#### BESTSCORE
+### BESTSCORE
 Return document linked to word with higher score.
 
     BESTSCORE lilas
 
-#### BENCH
+### BENCH
 Run a search multiple times to benchmark it (default 100 runs):
 
     BENCH rue des lilas
@@ -99,93 +99,93 @@ Run a search multiple times to benchmark it (default 100 runs):
 
 Supports all search options.
 
-#### BUCKET
+### BUCKET
 Issue a search and return all the collected bucket, not only up to limit elements:
 
     BUCKET rue des Lilas
 
 Supports all search options.
 
-#### DBINFO
+### DBINFO
 Print some useful infos from Redis DB.
 
-#### DBKEY
+### DBKEY
 Print raw content of a DB key.
 
     DBKEY g|u09tyzfe
 
-#### DISTANCE
+### DISTANCE
 Print the distance score between two strings. Use | as separator.
 
     DISTANCE rue des lilas|porte des lilas
 
-#### EXPLAIN
+### EXPLAIN
 Issue a search with debug info:
 
     EXPLAIN rue des Lilas
 
 Supports all search options.
 
-#### FREQUENCY
+### FREQUENCY
 Return word frequency in index.
 
     FREQUENCY lilas
 
-#### FUZZY
+### FUZZY
 Compute fuzzy extensions of word.
 
     FUZZY lilas
 
-#### FUZZYINDEX
+### FUZZYINDEX
 Compute fuzzy extensions of word that exist in index.
 
     FUZZYINDEX lilas
 
-#### GEODISTANCE
+### GEODISTANCE
 Compute geodistance from a result to a point.
 
     GEODISTANCE 772210180J 48.1234 2.9876
 
-#### GEOHASH
+### GEOHASH
 Compute a geohash from latitude and longitude.
 
     GEOHASH 48.1234 2.9876
 
-#### GEOHASHMEMBERS
+### GEOHASHMEMBERS
 Return members of a geohash and its neighbors. Use "NEIGHBORS 0"
 to only target geohash.
 
     GEOHASHMEMBERS u09vej04 [NEIGHBORS 0]
 
-#### GEOHASHTOGEOJSON
+### GEOHASHTOGEOJSON
 Build GeoJSON corresponding to geohash given as parameter.
 
     GEOHASHTOGEOJSON u09vej04
 
-#### GET
+### GET
 Get document from index with its id.
 
     GET 772210180J
 
-#### HELP
+### HELP
 Display the list of available commands.
 
-#### INDEX
+### INDEX
 Get index details for a document by its id.
 
     INDEX 772210180J
 
-#### INTERSECT
+### INTERSECT
 Do a raw intersect between tokens (default limit 100).
 
     INTERSECT rue des lilas [LIMIT 100]
 
-#### PAIR
+### PAIR
 See all token associated with a given token.
 
     PAIR lilas
 
-#### REVERSE
+### REVERSE
 Do a reverse search. Args: lat lon.
 
     REVERSE 48.1234 2.9876
@@ -194,7 +194,7 @@ Supports LIMIT and filters with multiple values (see SEARCH for filter syntax):
 
     REVERSE 48.1234 2.9876 LIMIT 5 TYPE street
 
-#### SEARCH
+### SEARCH
 Issue a search (default command, can be omitted; arguments between `[]` are
 optional):
 
@@ -209,7 +209,7 @@ Filters support multiple values using either repetition or pipe separator:
     rue des lilas TYPE street TYPE city
     rue des lilas TYPE street|city
 
-#### TOKENIZE
+### TOKENIZE
 Inspect how a string is tokenized before being indexed.
 
     TOKENIZE Rue des Lilas

@@ -75,7 +75,7 @@ password or TLS, there is no variable: define `REDIS` in the configuration file.
 Some settings are used to define how addok will deal with the system it's
 installed on.
 
-#### REDIS (dict)
+### REDIS (dict)
 Defines the Redis database settings. There are also [variables for it](#variables-for-redis).
 
     REDIS = {
@@ -139,7 +139,7 @@ client certificate. For example:
     }
 
 
-#### LOG_DIR (path)
+### LOG_DIR (path)
 Path to the directory Addok will write its log files to (see `LOG_QUERIES`,
 `LOG_NOT_FOUND` and `SLOW_QUERIES`).
 
@@ -156,7 +156,7 @@ Warning: you will see a lot of settings suffixed with PYPATH(S), those
 are expecting path(s) to Python callable. In case of a list, the order
 matters given that it is a chain of processors.
 
-#### ATTRIBUTION (string or dict)
+### ATTRIBUTION (string or dict)
 
 The attribution of the data that will be used in the API results. Can be a
 simple string, or a dict. There is none by default, and the API does not return it.
@@ -165,18 +165,18 @@ simple string, or a dict. There is none by default, and the API does not return 
     # Or
     ATTRIBUTION = {'source': 'attribution', 'source2': 'attribution2'}
 
-#### BATCH_WORKERS (int)
+### BATCH_WORKERS (int)
 Number of processes in use when parallelizing tasks such as batch imports or
 ngrams computing.
 
     BATCH_WORKERS = os.cpu_count() - 1
 
-#### DOCUMENT_STORE_PYPATH (Python path)
+### DOCUMENT_STORE_PYPATH (Python path)
 Python path to a store class for saving documents using another database
 engine and save memory.
 Check out the dedicated documentation on the [plugins](plugins.md) page.
 
-#### EXTRA_FIELDS (list of dicts)
+### EXTRA_FIELDS (list of dicts)
 
 Sometimes you just want to extend [default fields](#fields-list-of-dicts).
 
@@ -184,7 +184,7 @@ Sometimes you just want to extend [default fields](#fields-list-of-dicts).
         {'key': 'myfield'},
     ]
 
-#### FIELDS (list of dicts)
+### FIELDS (list of dicts)
 The document fields *you want to index*. It's a list of dict, each one defining
 an indexed field. Available keys:
 
@@ -214,13 +214,13 @@ Warning: Indexes are computed during the import. If you already imported data, y
 If you want to control the `id` of the document, for example in order to override documents at reindex, either add a field `_id` in the document,
 or define one of the indexed fields with `type: "id"`.
 
-#### FILTERS (list)
+### FILTERS (list)
 A list of fields to be indexed as available filters. Keep in mind that every
 filter means bigger index.
 
     FILTERS = ["type", "postcode"]
 
-#### LICENCE (string or dict)
+### LICENCE (string or dict)
 The licence of the data returned by the API. Can be a simple string, or a dict.
 There is none by default, and the API does not return it.
 
@@ -228,31 +228,31 @@ There is none by default, and the API does not return it.
     # Or
     LICENCE = {'source': 'licence', 'source2': 'licence2'}
 
-#### LOG_QUERIES (boolean)
+### LOG_QUERIES (boolean)
 Turn this to `True` to log every query received and first result if any. *Note:
 only the queries are logged, not any of the other received data.*
 
     LOG_QUERIES = False
 
-#### LOG_NOT_FOUND (boolean)
+### LOG_NOT_FOUND (boolean)
 Turn this to `True` to log every not found query both through the `search`
 endpoint or the `csv` one.
 
     LOG_NOT_FOUND = False
 
-#### QUERY_MAX_LENGTH (int)
+### QUERY_MAX_LENGTH (int)
 In characters, max accepted length of the query. Prevent huge strings to be
 processed.
 
     QUERY_MAX_LENGTH = 200
 
-#### SLOW_QUERIES (integer)
+### SLOW_QUERIES (integer)
 Define the time (in ms) to log a slow query.
 
     SLOW_QUERIES = False  # Inactive
     SLOW_QUERIES = 500  # Will log every query longer than 500 ms
 
-#### SYNONYMS_PATHS (list of paths)
+### SYNONYMS_PATHS (list of paths)
 Paths to synonym files. Synonyms files are in the format `av, ave => avenue`.
 
     SYNONYMS_PATHS = ['/path/to/synonyms.txt']
@@ -261,18 +261,18 @@ Paths to synonym files. Synonyms files are in the format `av, ave => avenue`.
 
 Those are internal settings. Change them with caution.
 
-#### BATCH_CHUNK_SIZE (int)
+### BATCH_CHUNK_SIZE (int)
 Number of documents to be processed together by each worker during import.
 
     BATCH_CHUNK_SIZE = 1000
 
-#### BATCH_FILE_LOADER_PYPATH (Python path)
+### BATCH_FILE_LOADER_PYPATH (Python path)
 Python path to a callable which will be responsible of loading file on
 import and return an iterable.
 
     BATCH_FILE_LOADER_PYPATH = 'addok.helpers.load_file'
 
-#### BATCH_PROCESSORS_PYPATHS (iterable of Python paths)
+### BATCH_PROCESSORS_PYPATHS (iterable of Python paths)
 All methods called during the batch process.
 
     BATCH_PROCESSORS_PYPATHS = [
@@ -282,7 +282,7 @@ All methods called during the batch process.
         'addok.helpers.index.index_documents',
     ]
 
-#### BUCKET_MIN (int)
+### BUCKET_MIN (int)
 Up to this number of items, addok scores them during the search, to stop it sooner
 when one of them matches the query (see `MATCH_THRESHOLD`). Note that **this is not
 the number of returned results**.
@@ -294,14 +294,14 @@ looks farther (see `GEOHASH_COARSE_PRECISIONS`).
 
     BUCKET_MIN = 10
 
-#### BUCKET_MAX (int)
+### BUCKET_MAX (int)
 The max number of items addok will try to fetch from Redis before scoring and
 sorting them. Note that **this is not the number of returned results**.
 This may impact performances a lot.
 
     BUCKET_MAX = 100
 
-#### NEARBY_MAX (int)
+### NEARBY_MAX (int)
 With a center, the max number of items each lookup will try to fetch around it,
 for each geohash precision, in addition to `BUCKET_MAX`. The higher, the more
 nearby results are found when many documents have the words of the query, and the
@@ -309,18 +309,18 @@ slower the search.
 
     NEARBY_MAX = 40
 
-#### COMMON_THRESHOLD (int)
+### COMMON_THRESHOLD (int)
 Above this threshold, terms are considered commons, and thus with less importance
 in the search algorithm.
 
     COMMON_THRESHOLD = 10000
 
-#### DEFAULT_BOOST (float)
+### DEFAULT_BOOST (float)
 Default score for the relation token to document.
 
     DEFAULT_BOOST = 1.0
 
-#### DOCUMENT_SERIALIZER_PYPATH (Python path)
+### DOCUMENT_SERIALIZER_PYPATH (Python path)
 Path to the serializer to be used for storing documents. Must have `loads` and
 `dumps` methods.
 
@@ -330,13 +330,13 @@ For a faster option (but using more RAM), use `marshal` instead.
 
     DOCUMENT_SERIALIZER_PYPATH = 'marshal'
 
-#### GEOHASH_PRECISION (int)
+### GEOHASH_PRECISION (int)
 Size of the geohash. The bigger the setting, the smaller the hash.
 See [Geohash on Wikipedia](http://en.wikipedia.org/wiki/Geohash).
 
     GEOHASH_PRECISION = 7
 
-#### GEOHASH_COARSE_PRECISIONS (list of ints)
+### GEOHASH_COARSE_PRECISIONS (list of ints)
 Wider geohashes, also indexed, that `/reverse/`, and `/search/` with a center,
 use to look farther when there is not enough near the point. They must be lower
 than `GEOHASH_PRECISION`, and at most one can be skipped between two precisions.
@@ -348,18 +348,18 @@ by their text and their importance. With sparse data, add 3.
 
     GEOHASH_COARSE_PRECISIONS = [6, 5, 4]
 
-#### IMPORTANCE_WEIGHT (float)
+### IMPORTANCE_WEIGHT (float)
 The max inherent score of a document in the final score.
 
     IMPORTANCE_WEIGHT = 0.1
 
-#### IMPORTANCE_WEIGHT_WITH_CENTER (float)
+### IMPORTANCE_WEIGHT_WITH_CENTER (float)
 Replaces `IMPORTANCE_WEIGHT` in the final score when the search has a center
 (`lat` and `lon`), so that the distance matters more than the importance.
 
     IMPORTANCE_WEIGHT_WITH_CENTER = 0.03
 
-#### AUTOCOMPLETE_SCORE_WITH_CENTER (float)
+### AUTOCOMPLETE_SCORE_WITH_CENTER (float)
 Text score of a name that starts with the query, with autocomplete and a center.
 1 is the score of the whole name. The closer to 1, the farther a nearby name
 being typed ranks before the same words elsewhere: by default, for `rue du chat`,
@@ -368,12 +368,12 @@ one 5 km away. Without a center, this score is 0.9.
 
     AUTOCOMPLETE_SCORE_WITH_CENTER = 0.96
 
-#### GEO_DISTANCE_WEIGHT (float)
+### GEO_DISTANCE_WEIGHT (float)
 The max inherent score of geographical distance to the provided center (if any) in the final score.
 
     GEO_DISTANCE_WEIGHT = 0.1
 
-#### GEO_DISTANCE_SCALE (int)
+### GEO_DISTANCE_SCALE (int)
 Distance in meters at which a result has half of the distance score. Around the
 center, a result clearly nearer than another ranks first. Well beyond this
 distance, a more important one can rank before it. Set it according to the
@@ -383,7 +383,7 @@ order.
 
     GEO_DISTANCE_SCALE = 5000
 
-#### INTERSECT_LIMIT (int)
+### INTERSECT_LIMIT (int)
 Redis is slow to intersect large sets only. When all the words are in at least this
 number of documents ("rue de la"), and no filter is smaller, addok only reads the most
 important documents of the rarest word, and the names that are long enough to hold all
@@ -392,28 +392,28 @@ word is below this threshold. A filter above it is never searched alone.
 
     INTERSECT_LIMIT = 100000
 
-#### MAX_EDGE_NGRAMS (int)
+### MAX_EDGE_NGRAMS (int)
 Maximum length of computed edge ngrams.
 
     MAX_EDGE_NGRAMS = 20
 
-#### MIN_EDGE_NGRAMS (int)
+### MIN_EDGE_NGRAMS (int)
 Minimum length of computed edge ngrams.
 
     MIN_EDGE_NGRAMS = 3
 
-#### MIN_SCORE (float)
+### MIN_SCORE (float)
 All results with final score below this threshold will not be kept. Score is
 between 0 and 1.
 
     MIN_SCORE = 0.1
 
-#### MATCH_THRESHOLD (float between 0 and 1)
+### MATCH_THRESHOLD (float between 0 and 1)
 Min score used to consider a result may *match* the query.
 
     MATCH_THRESHOLD = 0.9
 
-#### FILTERS_MULTI_VALUE_SEPARATOR (str)
+### FILTERS_MULTI_VALUE_SEPARATOR (str)
 
 Separator character used in HTTP query strings to split filter values into multiple values for OR logic.
 Set to `None` to disable separator parsing (filter values are treated as literals, but multiple parameters still work).
@@ -456,7 +456,7 @@ FILTERS_MULTI_VALUE_SEPARATOR = None  # ?type=my+street treated as "my street"
 
 Values are automatically deduplicated, sorted, and trimmed of whitespace.
 
-#### MAX_FILTER_VALUES (int)
+### MAX_FILTER_VALUES (int)
 
 Maximum number of values in a multi-value filter (e.g., `type=street+city+locality`).
 Prevents performance issues with OR filters.
@@ -465,7 +465,7 @@ Prevents performance issues with OR filters.
 
 Example: `?type=v1+v2+v3...+v15` only considers the first 10 unique values.
 
-#### PROCESSORS_PYPATHS (iterable of Python paths)
+### PROCESSORS_PYPATHS (iterable of Python paths)
 Define the various functions to preprocess the text, before indexing and
 searching. It's an `iterable` of Python paths. Some functions are built in,
 but you can point to any Python function that is on the pythonpath.
@@ -477,7 +477,7 @@ but you can point to any Python function that is on the pythonpath.
         'addok.helpers.text.synonymize',
     ]
 
-#### QUERY_PROCESSORS_PYPATHS (iterable of Python paths)
+### QUERY_PROCESSORS_PYPATHS (iterable of Python paths)
 Additional processors that are run only at query time. By default, only
 `check_query_length` is active, it depends on `QUERY_MAX_LENGTH` to avoid DoS.
 
@@ -485,14 +485,14 @@ Additional processors that are run only at query time. By default, only
         'addok.helpers.text.check_query_length',
     )
 
-#### REVERSE_MAX_DISTANCE (int)
+### REVERSE_MAX_DISTANCE (int)
 Distance, in meters, beyond which `/reverse/` returns nothing, unless the
 request gives its own `max_distance`. The widest of `GEOHASH_COARSE_PRECISIONS`
 sets the highest value allowed: 19533 with 4, 4883 with 5.
 
     REVERSE_MAX_DISTANCE = 10000
 
-#### RESULTS_COLLECTORS_PYPATHS (iterable of Python paths)
+### RESULTS_COLLECTORS_PYPATHS (iterable of Python paths)
 Addok will try each of those in the given order for searching matching results.
 
     RESULTS_COLLECTORS_PYPATHS = [
