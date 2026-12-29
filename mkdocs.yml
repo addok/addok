@@ -23,4 +23,4 @@ nav:
     - Search steps and plugins: extending.md
 theme: readthedocs
 repo_url: https://github.com/addok/addok
-site_description: Search engine for address. Only address.
+site_description: An open source geocoder, made for addresses.
