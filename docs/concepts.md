@@ -16,7 +16,7 @@ By default, a Redis database° stores indexes while another one is storing raw d
 
 Each document goes through several processors defined in your [configuration file](config.md). There are two main steps to handle a document: strings preparation and indexes computation.
 
-The document is split into tokens (by default words but it can be trigrams when using [addok-trigrams](https://github.com/addok/addok-trigrams) plugin). Each token becomes an item in a [Redis sorted set](https://redis.io/topics/data-types#sorted-sets) storing the list of documents containing that token. Filters and geographical properties will also be stored as Redis sorted sets. A search query consists of intersections of these defined sets.
+The document is split into tokens (by default words but it can be trigrams when using [addok-trigrams](https://github.com/addok/addok-trigrams) plugin). Each token becomes an item in a [Redis sorted set](https://redis.io/topics/data-types#sorted-sets) storing the list of documents containing that token. Filters and geographical properties will be stored as Redis sets. A search query consists of intersections of these defined sets.
 
 
 ## Search
@@ -39,7 +39,7 @@ This is where Addok tries to find potential matching documents. The goal is to c
 - Addok calls this collection of candidates a "bucket"
 - It tries different combinations of tokens until the bucket contains enough results
 - If too few results → try with fewer tokens (more permissive)
-- If too many results → add more tokens or filters (more restrictive)
+- If too many results → add more tokens (more restrictive)
 - If results are good quality ("cream" = high score) → stop collecting
 
 **Optimization strategies:**

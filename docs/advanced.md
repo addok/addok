@@ -95,8 +95,7 @@ are by default:
 BATCH_PROCESSORS_PYPATHS = [
     "addok.batch.to_json",
     # Apply the string preprocessor to the housenumbers values, so they can be
-    # searched like any other string. Eg. with addok-fr, "1" will be turned into
-    # "un".
+    # searched like any other string.
     "addok.helpers.index.prepare_housenumbers",
     # Asks to the documents store to actually store this given document.
     "addok.ds.store_documents",
@@ -139,14 +138,14 @@ document id, with a computed weight score (see "Computing weight" below).
 For example, indexing the example document shown above will create an index
 structure like this (non exhaustive; dumy score between parens):
 
-w\|ru | w\|de | w\|lila | w\|aukaleuk
+w\|rue | w\|des | w\|lilas | w\|aucaleuc
 ----- | ------ | ------- | -------
 22003_0120 (1.008)   | 22003_0120 (1.008)  | 22003_0120 (1.008) | 22003_0120 (1.032)
 
 Now if we also index a document `Rue des Lauriers` in the same city, the index
 will look like this:
 
-w\|ru | w\|de | w\|lila | w\|aukaleuk | w\|laurier
+w\|rue | w\|des | w\|lilas | w\|aucaleuc | w\|lauriers
 ----- | ------ | ------- | -------| -------
 22003_0120 (1.008)   | 22003_0120 (1.008)  | 22003_0120 (1.008) | 22003_0120 (1.032) |
 22003_0100 (1.008)   | 22003_0100 (1.008)  |  | 22003_0100 (1.032) | 22003_0100 (1.032)
@@ -167,12 +166,12 @@ structure: values will not be document ids. The `PairsIndexer` will index all
 tokens that have been seen with a given token. Still with the same example, it
 will looks like this:
 
-p\|ru    | p\|de | p\|lila | p\|aukaleuk | p\|laurier
------    | ------ | ------- | -------| -------
-de       | lila     | de       | de       | de       |
-lila     | ru       | ru       | ru       | ru       |
-laurier  | laurier  | laurier  | laurier  | aukaleuk  |
-aukaleuk | aukaleuk | aukaleuk | lila     | lila     |
+p\|rue   | p\|des   | p\|lilas | p\|aucaleuc | p\|lauriers
+-----    | ------   | -------  | -------     | -------
+des      | rue      | rue      | rue         | rue      |
+lilas    | lilas    | des      | des         | des      |
+lauriers | lauriers | aucaleuc | lilas       | aucaleuc |
+aucaleuc | aucaleuc |          | lauriers    |          |
 
 This index will be used to target relevant tokens when trying to compute autocomplete
 and fuzzy.
@@ -180,9 +179,9 @@ and fuzzy.
 The `EdgeNgramIndexer` will list all tokens that starts with a given token. For
 example:
 
-n\|lil | n\|lau  | n\|laur  | n\|lauri  |
------  | ----    | ----     | ----      |
-lila   | laurier | laurier  | laurier   |
+n\|lil | n\|lau   | n\|laur  | n\|lauri |
+-----  | ----     | ----     | ----     |
+lilas  | lauriers | lauriers | lauriers |
 
 
 ### Computing weight
@@ -242,27 +241,6 @@ example in the `addok-france` plugin).
 The `synonymize` will replace tokens by others, using mapping files set in the
 configuration. This is also usually custom and business specific.
 
-A classic France based Addok instance, will have those string processors:
-
-```python
-PROCESSORS_PYPATHS = [
-    "addok.helpers.text.tokenize",
-    "addok.helpers.text.normalize",
-    "addok_france.glue_ordinal",
-    "addok_france.fold_ordinal",
-    "addok_france.flag_housenumber",
-    "addok.helpers.text.synonymize",
-    "addok_fr.phonemicize",
-]
-```
-
-Where we can see:
-
-- `glue_ordinal` and `fold_ordinal`, which will deal with `bis`, `ter` and so on
-- an override of the default `flag_housenumber` helper
-- a `phonemicize` helper, that will try to reduce a token to its phonem, so trying
-  to remove the plural or such
-
 
 ## Searching
 
@@ -276,19 +254,13 @@ This part is controlled by the `QUERY_PROCESSORS`. Here again, the core
 Addok does very little, and let the plugin implement country and business specific
 rules.
 
-Here is a classic configuration for a France instance:
+By default, it only refuses the queries that are too long:
 
 ```python
 QUERY_PROCESSORS_PYPATHS = [
     "addok.helpers.text.check_query_length",
-    "addok_france.extract_address",
-    "addok_france.clean_query",
-    "addok_france.remove_leading_zeros",
 ]
 ```
-
-Where `extract_address` and `clean_query` will try to extract the relevant part
-of the address, excluding any useless information (like `bâtiment B` or `Cedex XX`).
 
 ### Preparing tokens
 
@@ -353,7 +325,7 @@ of fresh milk).
 So let's take a very minimal example, still based on the same documents we've
 used before. Our index looks like this:
 
-w\|ru | w\|de | w\|lila | w\|aukaleuk | w\|laurier
+w\|rue | w\|des | w\|lilas | w\|aucaleuc | w\|lauriers
 ----- | ------ | ------- | -------| -------
 22003_0120 (1.008)   | 22003_0120 (1.008)  | 22003_0120 (1.008) | 22003_0120 (1.032) |
 22003_0100 (1.008)   | 22003_0100 (1.008)  |  | 22003_0100 (1.032) | 22003_0100 (1.008)
@@ -363,38 +335,35 @@ We certainly have others "rue des Lilas" in other cities.
 Let's imagine someone searches "rue des lilas Aucaleuc". Addok will first qualify
 the tokens, more or less like this:
 - housenumber tokens: none
-- common tokens: `ru`, `de` (those are very common in the index, which means that
+- common tokens: `rue`, `des` (those are very common in the index, which means that
   their sorted set have a lot of values)
 - not found token: none
-- meaningfull tokens: `lila`, `aukaleuk`
+- meaningfull tokens: `lilas`, `aucaleuc`
 
-Then Addok will ask Redis an intersect between those two sorted sets: `w|lila` and
-`w|aukaleuk`. It will find one document id.
+Then Addok will ask Redis an intersect between those two sorted sets: `w|lilas` and
+`w|aucaleuc`. It will find one document id.
 
 At this stage, the bucket contains one result (we know it's the "good" result,
 but Addok does not).
 
-One result is not enough for Addok to have confidence it has searched
-enough, so it will now try again with fewer tokens, so in this case, with only
-one token, the less frequent between `w|lila` and `w|aukaleuk`.
+As there are few results, Addok computes their score (see "Scoring results") to extract
+the "cream" from the bucket. The search is compared to the name of the document followed by
+its postcode and its city: "Rue des Lilas 22100 Aucaleuc" is not close enough to "rue des
+lilas Aucaleuc" for Addok to stop here. So it goes on: it looks for tokens that start with
+the last one if autocomplete is active, then for typos, and so on. In the end, it returns
+the only result it has.
 
-It certainly will start by `aukaleuk`, because there is certainly fewer document
-related to `Aucaleuc` city than documents related to `Lilas` in the whole country.
-
-Those results will be added to the bucket. If the bucket contains less than
-`config.BUCKET_MIN`, Addok will issue a new request with the other token.
-
-Addok will again try to extract the "cream" from the bucket, and given it has
-one good result (see "Scoring results"), and it has a bucket with enough results,
-it will return the better scored results and stop here.
+If someone searches "rue des lilas 22100 Aucaleuc", the same result is "cream": without
+autocomplete, Addok returns it and stops here.
 
 This is a very simple version of the bucket heuristic. Basically, each collector
 from the `RESULTS_COLLECTORS` will:
 - try to determine weither it whould act or not according to the bucket state:
     - is it empty ?
-    - does it have few results (less than `config.BUCKET_MIN`) ?
-    - does it overflow (more results than `config.BUCKET_MAX`) ?
-    - does it have cream (results with score > `config.MATCH_THRESHOLD`)
+    - does it have few results (less than the `limit` of the request) ?
+    - does it overflow (`config.BUCKET_MAX` results) ?
+    - does it have cream (at most `config.BUCKET_MIN` results, and one of them with a
+      string score of at least `config.MATCH_THRESHOLD`) ?
 - compute a set of keys to do an intersect in Redis
 - add the results in the bucket
 - let the next collector act
@@ -403,11 +372,11 @@ Each collector has its own heuristic, for example:
 
 - `addok.autocomplete.only_commons_but_geohash_try_autocomplete_collector`: there
   are only common tokens (so high cost of intersect), but there is a location bias
-  in the request, so let's intersect those common tokens PLUS the geohash sets
-  around the center
+  in the request, so let's complete the last token with the documents around the
+  center
 - `addok.helpers.collectors.no_tokens_but_housenumbers_and_geohash` : very specific
-  case for searches starting with a housenumber, like `8 rue des` when autocomplete
-  is active.
+  case for searches with only a housenumber, like `8`, and a location bias. Without
+  autocomplete, the text score of those documents is too low for them to be returned
 - `addok.helpers.collectors.no_available_tokens_abort`: no usable token
 - `addok.helpers.collectors.only_commons`: this is one of the main collectors,
   that deals with case where we have only common tokens. If there is a location bias in
@@ -425,12 +394,13 @@ Each collector has its own heuristic, for example:
 - `addok.autocomplete.autocomplete_meaningful_collector`: complete the last token,
   also around the center if there is a location bias in the request
 - `addok.fuzzy.fuzzy_collector`: we'll try to extend tokens with fuzzy matching
-  to find more results in case the bucket is empty
+  to find more results in case the bucket has few results, and no cream
 - `addok.helpers.collectors.extend_results_extrapoling_relations`: that one tries
   to be smart finding the tokens that are more often seen together, so to do
   intersect with more chance of finding something
 - `addok.helpers.collectors.extend_results_reducing_tokens`: that one is a bit
-  of a broom wagon: we have found nothing until then, let's try with fewer tokens
+  of a broom wagon: we have few results and no cream until then, let's try with fewer
+  tokens
 - …
 
 Example of a custom collector:
@@ -442,7 +412,7 @@ from addok.helpers import keys
 def target_city(helper):
     # Dumb way of targeting only cities when the search string is very small.
     if len(helper.query) <= 4 and not helper.autocomplete:
-        helper.filters.append(keys.filter_key("municipality"))
+        helper.filters.append(keys.filter_key("type", "municipality"))
 
 
 RESULTS_COLLECTORS_PYPATHS = [
@@ -485,27 +455,18 @@ Here is an example of running a simple search:
 
 ```
 $ addok shell
-Addok 1.1.0rc1
-Loaded local config from addok/config/local.py
-Loaded plugins:
-addok.shell==1.1.0rc1, addok.http.base==1.1.0rc1, addok.batch==1.1.0rc1, addok.pairs==1.1.0rc1, addok.fuzzy==1.1.0rc1, addok.autocomplete==1.1.0rc1, csv==1.1.0, addok_fr_admin==0.0.1, fr==1.0.1, france==1.1.3
-
-Welcome to the Addok shell o/
-Type HELP or ? to list commands.
-Type QUIT or ctrl-C or ctrl-D to quit.
-
 > rue des lilas
-Rue des Lilas 75019 Paris (73Ow | 0.976310909090909)
-Rue des Lilas 77500 Chelles (3r99 | 0.9700127272727271)
-Rue des Lilas 22190 Plérin (r16B | 0.9618445454545452)
-Rue des Lilas 77330 Ozoir-la-Ferrière (OZMg | 0.960891818181818)
-Rue des Lilas 22440 Ploufragan (6qBz | 0.9599363636363636)
-Rue des Lilas 22960 Plédran (G0Gy | 0.9592181818181817)
-Rue des Lilas 22950 Trégueux (xmvr | 0.959041818181818)
-Rue des Lilas 77700 Magny-le-Hongre (lD8V | 0.9575345454545454)
-Rue des Lilas 77360 Vaires-sur-Marne (919P | 0.9572699999999998)
-Rue des Lilas 22400 Lamballe-Armor (0wRK | 0.9571363636363636)
-12.7 ms — 1 run(s) — 10 results
+Rue des Lilas 75019 Paris (pY2y1 | 0.8854609090909091)
+Rue des Lilas 77500 Chelles (DkoDx | 0.87906)
+Rue des Lilas 35510 Cesson-Sévigné (4xzMg | 0.876370909090909)
+Rue des Lilas 35136 Saint-Jacques-de-la-Lande (nyQW | 0.8752045454545454)
+Rue des Lilas 35400 Saint-Malo (rDO6 | 0.8715818181818181)
+Rue des Lilas 22190 Plérin (vDjM | 0.8705581818181817)
+Rue des Lilas 77330 Ozoir-la-Ferrière (31314 | 0.8701363636363636)
+Rue des Lilas 22400 Lamballe-Armor (VKRW | 0.8695254545454545)
+Rue des Lilas 35410 Châteaugiron (8263L | 0.8692618181818181)
+Rue des Lilas 22440 Ploufragan (WmvQ | 0.8690763636363636)
+8.3 ms — 1 run(s) — 10 results
 --------------------------------------------------------------------------------
 ```
 
@@ -513,44 +474,46 @@ Same search, but in EXPLAIN mode:
 
 ```
 > EXPLAIN rue des lilas
-[0.959] Taken tokens: [<Token lila>]
-[0.982] Common tokens: [<Token ru>, <Token de>]
-[0.984] Housenumbers token: []
-[0.987] Not found tokens: []
-[1.005] Filters: []
-[1.011] ** TARGET_CITY **
-[1.014] ** ONLY_COMMONS_BUT_GEOHASH_TRY_AUTOCOMPLETE_COLLECTOR **
-[1.017] ** NO_TOKENS_BUT_HOUSENUMBERS_AND_GEOHASH **
-[1.020] ** NO_AVAILABLE_TOKENS_ABORT **
-[1.023] ** ONLY_COMMONS **
-[1.026] ** NO_MEANINGFUL_BUT_COMMON_TRY_AUTOCOMPLETE_COLLECTOR **
-[1.028] ** ONLY_COMMONS_TRY_AUTOCOMPLETE_COLLECTOR **
-[1.031] ** BUCKET_WITH_MEANINGFUL **
-[1.039] New bucket with keys ['w|lila', 'w|ru'] and limit 10
-[1.443] 10 ids in bucket so far
-[1.453] New bucket with keys ['w|lila', 'w|ru'] and limit 0
-[1.814] 51 ids in bucket so far
-[1.821] ** REDUCE_WITH_OTHER_COMMONS **
-[1.830] ** ENSURE_GEOHASH_RESULTS_ARE_INCLUDED_IF_CENTER_IS_GIVEN **
-[1.833] ** FUZZY_COLLECTOR **
-[1.840] ** AUTOCOMPLETE_MEANINGFUL_COLLECTOR **
-[1.845] Autocompleting lila
-[2.019] No candidates. Aborting.
-[2.023] ** EXTEND_RESULTS_EXTRAPOLING_RELATIONS **
-[2.026] ** EXTEND_RESULTS_REDUCING_TOKENS **
-[2.032] Computing results
-[2.041] Done getting results data
-[7.994] Done computing results
-Rue des Lilas 75019 Paris (73Ow | importance: 0.0739/0.1, str_distance: 1.0/1.0)
-Rue des Lilas 77500 Chelles (3r99 | importance: 0.067/0.1, str_distance: 1.0/1.0)
-Rue des Lilas 22190 Plérin (r16B | importance: 0.058/0.1, str_distance: 1.0/1.0)
-Rue des Lilas 77330 Ozoir-la-Ferrière (OZMg | importance: 0.057/0.1, str_distance: 1.0/1.0)
-Rue des Lilas 22440 Ploufragan (6qBz | importance: 0.0559/0.1, str_distance: 1.0/1.0)
-Rue des Lilas 22960 Plédran (G0Gy | importance: 0.0551/0.1, str_distance: 1.0/1.0)
-Rue des Lilas 22950 Trégueux (xmvr | importance: 0.0549/0.1, str_distance: 1.0/1.0)
-Rue des Lilas 77700 Magny-le-Hongre (lD8V | importance: 0.0533/0.1, str_distance: 1.0/1.0)
-Rue des Lilas 77360 Vaires-sur-Marne (919P | importance: 0.053/0.1, str_distance: 1.0/1.0)
-Rue des Lilas 22400 Lamballe-Armor (0wRK | importance: 0.0529/0.1, str_distance: 1.0/1.0)
-8.3 ms — 1 run(s) — 10 results
+[1.345] Taken tokens: [<Token lilas>]
+[1.349] Common tokens: [<Token des>, <Token rue>]
+[1.350] Housenumbers token: []
+[1.352] Not found tokens: []
+[1.353] Filters: []
+[1.356] ** HOUSENUMBER_TYPE_BUT_NO_HOUSENUMBER_ABORT **
+[1.358] ** ONLY_COMMONS_BUT_GEOHASH_TRY_AUTOCOMPLETE_COLLECTOR **
+[1.358] ** NO_TOKENS_BUT_HOUSENUMBERS_AND_GEOHASH **
+[1.360] ** NO_AVAILABLE_TOKENS_ABORT **
+[1.361] ** ONLY_COMMONS **
+[1.363] ** NO_MEANINGFUL_BUT_COMMON_TRY_AUTOCOMPLETE_COLLECTOR **
+[1.364] ** ONLY_COMMONS_TRY_AUTOCOMPLETE_COLLECTOR **
+[1.367] ** MISSPELLED_AMONG_COMMONS_COLLECTOR **
+[1.368] ** BUCKET_WITH_MEANINGFUL **
+[1.378] New bucket with keys ['w|lilas', 'w|des'] and limit 0
+[1.870] 100 ids in bucket so far
+[1.874] ** REDUCE_WITH_OTHER_COMMONS **
+[1.878] Now considering also common token rue
+[1.880] New bucket with keys ['w|lilas', 'w|des', 'w|rue'] and limit 0
+[2.302] 92 ids in bucket so far
+[2.305] ** ENSURE_GEOHASH_RESULTS_ARE_INCLUDED_IF_CENTER_IS_GIVEN **
+[2.308] ** AUTOCOMPLETE_MEANINGFUL_COLLECTOR **
+[2.311] Autocompleting lilas
+[2.492] No candidates. Aborting.
+[2.495] ** FUZZY_COLLECTOR **
+[2.499] ** EXTEND_RESULTS_EXTRAPOLING_RELATIONS **
+[2.499] ** EXTEND_RESULTS_REDUCING_TOKENS **
+[2.502] Computing results
+[2.520] Done getting results data
+[5.795] Done computing results
+Rue des Lilas 75019 Paris (pY2y1 | importance: 0.074/0.1, str_distance: 0.9/1.0)
+Rue des Lilas 77500 Chelles (DkoDx | importance: 0.067/0.1, str_distance: 0.9/1.0)
+Rue des Lilas 35510 Cesson-Sévigné (4xzMg | importance: 0.064/0.1, str_distance: 0.9/1.0)
+Rue des Lilas 35136 Saint-Jacques-de-la-Lande (nyQW | importance: 0.0627/0.1, str_distance: 0.9/1.0)
+Rue des Lilas 35400 Saint-Malo (rDO6 | importance: 0.0587/0.1, str_distance: 0.9/1.0)
+Rue des Lilas 22190 Plérin (vDjM | importance: 0.0576/0.1, str_distance: 0.9/1.0)
+Rue des Lilas 77330 Ozoir-la-Ferrière (31314 | importance: 0.0572/0.1, str_distance: 0.9/1.0)
+Rue des Lilas 22400 Lamballe-Armor (VKRW | importance: 0.0565/0.1, str_distance: 0.9/1.0)
+Rue des Lilas 35410 Châteaugiron (8263L | importance: 0.0562/0.1, str_distance: 0.9/1.0)
+Rue des Lilas 22440 Ploufragan (WmvQ | importance: 0.056/0.1, str_distance: 0.9/1.0)
+5.9 ms — 1 run(s) — 10 results
 --------------------------------------------------------------------------------
 ```

@@ -247,8 +247,9 @@ All methods called during the batch process.
     ]
 
 #### BUCKET_MIN (int)
-The min number of items addok will try to fetch from Redis before scoring and
-sorting them. Note that **this is not the number of returned results**.
+Up to this number of items, addok scores them during the search, to stop it sooner
+when one of them matches the query (see `MATCH_THRESHOLD`). Note that **this is not
+the number of returned results**.
 This may impact performances a lot.
 
 With a center, it is also how many results that match the query are enough
@@ -297,7 +298,7 @@ For a faster option (but using more RAM), use `marshal` instead.
 Size of the geohash. The bigger the setting, the smaller the hash.
 See [Geohash on Wikipedia](http://en.wikipedia.org/wiki/Geohash).
 
-    GEOHASH_PRECISION = 8
+    GEOHASH_PRECISION = 7
 
 #### GEOHASH_COARSE_PRECISIONS (list of ints)
 Wider geohashes, also indexed, that `/reverse/`, and `/search/` with a center,
@@ -370,13 +371,6 @@ All results with final score below this threshold will not be kept. Score is
 between 0 and 1.
 
     MIN_SCORE = 0.1
-
-#### MAKE_LABELS (func)
-Function to override labels built for string comparison with query
-at scoring time. Takes a `result` object as argument and must return a
-list of strings.
-
-    MAKE_LABELS = lambda r: return [r.name + 'my custom thing']
 
 #### MATCH_THRESHOLD (float between 0 and 1)
 Min score used to consider a result may *match* the query.
