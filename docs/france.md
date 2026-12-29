@@ -100,3 +100,25 @@ to import, but an index already built for the older versions of addok, from 1.0.
 
 Then try a search, for example `epinay sur seine`, in the [shell](shell.md) or with the
 [API](api.md).
+
+## Upgrade an existing instance
+
+[Upgrading to 1.4](upgrading-1.4.md) tells what changes in addok. Here is what is new for French
+addresses.
+
+**Update the plugins with addok.** They understand more ways of writing an address. addok-fr
+also writes some words differently in the index, so some searches find less in an old one:
+import the data again, even if you only update the plugins.
+
+**Compare your configuration with the one above.** If yours comes from the old tutorial of
+addok, it still works, but these are missing:
+
+- `disambiguate_housenumber`, which must come first, tells the housenumber from a number that is
+  in the name: "7 iles montfermeil" finds the Avenue des 7 Iles, and no longer its number 7. It
+  needs the new version of addok-france.
+- `MIN_SCORE = 0.3` removes the weakest results, where the default keeps them from 0.1. A search
+  for an address that does not exist more often returns nothing.
+- `EXTRA_FIELDS` and `FILTERS` let you search and filter by `citycode`, the INSEE code of the
+  municipality.
+- `ATTRIBUTION` and `LICENCE` give the source and the licence of the BAN. Without them, the
+  answers no longer have these fields.
