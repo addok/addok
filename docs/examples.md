@@ -3,6 +3,9 @@
 A couple of examples with Python or JavaScript to be inspired by
 for your code. Feel free to add your own usage with a pull-request!
 
+They call a local instance, started with `addok serve`. Geocoding a whole file also needs the
+plugin [addok-csv](https://github.com/addok/addok-csv).
+
 
 ## Using Python
 
@@ -10,10 +13,10 @@ for your code. Feel free to add your own usage with a pull-request!
 
 ```python
 >>> import requests
->>> ADDOK_URL = 'http://api-adresse.data.gouv.fr/search/'
->>> response = requests.get(ADDOK_URL, params={'q': 'lill', 'limit': 5})
+>>> ADDOK_URL = 'http://localhost:7878/search/'
+>>> response = requests.get(ADDOK_URL, params={'q': 'lil', 'limit': 5})
 >>> response.json()
-# => {'type': 'FeatureCollection', 'attribution': 'BAN',...
+# => {'type': 'FeatureCollection', 'features': [...
 ```
 
 
@@ -22,8 +25,7 @@ for your code. Feel free to add your own usage with a pull-request!
 ```python
 import requests
 
-# Use http://localhost:7878 if you run a local instance.
-ADDOK_URL = 'http://api-adresse.data.gouv.fr/search/csv/'
+ADDOK_URL = 'http://localhost:7878/search/csv/'
 
 
 def geocode(filepath_in):
@@ -80,8 +82,7 @@ geocode_chunked('data.csv', 'result-{}.csv', chunk_by)
 <title>Test addok + fetch</title>
 <link rel="icon" href="data:;base64,iVBORw0KGgo=">
 <script>
-  /* Use http://localhost:7878 if you run a local instance. */
-  const url = new URL('http://api-adresse.data.gouv.fr/search')
+  const url = new URL('http://localhost:7878/search')
   const params = {q: 'lil'}
   Object.keys(params).forEach(
     key => url.searchParams.append(key, params[key])
@@ -117,7 +118,7 @@ const form = new FormData();
       form.append('columns', 'NUMERO ET LIBELLE DE VOIE');
       form.append('columns', 'COMMUNE');
 
-fetch('http://api-adresse.data.gouv.fr/search/csv/', {
+fetch('http://localhost:7878/search/csv/', {
   method: 'POST', body: form
 })
 .then(res => res.text())
@@ -140,7 +141,7 @@ var formData = {
 };
 
 request.post({
-  url: 'http://api-adresse.data.gouv.fr/search/csv/',
+  url: 'http://localhost:7878/search/csv/',
   formData: formData
 }).then(function (text) {
   // You might want to use fs.writeFile instead because writeFileSync
