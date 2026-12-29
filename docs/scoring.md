@@ -5,7 +5,7 @@ continue collecting or not), Addok will compute a score for each result.
 
 This score is controlled by the `SEARCH_RESULT_PROCESSORS` configuration key.
 
-Score is:
+The score is made of:
 
 - string distance between the original searched string and some computed labels
   for the result, on a 0-1 range scale
@@ -13,7 +13,7 @@ Score is:
 - optionally geographical distance on a 0-0.1 range scale
   (if a center has been given)
 
-Then scaled back to a 0-1 range scale.
+Then it is scaled back to a 0-1 range scale.
 
 *Note: the score computation is considered an internal detail and may change
 anytime. It's only used for sorting.*

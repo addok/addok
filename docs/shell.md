@@ -1,10 +1,9 @@
 # Addok shell
 
-Addok comes with a builtin shell, that allows to inspect the
-internals of the index, tests queries and the string processing.
-Consider it as a debug tool.
+Addok comes with a built-in shell, to inspect the internals of the index, and to test
+queries and the processing of texts. Consider it as a debug tool.
 
-Enter in the shell with command:
+Enter the shell with this command:
 
     addok shell
 
@@ -87,7 +86,7 @@ Shows autocomplete results for a given token.
     AUTOCOMPLETE lil
 
 ### BESTSCORE
-Return document linked to word with higher score.
+Return the documents linked to a word, with the highest scores first.
 
     BESTSCORE lilas
 
@@ -107,10 +106,10 @@ Issue a search and return all the collected bucket, not only up to limit element
 Supports all search options.
 
 ### DBINFO
-Print some useful infos from Redis DB.
+Print some useful information about the Redis databases.
 
 ### DBKEY
-Print raw content of a DB key.
+Print the raw content of a Redis key.
 
     DBKEY g|u09tyzfe
 
@@ -127,22 +126,22 @@ Issue a search with debug info:
 Supports all search options.
 
 ### FREQUENCY
-Return word frequency in index.
+Return the frequency of a word in the index.
 
     FREQUENCY lilas
 
 ### FUZZY
-Compute fuzzy extensions of word.
+Compute the fuzzy extensions of a word.
 
     FUZZY lilas
 
 ### FUZZYINDEX
-Compute fuzzy extensions of word that exist in index.
+Compute the fuzzy extensions of a word that exist in the index.
 
     FUZZYINDEX lilas
 
 ### GEODISTANCE
-Compute geodistance from a result to a point.
+Compute the distance from a result to a point.
 
     GEODISTANCE 772210180J 48.1234 2.9876
 
@@ -158,12 +157,12 @@ to only target geohash.
     GEOHASHMEMBERS u09vej04 [NEIGHBORS 0]
 
 ### GEOHASHTOGEOJSON
-Build GeoJSON corresponding to geohash given as parameter.
+Build the GeoJSON of the geohash given as parameter.
 
     GEOHASHTOGEOJSON u09vej04
 
 ### GET
-Get document from index with its id.
+Get a document from the index by its id.
 
     GET 772210180J
 
@@ -181,7 +180,7 @@ Do a raw intersect between tokens (default limit 100).
     INTERSECT rue des lilas [LIMIT 100]
 
 ### PAIR
-See all token associated with a given token.
+See all the tokens associated with a given token.
 
     PAIR lilas
 

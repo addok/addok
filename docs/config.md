@@ -6,11 +6,11 @@ data, for example.
 
 For addresses in France, there is [a configuration ready to use](france.md).
 
-*See also [Redis Tuning](redis.md).*
+*See also [Tuning Redis](redis.md).*
 
 ## Registering your custom config file
 
-An Addok config file is simply a Python file that define some keys. The default
+An Addok config file is simply a Python file that defines some keys. The default
 location is `/etc/addok/addok.conf`. But it can be anywhere else in your system,
 and you need to define an environment variable that points to it if you want
 a special location:
@@ -87,7 +87,7 @@ Defines the Redis database settings. There are also [variables for it](#variable
 By default, when using the `RedisStore` for documents, indexes and documents
 will be stored in two different Redis databases.
 You can control those details by using `indexes` and/or `documents`
-subdictionnaries, for example:
+subdictionaries, for example:
 
     REDIS = {
         'host': 'myhost',
@@ -152,9 +152,8 @@ This setting defaults to the current directory, where addok is started.
 
 A bunch of settings you may want to change to fit your custom instance.
 
-Warning: you will see a lot of settings suffixed with PYPATH(S), those
-are expecting path(s) to Python callable. In case of a list, the order
-matters given that it is a chain of processors.
+Many settings end with `PYPATH` or `PYPATHS`: they expect the path of one or several Python
+functions or classes. In a list, the order matters, as it is a chain.
 
 ### ATTRIBUTION (string or dict)
 
@@ -172,8 +171,7 @@ ngrams computing.
     BATCH_WORKERS = os.cpu_count() - 1
 
 ### DOCUMENT_STORE_PYPATH (Python path)
-Python path to a store class for saving documents using another database
-engine and save memory.
+Python path to a class that stores the documents in another database engine, to save memory.
 Check out the dedicated documentation on the [plugins](plugins.md) page.
 
 ### EXTRA_FIELDS (list of dicts)
@@ -185,14 +183,14 @@ Sometimes you just want to extend [default fields](#fields-list-of-dicts).
     ]
 
 ### FIELDS (list of dicts)
-The document fields *you want to index*. It's a list of dict, each one defining
+The document fields *you want to index*. It's a list of dicts, each one defining
 an indexed field. Available keys:
 
 - **key** (*mandatory*): the key of the field in the document
-- **boost**: optional boost of the field, define how important is the field
-  in the index, for example one usually define a greater boost for *name* field
-  than for *city* field (default: 1)
-- **null**: define if the field can be null (default: True)
+- **boost**: optional boost of the field, defines how important the field is in the
+  index: for example, one usually defines a greater boost for the *name* field than for
+  the *city* field (default: 1)
+- **null**: defines whether the field can be null (default: True)
 - **type**: optional type, can be `name` or `id`, to define NAME_FIELD or ID_FIELD
 
 ```
@@ -216,7 +214,7 @@ or define one of the indexed fields with `type: "id"`.
 
 ### FILTERS (list)
 A list of fields to be indexed as available filters. Keep in mind that every
-filter means bigger index.
+filter means a bigger index.
 
     FILTERS = ["type", "postcode"]
 
@@ -229,20 +227,18 @@ There is none by default, and the API does not return it.
     LICENCE = {'source': 'licence', 'source2': 'licence2'}
 
 ### LOG_QUERIES (boolean)
-Turn this to `True` to log every query received and first result if any. *Note:
+Turn this to `True` to log every query received, and its first result if any. *Note:
 only the queries are logged, not any of the other received data.*
 
     LOG_QUERIES = False
 
 ### LOG_NOT_FOUND (boolean)
-Turn this to `True` to log every not found query both through the `search`
-endpoint or the `csv` one.
+Turn this to `True` to log every query that finds nothing.
 
     LOG_NOT_FOUND = False
 
 ### QUERY_MAX_LENGTH (int)
-In characters, max accepted length of the query. Prevent huge strings to be
-processed.
+Maximum length of a query, in characters. Prevents huge strings from being processed.
 
     QUERY_MAX_LENGTH = 200
 
@@ -267,13 +263,12 @@ Number of documents to be processed together by each worker during import.
     BATCH_CHUNK_SIZE = 1000
 
 ### BATCH_FILE_LOADER_PYPATH (Python path)
-Python path to a callable which will be responsible of loading file on
-import and return an iterable.
+Python path to a function that loads the file at import, and returns an iterable.
 
     BATCH_FILE_LOADER_PYPATH = 'addok.helpers.load_file'
 
 ### BATCH_PROCESSORS_PYPATHS (iterable of Python paths)
-All methods called during the batch process.
+All the functions called during the import.
 
     BATCH_PROCESSORS_PYPATHS = [
         'addok.batch.to_json',
@@ -286,7 +281,7 @@ All methods called during the batch process.
 Up to this number of items, addok scores them during the search, to stop it sooner
 when one of them matches the query (see `MATCH_THRESHOLD`). Note that **this is not
 the number of returned results**.
-This may impact performances a lot.
+This may impact performance a lot.
 
 With a center, it is also how many results that match the query are enough
 around it (or the `limit` of the request, if higher): below this number, addok
@@ -297,7 +292,7 @@ looks farther (see `GEOHASH_COARSE_PRECISIONS`).
 ### BUCKET_MAX (int)
 The max number of items addok will try to fetch from Redis before scoring and
 sorting them. Note that **this is not the number of returned results**.
-This may impact performances a lot.
+This may impact performance a lot.
 
     BUCKET_MAX = 100
 
@@ -310,8 +305,8 @@ slower the search.
     NEARBY_MAX = 40
 
 ### COMMON_THRESHOLD (int)
-Above this threshold, terms are considered commons, and thus with less importance
-in the search algorithm.
+Above this number of documents, a word is considered common, and is thus less important in the
+search.
 
     COMMON_THRESHOLD = 10000
 
@@ -331,13 +326,13 @@ For a faster option (but using more RAM), use `marshal` instead.
     DOCUMENT_SERIALIZER_PYPATH = 'marshal'
 
 ### GEOHASH_PRECISION (int)
-Size of the geohash. The bigger the setting, the smaller the hash.
+Length of the geohashes. The bigger the setting, the smaller the area of each one.
 See [Geohash on Wikipedia](http://en.wikipedia.org/wiki/Geohash).
 
     GEOHASH_PRECISION = 7
 
 ### GEOHASH_COARSE_PRECISIONS (list of ints)
-Wider geohashes, also indexed, that `/reverse/`, and `/search/` with a center,
+Wider geohashes, also indexed, that a reverse geocoding, and a search with a center,
 use to look farther when there is not enough near the point. They must be lower
 than `GEOHASH_PRECISION`, and at most one can be skipped between two precisions.
 Changing them requires reindexing the documents.
@@ -378,7 +373,7 @@ Distance in meters at which a result has half of the distance score. Around the
 center, a result clearly nearer than another ranks first. Well beyond this
 distance, a more important one can rank before it. Set it according to the
 density of the data: with a value 10 times higher, results rank the same way at
-distances 10 times longer. The scores of `/reverse/` depend on it too, not their
+distances 10 times longer. The scores of a reverse geocoding depend on it too, not their
 order.
 
     GEO_DISTANCE_SCALE = 5000
@@ -403,13 +398,13 @@ Minimum length of computed edge ngrams.
     MIN_EDGE_NGRAMS = 3
 
 ### MIN_SCORE (float)
-All results with final score below this threshold will not be kept. Score is
-between 0 and 1.
+Results with a final score below this threshold are not kept. The score is between 0
+and 1.
 
     MIN_SCORE = 0.1
 
 ### MATCH_THRESHOLD (float between 0 and 1)
-Min score used to consider a result may *match* the query.
+Minimum text score of a result that is considered to *match* the query.
 
     MATCH_THRESHOLD = 0.9
 
@@ -434,12 +429,14 @@ search("Paris", type="street")            # Single value (backward compatible)
 
 **HTTP syntaxes:**
 
-When separator is configured (e.g., space):
+When the separator is configured (e.g., space):
+
 - Single parameter with separator: `?type=street+city` → `["street", "city"]`
 - Multiple parameters: `?type=street&type=city` → `["street", "city"]`
 - Combined: `?type=street&type=city+locality` → `["street", "city", "locality"]`
 
-When `separator=None`:
+When it is `None`:
+
 - Single parameter: `?type=street+city` → `["street city"]` (treated as literal with space)
 - Multiple parameters: `?type=street&type=city` → `["street", "city"]` (still works!)
 
@@ -493,7 +490,7 @@ Additional processors that are run only at query time. By default, only
     )
 
 ### REVERSE_MAX_DISTANCE (int)
-Distance, in meters, beyond which `/reverse/` returns nothing, unless the
+Distance, in meters, beyond which a reverse geocoding returns nothing, unless the
 request gives its own `max_distance`. The widest of `GEOHASH_COARSE_PRECISIONS`
 sets the highest value allowed: 19533 with 4, 4883 with 5.
 

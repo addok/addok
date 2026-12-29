@@ -1,15 +1,14 @@
 # Writing a plugin
 
-As usual, best way to learn is to look at the code: look at the
+As usual, the best way to learn is to look at the code: look at the
 [other plugins](plugins.md) for inspiration.
 
 ## Anatomy of a plugin
 
-An Addok plugin is simply a python module:
+An Addok plugin is simply a Python module:
 
 - it must be installed in the PYTHONPATH for addok to be able to import it
-- it should have the `addok.ext` entry point in case it needs to use the API
-  end points
+- it should have the `addok.ext` entry point if it uses the hooks below
 
 ## addok.ext entry point
 
@@ -44,7 +43,7 @@ If you put the hooks in `hooks.py`, then your entrypoint should be:
 mysuperplugin = "mysuperplugin.hooks"
 ```
 
-## Plugins hooks
+## Plugin hooks
 
 If you have added an entry point to your plugin, addok will look for some hooks
 and call them if you have defined them.
@@ -54,20 +53,20 @@ Important: those hooks must be in the module defined in the entrypoint.
 
 ### preconfigure(config)
 
-Allow to modify config object before user local config is loaded (for example
-to set defaults overridable by the plugin user in their local config).
+Modifies the config object before the configuration file of the user is loaded (for example to
+set default values, that users can change in their file).
 
 
 ### configure(config)
 
-Allow to modify config object after user local config has been loaded.
+Modifies the config object after the configuration file of the user has been loaded.
 
 
 ### register_http_endpoint(api)
 
-Add new endpoints to the HTTP API. It uses [Falcon](http://falcon.readthedocs.io/)
+Adds new endpoints to the HTTP API. It uses [Falcon](http://falcon.readthedocs.io/)
 so each [view](http://falcon.readthedocs.io/en/stable/api/request_and_response.html)
-must comply to Falcon's contract:
+must comply with Falcon's contract:
 
 ```python
 class MyFalconView:
@@ -83,9 +82,9 @@ def register_http_endpoint(api):
 
 ### register_http_middleware(middlewares)
 
-Add new middlewares to the HTTP API. It uses [Falcon](http://falcon.readthedocs.io/)
+Adds new middlewares to the HTTP API. It uses [Falcon](http://falcon.readthedocs.io/)
 so each [middleware](http://falcon.readthedocs.io/en/stable/api/middleware.html)
-must comply to Falcon's contract:
+must comply with Falcon's contract:
 
 ```python
 class MyFalconMiddleware:
@@ -103,9 +102,9 @@ def register_http_middleware(middlewares):
     middlewares.append(MyFalconMiddleware())
 ```
 
-### register_command(subparsers):
+### register_command(subparsers)
 
-Register command for Addok CLI.
+Registers a command for the command line of Addok.
 
 ```python
 def my_callable(*args):
@@ -118,10 +117,10 @@ def register_command(subparsers):
     parser.set_defaults(func=my_callable)
 ```
 
-### register_shell_command(cmd):
+### register_shell_command(cmd)
 
-Register command for Addok shell. The command must start with `do_` to
-be registered as a command and the command must be uppercase.
+Registers a command for the shell of Addok. The name of the function must start with
+`do_`, followed by the name of the command in upper case.
 
 The first line of the command docstring will be displayed when using `HELP`
 in the shell and the whole docstring will be displayed when using

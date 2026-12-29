@@ -1,10 +1,10 @@
 # Batch importing data in Addok
 
-Even once loaded, data should not be considered as your reference but versatile, each reindexation requires initial source files to be loaded again.
+The data loaded in Addok should not be considered as your reference: keep the source files, as they must be loaded again each time the data is reindexed.
 
 ## Import format
 
-By default, Addok expect a [line delimited JSON stream](http://en.wikipedia.org/wiki/JSON_Streaming)
+By default, Addok expects a [line delimited JSON stream](http://en.wikipedia.org/wiki/JSON_Streaming)
 as input file. This means *one JSON object per line*.
 
 
@@ -25,14 +25,14 @@ the first value will be considered as the active one (for example to display the
 the optional other ones are considered as aliases.
 They will be indexed and searchable though.
 
-The `FIELDS` are the fields that Addok will indexe, and that will be searchable. A document
+The `FIELDS` are the fields that Addok will index, and that will be searchable. A document
 can contain many other fields, which will be returned in the final response.
 
 Addok wants at least a `name` field, which can either be named `name`, or have
 another name and have the `type="name"` attribute, or be declared through the
 `NAME_FIELD` configuration key.
 
-If you want to control the internal document ids (usefull for reindexing, for example),
+If you want to control the internal document ids (useful for reindexing, for example),
 you need to either declare an `ID_FIELD`, or to have a field `_id` in the document,
 or a field with the `type="id"` attribute.
 
@@ -42,7 +42,7 @@ Also, see `BATCH_FILE_LOADER_PYPATH` to load other formats of files.
 
 ### Example
 
-One line, reformated, looks like this:
+One line, reformatted, looks like this:
 
 ```json
 {
@@ -120,7 +120,7 @@ Then you need to index ngrams:
 
 ## Read from stdin
 
-`import` command can read from stdin, for example:
+The `batch` command can read from stdin, for example:
 
     $ addok batch < path/to/file.sjson
 

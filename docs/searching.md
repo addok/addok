@@ -3,12 +3,12 @@
 ## Cleaning the input
 
 Before trying to search in the index, Addok will clean the human input. While
-the document values during the import phase is supposed to be clean (eg. no useless
-words), this may not be the case when dealing with a value coming from humans.
+the values of the documents are supposed to be clean (e.g. no useless words), this may not
+be the case of what a human types.
 
 This part is controlled by the `QUERY_PROCESSORS`. Here again, the core
-Addok does very little, and let the plugin implement country and business specific
-rules.
+of Addok does very little, and lets the plugins bring the rules that are specific to a
+country or to a business.
 
 By default, it only refuses the queries that are too long:
 
@@ -20,12 +20,13 @@ QUERY_PROCESSORS_PYPATHS = [
 
 ## Preparing tokens
 
-As first step, Addok we'll qualify each token, in order to separate them in:
+First, Addok qualifies each token, in order to separate them into:
+
 - housenumber tokens
-- common tokens (means very common in the index)
+- common tokens (very common in the index)
 - not found tokens (so not in the index)
-- other tokens, which are called "meaningfull tokens" in the code, and are
-  considered the most relevant one to identify the search.
+- other tokens, which are called "meaningful tokens" in the code, and are
+  considered the most relevant ones to identify the search.
 
 This first step is controlled by the configuration key `SEARCH_PREPROCESSORS`.
 
@@ -34,8 +35,8 @@ This first step is controlled by the configuration key `SEARCH_PREPROCESSORS`.
 
 Here is the core part of the "search".
 
-Keep in mind that what we call "search" here (a.k.a. geocoding) consist in trying
-to guess a structured document from an unstructured. The key word here is "guess".
+Keep in mind that what we call "search" here (a.k.a. geocoding) consists in trying
+to guess a structured document from an unstructured text. The key word here is "guess".
 
 This part is controlled by the `RESULTS_COLLECTORS`.
 
@@ -64,14 +65,14 @@ RESULTS_COLLECTORS_PYPATHS = [
 The key concept to have in mind is that Addok will select some tokens and try to
 make sorted set intersections in Redis. Remember that each sorted set has a token
 (a word) as key, and document ids as values. So we basically ask Redis: do you
-have some documents ids that are in all those sorted set, in other words: do you
-know documents ids that have all those words.
+have some document ids that are in all those sorted sets? In other words: which documents
+have all those words?
 
-All the results collection is just about trying and trying again with some
-tokens, adding tokens or removing tokens, to adjust the collect results.
+Collecting the results is just about trying again and again with some tokens, adding or
+removing some of them, to adjust what is collected.
 
-Addok calls the results collection a "bucket". It will try to fill in this bucket
-until it has enough results.
+Addok calls the collected results a "bucket". It will try to fill this bucket until it has
+enough results.
 
 ```mermaid
 flowchart LR
@@ -80,10 +81,10 @@ flowchart LR
   enough -- yes --> rank["<b>Rank</b>"]
 ```
 
-Meanwhile it collect those results, it will compute a score (see
-[how addok ranks the results](scoring.md)), in order to continue or not to collect, according to the "quality" of those
-results. The "quality" result is internally called the "cream" (like in a bucket
-of fresh milk).
+While it collects those results, it computes a score (see
+[how addok ranks the results](scoring.md)), to decide whether to go on, according to their
+"quality". The best results are internally called the "cream" (like in a bucket of fresh
+milk).
 
 So let's take a very minimal example, still based on the same documents as
 [in the index](indexing.md#indexing). Our index looks like this:
@@ -93,17 +94,18 @@ w\|rue | w\|des | w\|lilas | w\|aucaleuc | w\|lauriers
 22003_0120 (1.008)   | 22003_0120 (1.008)  | 22003_0120 (1.008) | 22003_0120 (1.032) |
 22003_0100 (1.008)   | 22003_0100 (1.008)  |  | 22003_0100 (1.032) | 22003_0100 (1.008)
 
-We certainly have others "rue des Lilas" in other cities.
+We certainly have other "rue des Lilas" in other cities.
 
 Let's imagine someone searches "rue des lilas Aucaleuc". Addok will first qualify
 the tokens, more or less like this:
+
 - housenumber tokens: none
 - common tokens: `rue`, `des` (those are very common in the index, which means that
-  their sorted set have a lot of values)
-- not found token: none
-- meaningfull tokens: `lilas`, `aucaleuc`
+  their sorted sets have a lot of values)
+- not found tokens: none
+- meaningful tokens: `lilas`, `aucaleuc`
 
-Then Addok will ask Redis an intersect between those two sorted sets: `w|lilas` and
+Then Addok will ask Redis for the intersection of those two sorted sets: `w|lilas` and
 `w|aucaleuc`. It will find one document id.
 
 ```mermaid
@@ -130,13 +132,14 @@ autocomplete, Addok returns it and stops here.
 
 This is a very simple version of the bucket heuristic. Basically, each collector
 from the `RESULTS_COLLECTORS` will:
-- try to determine weither it whould act or not according to the bucket state:
-    - is it empty ?
-    - does it have few results (less than the `limit` of the request) ?
-    - does it overflow (`config.BUCKET_MAX` results) ?
+
+- try to determine whether it should act or not, according to the state of the bucket:
+    - is it empty?
+    - does it have few results (less than the `limit` of the request)?
+    - does it overflow (`config.BUCKET_MAX` results)?
     - does it have cream (at most `config.BUCKET_MIN` results, and one of them with a
-      string score of at least `config.MATCH_THRESHOLD`) ?
-- compute a set of keys to do an intersect in Redis
+      string score of at least `config.MATCH_THRESHOLD`)?
+- compute a set of keys to intersect in Redis
 - add the results in the bucket
 - let the next collector act
 
@@ -145,7 +148,7 @@ Each collector has its own heuristic. Here they are, in the order they run:
 - `addok.helpers.collectors.housenumber_type_but_no_housenumber_abort`: only housenumbers are
   wanted (`type=housenumber`), and there is none in the search, so nothing can match
 - `addok.autocomplete.only_commons_but_geohash_try_autocomplete_collector`: there
-  are only common tokens (so high cost of intersect), but there is a location bias
+  are only common tokens (so an intersection is expensive), but there is a location bias
   in the request, so let's complete the last token with the documents around the
   center
 - `addok.helpers.collectors.no_tokens_but_housenumbers_and_geohash` : very specific
@@ -153,7 +156,7 @@ Each collector has its own heuristic. Here they are, in the order they run:
   autocomplete, the text score of those documents is too low for them to be returned
 - `addok.helpers.collectors.no_available_tokens_abort`: no usable token
 - `addok.helpers.collectors.only_commons`: this is one of the main collectors,
-  that deals with case where we have only common tokens. If there is a location bias in
+  that deals with the case where we have only common tokens. If there is a location bias in
   the request, it also looks for the documents around the center, and no other
   collector runs when enough of them match the query
 - `addok.autocomplete.no_meaningful_but_common_try_autocomplete_collector`: there is no
@@ -180,10 +183,10 @@ Each collector has its own heuristic. Here they are, in the order they run:
 - `addok.fuzzy.fuzzy_collector`: we'll try to extend tokens with fuzzy matching
   to find more results in case the bucket has few results, and no cream
 - `addok.helpers.collectors.extend_results_extrapoling_relations`: that one tries
-  to be smart finding the tokens that are more often seen together, so to do
-  intersect with more chance of finding something
+  to be smart finding the tokens that are seen together in the documents, so that an
+  intersection has more chances to find something
 - `addok.helpers.collectors.extend_results_reducing_tokens`: that one is a bit
-  of a broom wagon: we have few results and no cream until then, let's try with fewer
+  of a broom wagon: we have few results and no cream so far, let's try with fewer
   tokens
 
 ### Words in many documents
@@ -198,15 +201,15 @@ Each collector has its own heuristic. Here they are, in the order they run:
 Is the position relevant within the input? For instance: "33 bd Bordeaux Troyes" vs. "bd de Troyes 33 Bordeaux"
 
 Quick answer: No. Not all countries use the same order for addresses.
-Even in one country we can have some subtilities as stated by
-the example above.
+Even in one country there can be some subtleties, as the example
+above shows.
 
 ## Filters
 
-Filters are also indexed as `set` in Redis, and are used in the intersect when
-collecting result.
+Filters are also indexed, as sets in Redis, and are used in the intersections when
+collecting the results.
 
 Filters are fields that have been listed in the `FILTERS` configuration key.
 
-Unlike indexed fields, the filters are not processed at all, and only perfect
-match are considered.
+Unlike indexed fields, the filters are not processed at all, and only perfect matches are
+considered.
