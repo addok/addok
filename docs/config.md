@@ -47,8 +47,8 @@ takes `false` or a number: `ADDOK_SLOW_QUERIES=500`.
 
 Addok does not start if it cannot read a value, such as `ADDOK_MIN_SCORE=low`.
 
-**`FIELDS` and `EXTRA_FIELDS` can only be set in the configuration file**, as they are lists of
-dicts.
+**`FIELDS`, `EXTRA_FIELDS` and `FUZZY_KEY_MAP` can only be set in the configuration file**, as they
+are made of dicts.
 
 ### Variables for Redis
 
@@ -456,6 +456,13 @@ FILTERS_MULTI_VALUE_SEPARATOR = None  # ?type=my+street treated as "my street"
 
 Values are automatically deduplicated, sorted, and trimmed of whitespace.
 
+### FUZZY_KEY_MAP (dict)
+When addok corrects a typo, the letters that can replace each letter: by default, the ones that
+are next to it on a French (AZERTY) keyboard. With `None`, any letter can replace any other:
+addok corrects more typos, but it has more words to try.
+
+    FUZZY_KEY_MAP = None
+
 ### MAX_FILTER_VALUES (int)
 
 Maximum number of values in a multi-value filter (e.g., `type=street+city+locality`).
@@ -492,6 +499,15 @@ sets the highest value allowed: 19533 with 4, 4883 with 5.
 
     REVERSE_MAX_DISTANCE = 10000
 
+### REVERSE_RESULT_PROCESSORS_PYPATHS (iterable of Python paths)
+Post processing of each result of a reverse geocoding.
+
+    REVERSE_RESULT_PROCESSORS_PYPATHS = [
+        'addok.helpers.results.load_closer',
+        'addok.helpers.results.make_labels',
+        'addok.helpers.results.score_by_geo_distance',
+    ]
+
 ### RESULTS_COLLECTORS_PYPATHS (iterable of Python paths)
 Addok will try each of those in the given order for searching matching results.
 
@@ -511,6 +527,14 @@ Addok will try each of those in the given order for searching matching results.
         'addok.fuzzy.fuzzy_collector',
         'addok.helpers.collectors.extend_results_extrapoling_relations',
         'addok.helpers.collectors.extend_results_reducing_tokens',
+    ]
+
+### RESULTS_FORMATTERS_PYPATHS (iterable of Python paths)
+What turns a result into its final format. The first function receives the result, and each of
+the others receives what the previous one returned.
+
+    RESULTS_FORMATTERS_PYPATHS = [
+        'addok.helpers.formatters.geojson',
     ]
 
 ### SEARCH_RESULT_PROCESSORS_PYPATHS (iterable of Python paths)
