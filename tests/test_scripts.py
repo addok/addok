@@ -4,34 +4,7 @@ import pytest
 
 from addok.db import DB
 from addok.helpers import cells, scripts
-
-
-def test_manual_scan(factory):
-    factory(name="rue de la monnaie", city="Vitry")
-    factory(name="La monnaye", city="Saint-Loup-Cammas")
-    street1 = factory(name="rue de la monnaie", city="Paris", importance=1)
-    street2 = factory(name="rue de la monnaie", city="Condom", importance=0.9)
-    results = scripts.manual_scan(keys=["w|monnaie", "w|rue", "w|de"], args=[2])
-    assert results == [
-        "d|{}".format(street1["_id"]).encode(),
-        "d|{}".format(street2["_id"]).encode(),
-    ]
-
-
-def test_manual_scan_with_filter(factory):
-    vitry = factory(name="Vitry", type="city")
-    factory(name="La monnaye", city="Saint-Loup-Cammas")
-    street1 = factory(name="rue de la monnaie", city="Paris", importance=1)
-    street2 = factory(name="rue de la monnaie", city="Condom", importance=0.9)
-    results = scripts.manual_scan(keys=["w|rue", "w|de", "f|type|street"], args=[2])
-    assert results == [
-        "d|{}".format(street1["_id"]).encode(),
-        "d|{}".format(street2["_id"]).encode(),
-    ]
-    results = scripts.manual_scan(keys=["w|rue", "w|de", "f|type|whatever"], args=[2])
-    assert results == []
-    results = scripts.manual_scan(keys=["w|vitry", "f|type|city"], args=[2])
-    assert results == ["d|{}".format(vitry["_id"]).encode()]
+from addok.helpers.index import name_scores
 
 
 def test_zinter(factory):
@@ -311,3 +284,60 @@ def test_gather_many_completions():
     )
     assert (count, left) == (9001, [])
     assert DB.zscore("dest", "d|shared") == 8999
+
+
+def test_zinter_reads_names_when_all_the_sets_are_large():
+    # The best ones of "loire" have a name of one word, too short to have both.
+    DB.zadd("w|loire", {**{f"d{i}": 4.1 for i in range(4000)}, "street": 2})
+    DB.zadd("w|rue", {**{f"r{i}": 2 for i in range(4000)}, "street": 2})
+    args = ["tmp", 10, 100, 1, *name_scores(2, 2)]
+    results = scripts.zinter(keys=["w|loire", "w|rue"], args=args)
+    assert results == [b"street"]
+
+
+def test_zinter_reads_names_with_filter(factory):
+    street = factory(name="rue de paris", type="street", city="Cergy")
+    factory(name="rue de paris", type="locality", city="Lille")
+    for name in ("rue haute", "rue basse"):
+        factory(name=name, type="street")
+    keys = ["w|rue", "w|de", "f|type|street"]
+    results = scripts.zinter(keys=keys, args=["tmp", 10, 2, 1, *name_scores(2, 2)])
+    assert results == [f"d|{street['_id']}".encode()]
+
+
+@pytest.mark.parametrize("wanted,expected", [(1, ["other"]), (2, ["street", "other"])])
+def test_zinter_intersects_large_sets_when_too_few_names_are_read(wanted, expected):
+    # Too many names of two words to read them all, and "street" is among the last.
+    names = [f"n{i:05}" for i in range(10001)]
+    DB.zadd("w|rue", {**{f"r{n}": 2.04 for n in names}, "street": 2, "other": 2.05})
+    DB.zadd("w|haute", {**{f"h{n}": 2.04 for n in names}, "street": 2, "other": 1.5})
+    args = ["tmp", 10, 100, wanted, *name_scores(2, 2)]
+    results = scripts.zinter(keys=["w|rue", "w|haute"], args=args)
+    assert [r.decode() for r in results] == expected
+
+
+def test_zinter_does_not_read_large_filters_alone(factory):
+    for name in ("rue haute", "rue basse", "rue neuve"):
+        factory(name=name, type="street")
+    for limit, count in ((3, 0), (4, 3)):
+        results = scripts.zinter(keys=["f|type|street"], args=["tmp", 10, limit, 1])
+        assert len(results) == count
+
+
+@pytest.mark.parametrize(
+    "enough,scores,expected",
+    [
+        # One is found where the words matter most, but its name does not have both.
+        (2, name_scores(2, 2), [b"region", b"street"]),
+        (0, name_scores(2, 2), [b"region"]),
+        # The length of the names is unknown.
+        (1, [], [b"region", b"street"]),
+    ],
+)
+def test_zinter_intersects_when_no_name_has_all_the_words(enough, scores, expected):
+    longer = {f"n{i:04}": 1.34 for i in range(4000)}
+    DB.zadd("w|rue", {**longer, "region": 2, "street": 1.33})
+    DB.zadd("w|haute", {f"h{i:04}": 1.34 for i in range(4000)})
+    DB.zadd("w|haute", {"region": 1.5, "street": 1.33})
+    args = ["tmp", 10, 100, enough, *scores]
+    assert scripts.zinter(keys=["w|rue", "w|haute"], args=args) == expected

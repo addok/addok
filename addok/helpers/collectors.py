@@ -4,7 +4,6 @@ from itertools import product
 from addok.config import config
 from addok.db import DB
 from addok.helpers import keys as dbkeys
-from addok.helpers import scripts
 from addok.helpers.nearby import add_nearby
 from addok.pairs import pair_key
 
@@ -29,60 +28,15 @@ def no_available_tokens_abort(helper):
 def only_commons(helper):
     if helper.only_commons:
         # Only common terms, shortcut to search
-        keys = [t.db_key for t in helper.tokens]
-        if len(keys) == 1:
-            helper.add_to_bucket(keys)
+        keys = [t.db_key for t in helper.common]
         if helper.has_center:
-            words = sorted(helper.tokens, key=lambda t: t.frequency)
-            around = [t.db_key for t in words] + helper.filters
-            add_nearby(helper, (around, ()))
-            if helper.nearby_full and helper.bucket_dry:
-                # Only the best others are useful: first try a scan, because an
-                # intersection of frequent words is slow.
-                ids = scripts.manual_scan(keys=around, args=[helper.enough])
-                helper.bucket.update(ids)
-                helper.debug("%s results after scan", len(helper.bucket))
-        if helper.bucket_dry and len(keys) > 1:
-            # Scan the less frequent token.
-            helper.tokens.sort(key=lambda t: t.frequency)
-            keys = [t.db_key for t in helper.tokens]
-            first = helper.tokens[0]
-            
-            if first.frequency < config.INTERSECT_LIMIT:
-                # Case 1: Token is small enough → use Redis intersect
-                helper.debug("Under INTERSECT_LIMIT, force intersect.")
-                helper.add_to_bucket(keys)
-            elif helper.filters:
-                # Case 2: Token is large BUT we have filters to consider
-                all_keys = keys + helper.filters
-                min_filter_size = min(DB.scard(k) for k in helper.filters)
-                
-                if min_filter_size < first.frequency:
-                    # Filter is more selective than token → use Redis intersect
-                    helper.debug(
-                        "Filter (%s) more selective than token (%s), use intersect",
-                        min_filter_size, first.frequency
-                    )
-                    helper.add_to_bucket(all_keys)
-                else:
-                    # Both token and filter are large → manual scan
-                    helper.debug(
-                        "Token (%s) and filter (%s) both large, manual scan",
-                        first.frequency, min_filter_size
-                    )
-                    ids = scripts.manual_scan(keys=all_keys, args=[helper.wanted])
-                    helper.bucket.update(ids)
-                    helper.debug("%s results after scan", len(helper.bucket))
-            else:
-                # Case 3: Token is large, no filter → manual scan
-                helper.debug("INTERSECT_LIMIT hit, manual scan on '%s'", first)
-                ids = scripts.manual_scan(keys=keys, args=[helper.wanted])
-                helper.bucket.update(ids)
-                helper.debug("%s results after scan", len(helper.bucket))
-        if helper.bucket_empty and helper.geohash_key:
-            # An empty bucket would make the next collectors run slow lookups.
-            helper.debug("Nothing found by the scan, look in the finest cells")
-            helper.add_to_bucket([*around, helper.geohash_key])
+            add_nearby(helper, (keys + helper.filters, ()))
+        limit = config.BUCKET_MAX
+        if helper.autocomplete:
+            # Leave room for the completions of the last word: "saint" is a word, and
+            # the beginning of "saintes".
+            limit = max(helper.wanted, limit // 2)
+        helper.add_to_bucket(keys, limit)
         return helper.nearby_full
 
 
@@ -97,8 +51,8 @@ def bucket_with_meaningful(helper):
                 break  # We want only one more.
     helper.keys = [t.db_key for t in helper.meaningful]
     if helper.bucket_empty:
-        # One pass with the full limit: zinter.lua computes the whole
-        # intersection whatever the limit.
+        # One pass with the full limit: zinter.lua does the same work whatever
+        # the limit.
         helper.new_bucket(helper.keys)
         if (
             not helper.autocomplete

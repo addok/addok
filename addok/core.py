@@ -8,6 +8,7 @@ from .config import config
 from .db import DB
 from .ds import get_document, get_documents
 from .helpers import haversine_distance, keys as dbkeys, scripts
+from .helpers.index import name_scores
 from .helpers.nearest import Nearest
 from .helpers.text import ascii
 
@@ -368,7 +369,11 @@ class Search(BaseHelper):
                     keys = words + list(keys - set(words))
                     ids = scripts.zinter_top(keys=keys, args=[self.pid, limit])
                 else:
-                    ids = scripts.zinter(keys=keys, args=[self.pid, limit])
+                    # Near the center, the others do not deserve a slow intersection.
+                    enough = 0 if self.nearby_full else self.enough
+                    args = [self.pid, limit, config.INTERSECT_LIMIT, enough]
+                    args += name_scores(len(words), len(self.tokens))
+                    ids = scripts.zinter(keys=sorted(keys), args=args)
         if len(ids) >= limit:
             # Truncated: maybe not all of them are worth scoring, see candidates.
             self.others.update(ids[self.enough :])

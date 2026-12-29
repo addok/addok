@@ -10,6 +10,7 @@ from addok.helpers import (
     check_geo_distance_scale,
     collectors,
     haversine_distance,
+    scripts,
 )
 
 
@@ -173,95 +174,56 @@ def test_should_use_filter_if_only_common_terms(factory, config):
     assert street3["id"] not in ids
 
 
-def test_should_use_intersect_if_filter_smaller_than_token(factory, config, monkeypatch):
-    """Test that Redis intersect is used when filter is more selective than token.
-
-    Even if token frequency exceeds INTERSECT_LIMIT, if the filter size is smaller
-    than the token frequency, we should use Redis intersection instead of manual scan.
-    """
+def test_filter_is_used_with_large_sets(factory, config):
     config.COMMON_THRESHOLD = 2
-    config.INTERSECT_LIMIT = 2  # Very low to force manual scan normally
-    config.BUCKET_MAX = 10
-
-    # Track which strategy was used by mocking the manual_scan script
-    manual_scan_called = []
-    from addok.helpers import scripts
-    original_manual_scan = scripts.manual_scan
-    def mock_manual_scan(*args, **kwargs):
-        manual_scan_called.append(True)
-        return original_manual_scan(*args, **kwargs)
-    monkeypatch.setattr(scripts, 'manual_scan', mock_manual_scan)
-
-    # Create streets with common terms
-    street1 = factory(name="rue de la monnaie", city="Vitry", type="street")
-    street2 = factory(name="rue de la monnaie", city="Paris", type="street")
-    street3 = factory(name="rue de la republique", city="Lyon", type="street")
-    # Create cities (different type filter)
-    city1 = factory(name="La monnaie", type="city")
-    city2 = factory(name="La poste", type="city")
-
-    # Search with a filter that has fewer items than the common token
-    # "la" is very common (>2), but type=city filter has only 2 items
-    results = search("la", type="city")
-    ids = [r.id for r in results]
-
-    # Should find cities, not streets (even though "la" is in both)
-    assert city1["id"] in ids
-    assert city2["id"] in ids
-    assert street1["id"] not in ids
-    assert street2["id"] not in ids
-    assert street3["id"] not in ids
-
-    # Verify that manual_scan was NOT called (intersect was used instead)
-    assert not manual_scan_called, "manual_scan should not be called when filter is smaller than token"
+    config.INTERSECT_LIMIT = 3
+    street = factory(name="rue de la monnaie", city="Vitry", type="street")
+    city = factory(name="La monnaie", type="city")
+    factory(name="La monnaie", type="locality")
+    factory(name="rue des lilas", type="street")
+    factory(name="rue des roses", type="street")
+    assert [r.id for r in search("la monnaie", type="street")] == [street["id"]]
+    assert [r.id for r in search("la monnaie", type="city")] == [city["id"]]
 
 
-def test_should_use_manual_scan_if_both_token_and_filter_large(factory, config, monkeypatch):
-    """Test that manual scan is used when both token and filter are large.
-
-    When both token frequency and filter size exceed INTERSECT_LIMIT,
-    and the filter is NOT more selective than the token, manual scan should be used.
-    """
+def test_names_are_found_when_the_boost_is_computed(factory, config):
     config.COMMON_THRESHOLD = 2
-    config.INTERSECT_LIMIT = 2  # Very low threshold
+    config.INTERSECT_LIMIT = 2
+    config.FIELDS = [{"key": "name", "boost": lambda doc: 4}, {"key": "city"}]
+    cities = ("Lille", "Caen", "Brest")
+    streets = {factory(name="rue du centre", city=city)["id"] for city in cities}
+    assert {r.id for r in search("rue du centre")} == streets
+
+
+def test_word_typed_twice_does_not_hide_the_street(factory, config):
+    config.COMMON_THRESHOLD = 2
+    config.INTERSECT_LIMIT = 2
+    street = factory(name="rue du val")
+    factory(name="rue du valais inferieur du haut")
+    factory(name="rue du dunois")
+    assert search("rue du du val", autocomplete=False)[0].id == street["id"]
+
+
+def test_frequent_word_is_also_completed(factory, config):
+    config.COMMON_THRESHOLD = 10
     config.BUCKET_MAX = 10
-    # This test is about how candidates are collected, not how they score:
-    # "la" alone scores too low against "La rue City1" to pass MIN_SCORE.
+    for i in range(15):
+        factory(name=f"rue de la gare de saint ville{i}", importance=1)
+    expected = factory(name="rue de saintes")
+    results = search("rue de saint", limit=5, autocomplete=True)
+    assert results[0].id == expected["id"]
+
+
+def test_word_of_a_region_is_found_in_a_name(factory, config):
+    # Many documents have "loire", but because of their region.
+    config.COMMON_THRESHOLD = 5
+    config.INTERSECT_LIMIT = 10
     config.MIN_SCORE = 0
-
-    # Track if manual_scan was called, and what it returned
-    manual_scan_called = []
-    from addok.helpers import scripts
-    original_manual_scan = scripts.manual_scan
-    def mock_manual_scan(*args, **kwargs):
-        ids = original_manual_scan(*args, **kwargs)
-        manual_scan_called.append(ids)
-        return ids
-    monkeypatch.setattr(scripts, 'manual_scan', mock_manual_scan)
-
-    # Create items to make token "la" common but with LESS frequency than filter
-    # Token "la" will have 3 occurrences
-    la_rue = factory(name="La rue", city="City1", type="street")
-    factory(name="La place", city="City2", type="locality")
-    factory(name="La avenue", city="City3", type="way")
-    # Create many streets (filter will be larger: 5 items)
-    factory(name="Rue principale", city="City4", type="street")
-    factory(name="Rue secondaire", city="City5", type="street")
-    factory(name="Rue tertiaire", city="City6", type="street")
-    factory(name="Rue autre", city="City7", type="street")
-
-    # Now: token "la" has 3 occurrences (>2), filter "street" has 5 items (>2 and >3)
-    # Both exceed INTERSECT_LIMIT but filter is LARGER than token
-    # So manual scan should be used
-    results = search("la", type="street")
-
-    # Only the street containing "la" matches, whatever the strategy
-    assert [r.id for r in results] == [la_rue["id"]]
-
-    # Verify that manual_scan WAS called (filter larger than token)
-    assert manual_scan_called, "manual_scan should be called when filter is larger than token"
-    # The results above may come from an earlier step: check the scan itself
-    assert manual_scan_called == [[f"d|{la_rue['_id']}".encode()]]
+    for i in range(20):
+        factory(name="rue de la flore", city=f"Ville{i}", context="Loire", importance=1)
+    expected = factory(name="rue de la loire", city="Angouleme", importance=1)
+    for query in ("rue de la loire", "rue de la loire brizjzzj"):
+        assert search(query, autocomplete=False)[0].id == expected["id"]
 
 
 def test_not_found_term_is_autocompleted(factory, config):
@@ -1313,3 +1275,95 @@ def test_two_unknown_words_should_not_stop_the_search(factory, config, autocompl
     near = factory(name="impasse de la marti", lat=north(4), lon=2)
     results = search("impass ede la marti", lat=40, lon=2, autocomplete=autocomplete)
     assert results[0].id == near["id"]
+
+
+@pytest.fixture
+def frequent_words(factory, config):
+    """More streets with "rue" and "de" than a search can score."""
+    config.COMMON_THRESHOLD = 10
+    config.BUCKET_MAX = 10
+    for i in range(15):
+        factory(name=f"rue de ville{i}", lat=43, lon=5, importance=1)
+
+
+def test_unknown_word_is_corrected_among_frequent_words(factory, frequent_words):
+    expected = factory(name="rue de tinseau")
+    results = search("rue de tinseua")
+    assert results[0].id == expected["id"]
+
+
+def test_first_letters_of_a_word_are_not_corrected(factory, config):
+    config.COMMON_THRESHOLD = 10
+    config.BUCKET_MAX = 10
+    for i in range(12):
+        factory(name="rue de sir john", city=f"Ville{i}")
+    factory(name="rue de siam", importance=1)
+    assert search("rue de si")[0].name == "rue de siam"
+
+
+def test_all_the_corrected_streets_are_not_lost(factory, frequent_words):
+    for i in range(12):
+        factory(name="rue de tinseau", city=f"Ville{i}")
+    results = search("rue de tinseua", limit=5)
+    assert len(results) == 5
+    assert {r.name for r in results} == {"rue de tinseau"}
+
+
+def test_street_near_the_center_is_found_along_with_corrected_ones(
+    factory, frequent_words
+):
+    for i in range(12):
+        factory(name="rue de menhir", city=f"Ville{i}", lat=43, lon=5)
+    near = factory(name="rue de manoir", lat=north(2), lon=2)
+    # One letter away from "menhir", two from "manoir".
+    results = search("rue de manhir", lat=40, lon=2, limit=5)
+    assert results[0].id == near["id"]
+
+
+@pytest.mark.parametrize("autocomplete", [True, False])
+def test_misspelled_street_is_found_with_a_wrong_article(
+    factory, config, frequent_words, autocomplete
+):
+    for i in range(10):
+        factory(name=f"route de bourg{i}")
+    for i in range(15):
+        factory(name=f"chemin du bois{i}")
+    factory(name="route du pupion", postcode="79100")
+    expected = factory(name="route de puyraveau", postcode="79100")
+    results = search(
+        "route du pyuraveau", postcode="79100", autocomplete=autocomplete
+    )
+    assert results[0].id == expected["id"]
+
+
+def test_unknown_word_does_not_matter_when_another_is_not_frequent(
+    factory, frequent_words
+):
+    expected = factory(name="rue de tinseau", city="Peltre")
+    results = search("rue de brizjzzj peltre")
+    assert results[0].id == expected["id"]
+
+
+def test_street_near_the_center_is_found_with_an_unknown_word(
+    factory, config, monkeypatch
+):
+    config.COMMON_THRESHOLD = 2
+    near = factory(name="rue des routes", lat=north(2), lon=2)
+    for city in ("Lille", "Caen", "Brest"):
+        far = factory(name="rue des routes", city=city, lat=43, lon=5)
+    # As when only some of the documents are read: see zinter.lua.
+    ids = [f"d|{far['_id']}".encode()]
+    monkeypatch.setattr(scripts, "zinter", lambda keys, args: ids)
+    results = search(
+        "rue des routes brizjzzj", lat=40, lon=2, limit=1, autocomplete=False
+    )
+    assert results[0].id == near["id"]
+
+
+def test_corrected_word_does_not_hide_the_street(factory, config):
+    config.COMMON_THRESHOLD = 2
+    for city in ("Lille", "Caen", "Brest"):
+        factory(name="rue des frances", city=city)
+    factory(name="ancien passage du menhir et de la rue haute des longues frances")
+    results = search("rue des frances menhri", limit=1)
+    assert [r.name for r in results] == ["rue des frances"]

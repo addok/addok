@@ -91,6 +91,7 @@ RESULTS_COLLECTORS_PYPATHS = [
     "addok.helpers.collectors.only_commons",
     "addok.autocomplete.no_meaningful_but_common_try_autocomplete_collector",
     "addok.autocomplete.only_commons_try_autocomplete_collector",
+    "addok.fuzzy.misspelled_among_commons_collector",
     "addok.helpers.collectors.bucket_with_meaningful",
     "addok.helpers.collectors.reduce_with_other_commons",
     "addok.helpers.collectors.ensure_geohash_results_are_included_if_center_is_given",  # noqa
