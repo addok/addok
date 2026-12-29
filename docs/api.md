@@ -129,7 +129,7 @@ To find the address of the coordinates of each row, the file needs the columns `
     curl -F data=@points.csv http://localhost:7878/reverse/csv/
 
 It suits files up to about 10,000 rows. The page of the plugin gives all the parameters, and there
-are [examples](examples.md#geocoding-a-whole-file) in Python and JavaScript.
+is a complete [example](examples.md#geocoding-a-whole-file).
 
 ### /health
 
