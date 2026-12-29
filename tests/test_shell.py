@@ -145,3 +145,19 @@ class TestShellFilterParsing:
 def test_strdistance_shows_the_text_score_of_searches(capsys):
     Cmd().onecmd("STRDISTANCE rue des lilas|porte des lilas")
     assert "0.625" in capsys.readouterr().out
+
+
+@pytest.mark.parametrize("options", [
+    "CENTER 48.457 -2.126",
+    "CENTER=48.457 -2.126",
+    "CENTER 48.457 -2.126 LIMIT 1",
+    "LIMIT 1 CENTER 48.457 -2.126 TYPE street",
+])
+def test_search_with_a_center(options, factory, capsys, monkeypatch):
+    # Do not change the history of the person who runs the tests.
+    monkeypatch.setattr(Cmd, "_init_history_file", lambda self: None)
+    factory(name="rue des lilas", city="Paris", type="street", lat=48.85, lon=2.35)
+    factory(name="rue des lilas", city="Aucaleuc", type="street", lat=48.457, lon=-2.126)
+    Cmd().onecmd(f"SEARCH rue des lilas {options}")
+    results = [r for r in capsys.readouterr().out.splitlines() if "rue des lilas" in r]
+    assert "Aucaleuc" in results[0]

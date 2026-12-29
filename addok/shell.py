@@ -143,8 +143,9 @@ class Cmd(cmd.Cmd):
                 )
 
     @staticmethod
-    def _match_option(key, string):
-        matchs = re.findall("{}[= ][^ ]*".format(key), string)
+    def _match_option(key, string, values=1):
+        pattern = "{}[= ][^ ]*".format(key) + " +[^ ]+" * (values - 1)
+        matchs = re.findall(pattern, string)
         option = None
         if matchs:
             option = matchs[0]
@@ -217,7 +218,7 @@ class Cmd(cmd.Cmd):
             query, limit = self._match_option("LIMIT", query)
             limit = int(limit)
         if "CENTER" in query:
-            query, center = self._match_option("CENTER", query)
+            query, center = self._match_option("CENTER", query, values=2)
             lat, lon = center.split()
             lat = float(lat)
             lon = float(lon)
