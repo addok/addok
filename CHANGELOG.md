@@ -8,6 +8,7 @@
 - addok stops at startup with a `GEOHASH_PRECISION` other than 7 or 8, unless `GEOHASH_COARSE_PRECISIONS` is set to match it.
 - `/reverse` orders its results by distance only: a score added by a custom function of `REVERSE_RESULT_PROCESSORS_PYPATHS` no longer changes their order.
 - `addok.helpers.results.adjust_scores` is removed: addok does not start with a `SEARCH_RESULT_PROCESSORS_PYPATHS` that still lists it. `IMPORTANCE_WEIGHT_WITH_CENTER` replaces it.
+- The answers of the API no longer have `version`, nor `attribution` and `licence` when they are not set: `ATTRIBUTION` and `LICENCE` have no default value any more.
 
 ### Changes
 
