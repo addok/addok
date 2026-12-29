@@ -36,7 +36,12 @@ To deactivate auto save for the running instance, type:
 redis-cli config set save ""
 ```
 
-If you want to do it for good, comment the `save` lines in the redis conf.
+If you want to do it for good, put this line in the configuration file of Redis, in place of the
+other `save` lines. Removing them is not enough, as Redis then uses its default values:
+
+```
+save ""
+```
 
 This is the perfect setting for running Addok. But remember that the configuration
 if for the Redis instance, so if you have other services than Addok using it,
