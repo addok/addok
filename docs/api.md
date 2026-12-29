@@ -1,11 +1,10 @@
 # API
 
-Addok exposes an very minimal WSGI interface, you can run it with gunicorn
-for example:
+Addok is a WSGI application, that you can run with gunicorn for example:
 
     gunicorn addok.http.wsgi
 
-For debug, you can run the simple Werkzeug server:
+To try it on your machine, there is also a simple server, which handles one request at a time:
 
     addok serve
 
@@ -18,7 +17,7 @@ Issue a full text search.
 #### Parameters
 
 - **q** *(required)*: string to be searched
-- **limit**: limit the number of results (default: 5)
+- **limit**: number of results to return, from 1 to 100 (default: 5)
 - **autocomplete**: activate or deactivate the autocompletion (default: 1)
 - **lat**/**lon**: define a center for giving priority to results close to this
   center (**lng** is also accepted instead of **lon**)
@@ -136,3 +135,26 @@ is a complete [example](examples.md#geocoding-a-whole-file).
 Tells whether searches can work, to monitor an instance. It answers 200, or 503 with the
 reason: Redis is unavailable or still loading its data, the index is empty, or the documents
 cannot be found.
+
+## Errors
+
+An error has a JSON body that tells the reason, sometimes with more details:
+
+```
+{
+    "title": "Invalid parameter",
+    "description": "The \"limit\" parameter is invalid. out of range (1..100)"
+}
+```
+
+| Status | Reason |
+|---|---|
+| 400 | A parameter is missing, or its value is not accepted. |
+| 413 | The search is longer than [QUERY_MAX_LENGTH](config.md#query_max_length-int), 200 characters by default. |
+| 500 | Addok could not search, for example because Redis is unavailable: see [/health](#health). |
+
+These are not errors, and answer 200:
+
+- a search that finds nothing: the list of `features` is empty;
+- a parameter that addok does not know, such as a filter that is not in
+  [FILTERS](config.md#filters-list): it is ignored.
