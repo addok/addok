@@ -134,3 +134,9 @@ Multi-value filters (with OR logic) are supported the same way as in `/search/`.
 See [Multi-value filters](#multi-value-filters) above for details.
 
 Same response format as the `/search/` endpoint.
+
+### /health
+
+Tells whether searches can work, to monitor an instance. It answers 200, or 503 with the
+reason: Redis is unavailable or still loading its data, the index is empty, or the documents
+cannot be found.

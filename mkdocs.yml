@@ -16,7 +16,7 @@ nav:
     - Shell: shell.md
     - Changelog: changelog.md
   - How it works:
-    - Concepts: concepts.md
+    - Overview: how-it-works.md
     - Indexing: indexing.md
     - Searching: searching.md
     - Ranking: scoring.md

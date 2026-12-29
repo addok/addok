@@ -15,7 +15,7 @@ Addok works with Redis as backend.
 - it's extendable by plugins
 - it's open source
 
-Start by [installing it](install.md) and understand underlying [concepts](concepts.md).
+Start by [installing it](install.md) and understand [how it works](how-it-works.md).
 
 ## Show me the code
 

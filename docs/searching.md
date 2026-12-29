@@ -159,6 +159,13 @@ Each collector has its own heuristic, for example:
   tokens
 - …
 
+### Words in many documents
+
+- For **common tokens** (e.g., "rue", "de") with millions of occurrences, Redis intersection can be slow
+- When all the tokens are above `INTERSECT_LIMIT` (default: 100,000), Addok only reads the most important documents of the rarest token, and the names that are long enough to hold all the tokens. It uses the intersection when this does not find enough documents
+- As soon as one token is below this limit, or one **filter** is smaller than all the tokens → use Redis intersection
+- A **filter** above this limit is never searched alone, when no document has the other tokens
+
 ## Filters
 
 Filters are also indexed as `set` in Redis, and are used in the intersect when

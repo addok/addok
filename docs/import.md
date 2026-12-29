@@ -1,5 +1,7 @@
 # Batch importing data in Addok
 
+Even once loaded, data should not be considered as your reference but versatile, each reindexation requires initial source files to be loaded again.
+
 ## Import format
 
 By default, Addok expect a [line delimited JSON stream](http://en.wikipedia.org/wiki/JSON_Streaming)
