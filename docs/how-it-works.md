@@ -6,7 +6,7 @@ Addok is a [geocoder](https://en.wikipedia.org/wiki/Geocoding). It allows to loo
 
 Each document goes through several processors defined in your [configuration file](config.md). There are two main steps to handle a document: strings preparation and indexes computation.
 
-The document is split into tokens (by default words but it can be trigrams when using [addok-trigrams](https://github.com/addok/addok-trigrams) plugin). Each token becomes an item in a [Redis sorted set](https://redis.io/topics/data-types#sorted-sets) storing the list of documents containing that token. Filters and geographical properties will be stored as Redis sets. A search query consists of intersections of these defined sets.
+The document is split into tokens (by default words but it can be trigrams when using [addok-trigrams](https://github.com/addok/addok-trigrams) plugin). Each token becomes an item in a [Redis sorted set](https://redis.io/docs/latest/develop/data-types/sorted-sets/) storing the list of documents containing that token. Filters and geographical properties will be stored as Redis sets. A search query consists of intersections of these defined sets.
 
 See [how addok indexes](indexing.md).
 

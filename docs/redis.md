@@ -1,18 +1,24 @@
-# Configuring Redis
+# Tuning Redis
 
-Configuring Redis can significantly improve Addok.
+Addok keeps its index in Redis. This page tells **what is stored there**, **when to save it to
+disk**, and what to check before going live.
 
-Generic tips from the official doc [this topic](https://redis.io/topics/admin).
-
-See also the [configuration reference](https://redis.io/topics/config).
-
-On Linux, the default configuration file path is `/etc/redis/redis.conf`.
+It only covers what is specific to addok. For the rest, see the documentation of Redis on its
+[administration](https://redis.io/docs/latest/operate/oss_and_stack/management/admin/) and its
+[configuration file](https://redis.io/docs/latest/operate/oss_and_stack/management/config/), which
+usually is `/etc/redis/redis.conf` on Linux.
 
 ## What Redis stores
 
-By default, a Redis database° stores indexes while another one is storing raw documents. All data stored into Redis means it is stored into memory. To save memory, you can keep the documents in SQLite, with the plugin [addok-sqlite-store](https://github.com/addok/addok-sqlite-store).
+By default, addok uses two databases of Redis:
 
-° addok has also been tested with Redis fork like KeyDB. All references to Redis in this documentation also apply to KeyDB.
+- **the index**, in database 0,
+- **the documents** you imported, in database 1.
+
+**Redis keeps all of it in memory.** To use less of it, you can store the documents in SQLite, with
+the plugin [addok-sqlite-store](https://github.com/addok/addok-sqlite-store).
+
+To use other databases, or another server, see [the variables for Redis](config.md#variables-for-redis).
 
 ## Persistence
 
@@ -57,4 +63,4 @@ You can either:
 ## Security
 
 Before going live, make sure to have a look at
-[the security page](https://redis.io/topics/security).
+[the security page](https://redis.io/docs/latest/operate/oss_and_stack/management/security/).
