@@ -1,6 +1,6 @@
 # 🏠 Addok
 
-**A blazing fast address search engine. Made for addresses, optimized for addresses, nothing but addresses.**
+**A blazing fast geocoder. Made for addresses, and for any place that has a name and coordinates.**
 
 Addok is a powerful geocoding engine that indexes your address data and exposes it through a clean HTTP API. Built with performance in mind, it handles typos, autocomplete, and filters with ease.
 
