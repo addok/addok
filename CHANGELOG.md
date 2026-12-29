@@ -160,7 +160,7 @@ The 1.0.0 has been a big rewrite, with main features:
   result postprocessing
 
 It contains many breaking changes. Best option when possible is to restart
-from scratch (see the [tutorial](http://addok.readthedocs.io/en/latest/tutorial/))
+from scratch (see the [installation](http://addok.readthedocs.io/en/latest/install/))
 and reindex everything.
 
 ### Breaking changes
@@ -183,9 +183,6 @@ and reindex everything.
 - added `quote` parameter for CSV endpoints (now in addok-csv plugin)
 - addok now tries to read config from `/etc/addok/addok.conf` as fallback
 - `SMALL_BUCKET_LIMIT` is now a setting
-
-Also check the new [FAQ](http://addok.readthedocs.io/en/latest/faq/) section
-in the documentation.
 
 
 ## 0.5.0
