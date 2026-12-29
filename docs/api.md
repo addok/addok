@@ -115,6 +115,22 @@ See [Multi-value filters](#multi-value-filters) above for details.
 
 Same response format as the `/search/` endpoint.
 
+### /search/csv/ and /reverse/csv/
+
+The [addok-csv](https://github.com/addok/addok-csv) plugin adds these two endpoints, to geocode a
+CSV file in one request. They return the same file, with the results in new columns.
+
+To search for the address of each row, give the columns that hold it:
+
+    curl -F data=@addresses.csv -F columns=street -F columns=city http://localhost:7878/search/csv/
+
+To find the address of the coordinates of each row, the file needs the columns `lat` and `lon`:
+
+    curl -F data=@points.csv http://localhost:7878/reverse/csv/
+
+It suits files up to about 10,000 rows. The page of the plugin gives all the parameters, and there
+are [examples](examples.md#geocoding-a-whole-file) in Python and JavaScript.
+
 ### /health
 
 Tells whether searches can work, to monitor an instance. It answers 200, or 503 with the
