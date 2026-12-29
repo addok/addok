@@ -10,7 +10,7 @@ On Linux, the default configuration file path is `/etc/redis/redis.conf`.
 
 ## What Redis stores
 
-By default, a Redis database° stores indexes while another one is storing raw documents. All data stored into Redis means it is stored into memory. You can install a [plugin](plugins.md) to keep documents within another database engine (SQLite or PostgreSQL for instance) to save memory.
+By default, a Redis database° stores indexes while another one is storing raw documents. All data stored into Redis means it is stored into memory. To save memory, you can keep the documents in SQLite, with the plugin [addok-sqlite-store](https://github.com/addok/addok-sqlite-store).
 
 ° addok has also been tested with Redis fork like KeyDB. All references to Redis in this documentation also apply to KeyDB.
 

@@ -93,7 +93,6 @@ Extend Addok with plugins for your specific needs:
 - **[addok-csv](https://github.com/addok/addok-csv)**: Batch CSV geocoding via HTTP
 - **[addok-trigrams](https://github.com/addok/addok-trigrams)**: Trigram-based indexing
 - **[addok-sqlite-store](https://github.com/addok/addok-sqlite-store)**: SQLite storage backend
-- **[addok-psql](https://github.com/addok/addok-psql)**: PostgreSQL storage backend
 
 [Discover all plugins](http://addok.readthedocs.io/en/latest/plugins/)
 

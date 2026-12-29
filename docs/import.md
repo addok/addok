@@ -118,12 +118,6 @@ Then you need to index ngrams:
     addok ngrams
 
 
-## Import from PostgreSQL
-
-
-See [addok-psql](https://github.com/addok/addok-psql) plugin.
-
-
 ## Read from stdin
 
 `import` command can read from stdin, for example:
