@@ -73,7 +73,7 @@ must comply to Falcon's contract:
 class MyFalconView:
 
     def on_get(self, req, resp, myparameter):
-        resp.body = do_something(myparameter)
+        resp.text = do_something(myparameter)
         resp.status = 200
         resp.content_type = 'text/html'
 
