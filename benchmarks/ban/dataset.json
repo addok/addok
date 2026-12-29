@@ -9,7 +9,7 @@
   "plugins": ["addok-fr", "addok-france"],
   "series": {
     "complete": "Full addresses (number, street, postcode, city), and without postcode, from housenumbers drawn uniformly from the export.",
-    "degraded": "Addresses with a typo, in upper case without accents, abbreviated (r, av, bd, st…), city first, or with extra words (company, building, CEDEX…).",
+    "degraded": "Addresses with a typo, in upper case without accents, abbreviated (r, av, bd, st…), city first, or with extra words (company, building, CEDEX…). Then with a CEDEX code, which is not in the data: a city alone (59451 Bailleul Cedex), after a post office box, or when several cities have this name and the department tells which one, and a full address.",
     "generic": "Street, locality and municipality names alone, many shared by several places; street names with a postcode; municipalities that have several postcodes, with one of the others than the first (33800 Bordeaux); postcodes of Paris, Lyon and Marseille, whose right answer is the arrondissement (75016 Paris), or the whole city (75000 Paris).",
     "filters": "Filters matching the query (street name with type=street, full address with housenumber, locality name with locality), several types at once, citycode, postcode.",
     "frequent-filters": "Frequent words (rue, chemin, saint, le, la…) with type, citycode and postcode filters, smaller or larger than the words.",
