@@ -425,12 +425,12 @@ Values are automatically deduplicated, sorted, and trimmed of whitespace.
 
 #### MAX_FILTER_VALUES (int)
 
-Maximum number of values in a multi-value filter (e.g., `type=street city locality`).
+Maximum number of values in a multi-value filter (e.g., `type=street+city+locality`).
 Prevents performance issues with OR filters.
 
     MAX_FILTER_VALUES = 10
 
-Example: `?type=v1 v2 v3...v15` only considers the first 10 unique values.
+Example: `?type=v1+v2+v3...+v15` only considers the first 10 unique values.
 
 #### PROCESSORS_PYPATHS (iterable of Python paths)
 Define the various functions to preprocess the text, before indexing and
