@@ -30,5 +30,10 @@ See [how addok ranks the results](scoring.md).
 
 ## Going further
 
-- [Addok presentation](https://speakerdeck.com/yohanboniface/addok-presentation)
-- [Sous le capot du géocodeur addok](https://cq94.medium.com/sous-le-capot-du-g%C3%A9ocodeur-addok-398ce9b2b1fa) (in French)
+These two were written for **much older versions of addok**. They are still useful to get the main
+ideas, but many details have changed since.
+
+- [Addok presentation](https://speakerdeck.com/yohanboniface/addok-presentation) (slides, December
+  2016)
+- [Sous le capot du géocodeur addok](https://cq94.medium.com/sous-le-capot-du-g%C3%A9ocodeur-addok-398ce9b2b1fa)
+  (article in French, May 2018)
