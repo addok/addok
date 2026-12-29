@@ -1498,3 +1498,203 @@
 {"category": "degraded-extra-words", "search": {"query": "104 Rue de la Gare 05000 La Freissinouse CEDEX"}}
 {"category": "degraded-extra-words", "search": {"query": "Société Martin 40 Rue de la Marche 86500 Montmorillon"}}
 {"category": "degraded-extra-words", "search": {"query": "Chez M. Durand 38 Rue JEAN MONNET 69170 Tarare"}}
+{"category": "degraded-cedex-city", "search": {"query": "59451 Bailleul Cedex"}, "expected": "59043"}
+{"category": "degraded-cedex-city", "search": {"query": "34326 Sérignan Cedex"}, "expected": "34299"}
+{"category": "degraded-cedex-city", "search": {"query": "64998 Billère Cedex"}, "expected": "64129"}
+{"category": "degraded-cedex-city", "search": {"query": "70460 Héricourt CEDEX"}, "expected": "70285"}
+{"category": "degraded-cedex-city", "search": {"query": "76967 Sotteville-lès-Rouen CEDEX"}, "expected": "76681"}
+{"category": "degraded-cedex-city", "search": {"query": "31783 Saint-Jory Cedex 5"}, "expected": "31490"}
+{"category": "degraded-cedex-city", "search": {"query": "76146 Lillebonne CEDEX"}, "expected": "76384"}
+{"category": "degraded-cedex-city", "search": {"query": "09223 Pamiers Cedex"}, "expected": "09225"}
+{"category": "degraded-cedex-city", "search": {"query": "64826 Biarritz CEDEX"}, "expected": "64122"}
+{"category": "degraded-cedex-city", "search": {"query": "49139 Segré-en-Anjou Bleu CEDEX"}, "expected": "49331"}
+{"category": "degraded-cedex-city", "search": {"query": "49126 Brissac Loire Aubance Cedex"}, "expected": "49050"}
+{"category": "degraded-cedex-city", "search": {"query": "33702 Gujan-Mestras Cedex 3"}, "expected": "33199"}
+{"category": "degraded-cedex-city", "search": {"query": "66469 Rivesaltes Cedex"}, "expected": "66164"}
+{"category": "degraded-cedex-city", "search": {"query": "50653 Cherbourg-en-Cotentin CEDEX"}, "expected": "50129"}
+{"category": "degraded-cedex-city", "search": {"query": "95940 Beauchamp CEDEX"}, "expected": "95051"}
+{"category": "degraded-cedex-city", "search": {"query": "31355 Tournefeuille CEDEX"}, "expected": "31557"}
+{"category": "degraded-cedex-city", "search": {"query": "06970 Nice Cedex"}, "expected": "06088"}
+{"category": "degraded-cedex-city", "search": {"query": "12051 Onet-le-Château Cedex 7"}, "expected": "12176"}
+{"category": "degraded-cedex-city", "search": {"query": "94264 Villejuif CEDEX"}, "expected": "94076"}
+{"category": "degraded-cedex-city", "search": {"query": "42248 Montbrison Cedex 7"}, "expected": "42147"}
+{"category": "degraded-cedex-city", "search": {"query": "56946 Ploërmel Cedex"}, "expected": "56165"}
+{"category": "degraded-cedex-city", "search": {"query": "95594 Sarcelles Cedex"}, "expected": "95585"}
+{"category": "degraded-cedex-city", "search": {"query": "97655 Sainte-Rose CEDEX"}, "expected": "97129"}
+{"category": "degraded-cedex-city", "search": {"query": "35096 Bain-de-Bretagne Cedex 3"}, "expected": "35012"}
+{"category": "degraded-cedex-city", "search": {"query": "92840 Sèvres Cedex"}, "expected": "92072"}
+{"category": "degraded-cedex-city", "search": {"query": "77073 Nemours CEDEX"}, "expected": "77333"}
+{"category": "degraded-cedex-city", "search": {"query": "85729 Talmont-Saint-Hilaire Cedex"}, "expected": "85288"}
+{"category": "degraded-cedex-city", "search": {"query": "77496 Savigny-le-Temple Cedex"}, "expected": "77445"}
+{"category": "degraded-cedex-city", "search": {"query": "97036 Kourou Cedex 6"}, "expected": "97304"}
+{"category": "degraded-cedex-city", "search": {"query": "44524 Rezé CEDEX"}, "expected": "44143"}
+{"category": "degraded-cedex-city", "search": {"query": "49514 Gennes-Val-de-Loire Cedex"}, "expected": "49261"}
+{"category": "degraded-cedex-city", "search": {"query": "34367 Cournonterral CEDEX"}, "expected": "34088"}
+{"category": "degraded-cedex-city", "search": {"query": "73482 Saint-Jean-de-Maurienne CEDEX"}, "expected": "73248"}
+{"category": "degraded-cedex-city", "search": {"query": "62672 Arras Cedex 9"}, "expected": "62041"}
+{"category": "degraded-cedex-city", "search": {"query": "52286 Saint-Dizier CEDEX"}, "expected": "52448"}
+{"category": "degraded-cedex-city", "search": {"query": "16444 La Couronne Cedex"}, "expected": "16113"}
+{"category": "degraded-cedex-city", "search": {"query": "94324 Chennevières-sur-Marne Cedex 4"}, "expected": "94019"}
+{"category": "degraded-cedex-city", "search": {"query": "92874 Suresnes CEDEX"}, "expected": "92073"}
+{"category": "degraded-cedex-city", "search": {"query": "03513 Domérat Cedex 5"}, "expected": "03101"}
+{"category": "degraded-cedex-city", "search": {"query": "91326 Boussy-Saint-Antoine Cedex 6"}, "expected": "91097"}
+{"category": "degraded-cedex-city", "search": {"query": "03195 Cusset Cedex 3"}, "expected": "03095"}
+{"category": "degraded-cedex-city", "search": {"query": "77581 Montévrain Cedex"}, "expected": "77307"}
+{"category": "degraded-cedex-city", "search": {"query": "40211 Saint-Paul-lès-Dax CEDEX"}, "expected": "40279"}
+{"category": "degraded-cedex-city", "search": {"query": "74984 Cranves-Sales Cedex"}, "expected": "74094"}
+{"category": "degraded-cedex-city", "search": {"query": "56291 Larmor-Plage Cedex"}, "expected": "56107"}
+{"category": "degraded-cedex-city", "search": {"query": "13423 Pélissanne Cedex"}, "expected": "13069"}
+{"category": "degraded-cedex-city", "search": {"query": "74044 Sallanches CEDEX"}, "expected": "74256"}
+{"category": "degraded-cedex-city", "search": {"query": "77986 Meaux CEDEX"}, "expected": "77284"}
+{"category": "degraded-cedex-city", "search": {"query": "19965 Malemort Cedex"}, "expected": "19123"}
+{"category": "degraded-cedex-city", "search": {"query": "95153 TAVERNY CEDEX"}, "expected": "95607"}
+{"category": "degraded-cedex-post-office-box", "search": {"query": "BP 8368 97338 Bandraboua Cedex 5"}, "expected": "97602"}
+{"category": "degraded-cedex-post-office-box", "search": {"query": "BP 7042 77788 Avon CEDEX"}, "expected": "77014"}
+{"category": "degraded-cedex-post-office-box", "search": {"query": "BP 1015 67757 Molsheim Cedex"}, "expected": "67300"}
+{"category": "degraded-cedex-post-office-box", "search": {"query": "BP 7883 92832 Levallois-Perret Cedex"}, "expected": "92044"}
+{"category": "degraded-cedex-post-office-box", "search": {"query": "BP 1238 33834 Cestas CEDEX"}, "expected": "33122"}
+{"category": "degraded-cedex-post-office-box", "search": {"query": "BP 9625 13361 Saint-Rémy-de-Provence Cedex 3"}, "expected": "13100"}
+{"category": "degraded-cedex-post-office-box", "search": {"query": "BP 3051 06998 La Trinité Cedex 2"}, "expected": "06149"}
+{"category": "degraded-cedex-post-office-box", "search": {"query": "BP 124 95814 Montmagny Cedex"}, "expected": "95427"}
+{"category": "degraded-cedex-post-office-box", "search": {"query": "BP 4250 68307 Rixheim Cedex 9"}, "expected": "68278"}
+{"category": "degraded-cedex-post-office-box", "search": {"query": "BP 9084 38563 Villefontaine CEDEX"}, "expected": "38553"}
+{"category": "degraded-cedex-post-office-box", "search": {"query": "BP 275 60592 Senlis Cedex 4"}, "expected": "60612"}
+{"category": "degraded-cedex-post-office-box", "search": {"query": "BP 362 95466 Saint-Ouen-l'Aumône CEDEX"}, "expected": "95572"}
+{"category": "degraded-cedex-post-office-box", "search": {"query": "BP 7827 31242 Saint-Gaudens Cedex 9"}, "expected": "31483"}
+{"category": "degraded-cedex-post-office-box", "search": {"query": "BP 8153 24408 Bergerac Cedex"}, "expected": "24037"}
+{"category": "degraded-cedex-post-office-box", "search": {"query": "BP 6955 62004 Oignies CEDEX"}, "expected": "62637"}
+{"category": "degraded-cedex-post-office-box", "search": {"query": "BP 3423 30942 Vauvert CEDEX"}, "expected": "30341"}
+{"category": "degraded-cedex-post-office-box", "search": {"query": "BP 8912 45227 Saint-Jean-de-la-Ruelle CEDEX"}, "expected": "45285"}
+{"category": "degraded-cedex-post-office-box", "search": {"query": "BP 1323 77782 Champs-sur-Marne Cedex"}, "expected": "77083"}
+{"category": "degraded-cedex-post-office-box", "search": {"query": "BP 5248 91762 Soisy-sur-Seine Cedex"}, "expected": "91600"}
+{"category": "degraded-cedex-post-office-box", "search": {"query": "BP 9419 34489 Mèze Cedex 9"}, "expected": "34157"}
+{"category": "degraded-cedex-post-office-box", "search": {"query": "BP 3751 29453 Brest Cedex 4"}, "expected": "29019"}
+{"category": "degraded-cedex-post-office-box", "search": {"query": "BP 9873 95605 Garges-lès-Gonesse Cedex"}, "expected": "95268"}
+{"category": "degraded-cedex-post-office-box", "search": {"query": "BP 8532 95237 Gonesse CEDEX"}, "expected": "95277"}
+{"category": "degraded-cedex-post-office-box", "search": {"query": "BP 8930 57318 Terville Cedex 7"}, "expected": "57666"}
+{"category": "degraded-cedex-post-office-box", "search": {"query": "BP 5909 69694 Écully Cedex"}, "expected": "69081"}
+{"category": "degraded-cedex-post-office-box", "search": {"query": "BP 5015 62419 Longuenesse Cedex 4"}, "expected": "62525"}
+{"category": "degraded-cedex-post-office-box", "search": {"query": "BP 7481 38287 Seyssinet-Pariset Cedex 9"}, "expected": "38485"}
+{"category": "degraded-cedex-post-office-box", "search": {"query": "BP 1851 42992 Riorges CEDEX"}, "expected": "42184"}
+{"category": "degraded-cedex-post-office-box", "search": {"query": "BP 7077 91694 Juvisy-sur-Orge Cedex"}, "expected": "91326"}
+{"category": "degraded-cedex-post-office-box", "search": {"query": "BP 2963 28777 Châteaudun CEDEX"}, "expected": "28088"}
+{"category": "degraded-cedex-post-office-box", "search": {"query": "BP 9201 97027 Les Avirons Cedex 5"}, "expected": "97401"}
+{"category": "degraded-cedex-post-office-box", "search": {"query": "BP 7612 35406 Chantepie Cedex"}, "expected": "35055"}
+{"category": "degraded-cedex-post-office-box", "search": {"query": "BP 1542 49060 Baugé-en-Anjou CEDEX"}, "expected": "49018"}
+{"category": "degraded-cedex-post-office-box", "search": {"query": "BP 6052 13043 Lambesc CEDEX"}, "expected": "13050"}
+{"category": "degraded-cedex-post-office-box", "search": {"query": "BP 2375 57186 Amnéville CEDEX"}, "expected": "57019"}
+{"category": "degraded-cedex-post-office-box", "search": {"query": "BP 5268 91425 Montgeron CEDEX"}, "expected": "91421"}
+{"category": "degraded-cedex-post-office-box", "search": {"query": "BP 6476 13287 Fos-sur-Mer Cedex"}, "expected": "13039"}
+{"category": "degraded-cedex-post-office-box", "search": {"query": "BP 6026 83326 Cavalaire-sur-Mer Cedex"}, "expected": "83036"}
+{"category": "degraded-cedex-post-office-box", "search": {"query": "BP 7033 91965 Évry-Courcouronnes Cedex 1"}, "expected": "91228"}
+{"category": "degraded-cedex-post-office-box", "search": {"query": "BP 1218 97817 Le Tampon Cedex"}, "expected": "97422"}
+{"category": "degraded-cedex-post-office-box", "search": {"query": "BP 8469 41354 Vineuil Cedex"}, "expected": "41295"}
+{"category": "degraded-cedex-post-office-box", "search": {"query": "BP 9051 83105 La Valette-du-Var Cedex"}, "expected": "83144"}
+{"category": "degraded-cedex-post-office-box", "search": {"query": "BP 1575 59256 Wambrechies Cedex"}, "expected": "59636"}
+{"category": "degraded-cedex-post-office-box", "search": {"query": "BP 2602 97929 Pamandzi Cedex 4"}, "expected": "97615"}
+{"category": "degraded-cedex-post-office-box", "search": {"query": "BP 1931 78127 Montigny-le-Bretonneux Cedex 3"}, "expected": "78423"}
+{"category": "degraded-cedex-post-office-box", "search": {"query": "BP 521 34406 Fabrègues Cedex 7"}, "expected": "34095"}
+{"category": "degraded-cedex-post-office-box", "search": {"query": "BP 367 76657 Bolbec CEDEX"}, "expected": "76114"}
+{"category": "degraded-cedex-post-office-box", "search": {"query": "BP 3565 92397 Bois-Colombes Cedex 9"}, "expected": "92009"}
+{"category": "degraded-cedex-post-office-box", "search": {"query": "BP 5804 18732 Saint-Doulchard CEDEX"}, "expected": "18205"}
+{"category": "degraded-cedex-post-office-box", "search": {"query": "BP 2764 64119 Anglet CEDEX"}, "expected": "64024"}
+{"category": "degraded-cedex-shared-name", "search": {"query": "41913 Houssay Cedex"}, "expected": "41102"}
+{"category": "degraded-cedex-shared-name", "search": {"query": "16274 Segonzac Cedex 8"}, "expected": "16366"}
+{"category": "degraded-cedex-shared-name", "search": {"query": "15370 Bonnac Cedex"}, "expected": "15022"}
+{"category": "degraded-cedex-shared-name", "search": {"query": "72777 Maisoncelles CEDEX"}, "expected": "72178"}
+{"category": "degraded-cedex-shared-name", "search": {"query": "40741 Clermont Cedex"}, "expected": "40084"}
+{"category": "degraded-cedex-shared-name", "search": {"query": "36806 Brion Cedex"}, "expected": "36026"}
+{"category": "degraded-cedex-shared-name", "search": {"query": "08769 Sailly CEDEX"}, "expected": "08376"}
+{"category": "degraded-cedex-shared-name", "search": {"query": "02117 Charmes Cedex 1"}, "expected": "02165"}
+{"category": "degraded-cedex-shared-name", "search": {"query": "51949 Changy Cedex 5"}, "expected": "51122"}
+{"category": "degraded-cedex-shared-name", "search": {"query": "01394 Châtenay Cedex"}, "expected": "01090"}
+{"category": "degraded-cedex-shared-name", "search": {"query": "70923 Saint-Germain Cedex"}, "expected": "70464"}
+{"category": "degraded-cedex-shared-name", "search": {"query": "91618 Saint-Aubin Cedex"}, "expected": "91538"}
+{"category": "degraded-cedex-shared-name", "search": {"query": "47246 Lavergne CEDEX"}, "expected": "47144"}
+{"category": "degraded-cedex-shared-name", "search": {"query": "39174 L'Étoile Cedex"}, "expected": "39217"}
+{"category": "degraded-cedex-shared-name", "search": {"query": "89071 Viviers Cedex"}, "expected": "89482"}
+{"category": "degraded-cedex-shared-name", "search": {"query": "47889 Saint-Robert CEDEX"}, "expected": "47273"}
+{"category": "degraded-cedex-shared-name", "search": {"query": "32264 Saint-Martin Cedex"}, "expected": "32389"}
+{"category": "degraded-cedex-shared-name", "search": {"query": "40599 Saint-Avit CEDEX"}, "expected": "40250"}
+{"category": "degraded-cedex-shared-name", "search": {"query": "23084 Alleyrat Cedex"}, "expected": "23003"}
+{"category": "degraded-cedex-shared-name", "search": {"query": "07521 Payzac Cedex"}, "expected": "07171"}
+{"category": "degraded-cedex-shared-name", "search": {"query": "86322 Leugny Cedex"}, "expected": "86130"}
+{"category": "degraded-cedex-shared-name", "search": {"query": "31075 Saint-Christaud Cedex 4"}, "expected": "31474"}
+{"category": "degraded-cedex-shared-name", "search": {"query": "52997 Curel Cedex"}, "expected": "52156"}
+{"category": "degraded-cedex-shared-name", "search": {"query": "32843 Saint-Médard CEDEX"}, "expected": "32394"}
+{"category": "degraded-cedex-shared-name", "search": {"query": "17535 Colombiers Cedex 7"}, "expected": "17115"}
+{"category": "degraded-cedex-shared-name", "search": {"query": "12753 La Selve Cedex 9"}, "expected": "12267"}
+{"category": "degraded-cedex-shared-name", "search": {"query": "56762 Ruffiac Cedex"}, "expected": "56200"}
+{"category": "degraded-cedex-shared-name", "search": {"query": "21195 Frénois Cedex 5"}, "expected": "21286"}
+{"category": "degraded-cedex-shared-name", "search": {"query": "05061 Cervières Cedex 9"}, "expected": "05027"}
+{"category": "degraded-cedex-shared-name", "search": {"query": "10356 Buxeuil CEDEX"}, "expected": "10068"}
+{"category": "degraded-cedex-shared-name", "search": {"query": "19383 Noailles Cedex 2"}, "expected": "19151"}
+{"category": "degraded-cedex-shared-name", "search": {"query": "76928 Martigny Cedex 5"}, "expected": "76413"}
+{"category": "degraded-cedex-shared-name", "search": {"query": "31482 Saint-Sauveur Cedex"}, "expected": "31516"}
+{"category": "degraded-cedex-shared-name", "search": {"query": "60040 Abancourt Cedex 8"}, "expected": "60001"}
+{"category": "degraded-cedex-shared-name", "search": {"query": "27658 Breteuil Cedex"}, "expected": "27112"}
+{"category": "degraded-cedex-shared-name", "search": {"query": "41444 Châteauvieux CEDEX"}, "expected": "41042"}
+{"category": "degraded-cedex-shared-name", "search": {"query": "03842 Lignerolles Cedex 9"}, "expected": "03145"}
+{"category": "degraded-cedex-shared-name", "search": {"query": "50107 Vesly CEDEX"}, "expected": "50629"}
+{"category": "degraded-cedex-shared-name", "search": {"query": "32494 Saint-Caprais CEDEX"}, "expected": "32467"}
+{"category": "degraded-cedex-shared-name", "search": {"query": "16802 Verneuil Cedex"}, "expected": "16398"}
+{"category": "degraded-cedex-shared-name", "search": {"query": "38376 Sainte-Agnès CEDEX"}, "expected": "38350"}
+{"category": "degraded-cedex-shared-name", "search": {"query": "54837 Martincourt Cedex"}, "expected": "54355"}
+{"category": "degraded-cedex-shared-name", "search": {"query": "32756 Beaumont Cedex"}, "expected": "32037"}
+{"category": "degraded-cedex-shared-name", "search": {"query": "70651 Sainte-Reine Cedex"}, "expected": "70471"}
+{"category": "degraded-cedex-shared-name", "search": {"query": "04770 Le Vernet Cedex 9"}, "expected": "04237"}
+{"category": "degraded-cedex-shared-name", "search": {"query": "95930 Theuville Cedex 8"}, "expected": "95611"}
+{"category": "degraded-cedex-shared-name", "search": {"query": "32993 Saint-Christaud Cedex"}, "expected": "32367"}
+{"category": "degraded-cedex-shared-name", "search": {"query": "24849 Moulin-Neuf Cedex"}, "expected": "24297"}
+{"category": "degraded-cedex-shared-name", "search": {"query": "02645 Allemant Cedex 8"}, "expected": "02010"}
+{"category": "degraded-cedex-shared-name", "search": {"query": "85606 Avrillé Cedex 9"}, "expected": "85010"}
+{"category": "degraded-cedex-address", "search": {"query": "7 Rue Charles Mas 66003 Saint-Estève CEDEX"}, "expected": "66172_0175_00007"}
+{"category": "degraded-cedex-address", "search": {"query": "1 Rue Louis Queroy 71395 Digoin CEDEX"}, "expected": "71176_0745_00001"}
+{"category": "degraded-cedex-address", "search": {"query": "51 Rue Henry Dunant 51217 Épernay Cedex"}, "expected": "51230_1114_00051"}
+{"category": "degraded-cedex-address", "search": {"query": "33 Rue du Domaine du Grand Rivet 49729 Les Ponts-de-Cé Cedex 3"}, "expected": "49246_0228_00033"}
+{"category": "degraded-cedex-address", "search": {"query": "8 escalier souffou m'sa 97997 Tsingoni CEDEX"}, "expected": "97617_1378_00008"}
+{"category": "degraded-cedex-address", "search": {"query": "9 Impasse du Mesnil Forget 91439 Marcoussis Cedex"}, "expected": "91363_0617_00009"}
+{"category": "degraded-cedex-address", "search": {"query": "7 Rue Alexandre Thomas 59582 Faches-Thumesnil Cedex"}, "expected": "59220_0010_00007"}
+{"category": "degraded-cedex-address", "search": {"query": "24 Rue du Ban Thévenin 01882 Meximieux Cedex"}, "expected": "01244_0060_00024"}
+{"category": "degraded-cedex-address", "search": {"query": "41 Rue des Fonds Bleus 95879 Éragny-sur-Oise CEDEX"}, "expected": "95218_0217_00041"}
+{"category": "degraded-cedex-address", "search": {"query": "198 Rue du Val de Loire 44855 Loireauxence Cedex"}, "expected": "44213_0197_00198"}
+{"category": "degraded-cedex-address", "search": {"query": "2 Rue de la Carrelasse 31962 Castanet-Tolosan Cedex"}, "expected": "31113_0210_00002"}
+{"category": "degraded-cedex-address", "search": {"query": "51 Rue des Forts 59375 Coudekerque-Branche Cedex 4"}, "expected": "59155_0390_00051"}
+{"category": "degraded-cedex-address", "search": {"query": "6 Rue des Réservoirs 78514 Le Vésinet Cedex 4"}, "expected": "78650_1030_00006"}
+{"category": "degraded-cedex-address", "search": {"query": "30 Route d’Evreux 27928 Vernon Cedex"}, "expected": "27681_0910_00030"}
+{"category": "degraded-cedex-address", "search": {"query": "20 Route de la Clémençais 44254 Blain Cedex 9"}, "expected": "44015_1119_00020"}
+{"category": "degraded-cedex-address", "search": {"query": "5 Route de Marckolsheim 67217 Sélestat Cedex 8"}, "expected": "67462_1340_00005"}
+{"category": "degraded-cedex-address", "search": {"query": "33 Rue de la Poterie 27836 Évreux Cedex 2"}, "expected": "27229_2672_00033"}
+{"category": "degraded-cedex-address", "search": {"query": "1400 Route du Villard 38705 Les Avenières Veyrins-Thuellin CEDEX"}, "expected": "38022_0453_01400"}
+{"category": "degraded-cedex-address", "search": {"query": "60 Avenue des Chevrefeuilles 91614 Villemoisson-sur-Orge CEDEX"}, "expected": "91667_0230_00060"}
+{"category": "degraded-cedex-address", "search": {"query": "2 Rue Simone Veil 44447 Donges Cedex 2"}, "expected": "44052_0666_00002"}
+{"category": "degraded-cedex-address", "search": {"query": "6 Moulin de Coët-Bihan 56926 Questembert CEDEX"}, "expected": "56184_b210_00006"}
+{"category": "degraded-cedex-address", "search": {"query": "13 Rue de la Poterne 49114 Saumur CEDEX"}, "expected": "49328_2034_00013"}
+{"category": "degraded-cedex-address", "search": {"query": "4 Rue De Strasbourg 64224 Lons Cedex"}, "expected": "64348_0854_00004"}
+{"category": "degraded-cedex-address", "search": {"query": "20 Rue fernand braud 85104 Fontenay-le-Comte CEDEX"}, "expected": "85092_0797_00020"}
+{"category": "degraded-cedex-address", "search": {"query": "2 Rue Louis Pardonnet 25336 Montbéliard Cedex"}, "expected": "25388_1200_00002"}
+{"category": "degraded-cedex-address", "search": {"query": "220 Rue du Petit Port 62003 Le Portel Cedex"}, "expected": "62667_0721_00220"}
+{"category": "degraded-cedex-address", "search": {"query": "25 Rue de la Louviére 88224 Épinal Cedex"}, "expected": "88160_1580_00025"}
+{"category": "degraded-cedex-address", "search": {"query": "8 Rue de la Lande 33934 Carbon-Blanc CEDEX"}, "expected": "33096_0513_00008"}
+{"category": "degraded-cedex-address", "search": {"query": "3 Rue des Rossignols 79233 Saint-Maixent-l'École Cedex 1"}, "expected": "79270_0867_00003"}
+{"category": "degraded-cedex-address", "search": {"query": "13 Rue de la Bondonnière 37717 Tours Cedex 2"}, "expected": "37261_0650_00013"}
+{"category": "degraded-cedex-address", "search": {"query": "2 Residence Saint-Nicolas 60811 Crépy-en-Valois CEDEX"}, "expected": "60176_1ux5ic_00002"}
+{"category": "degraded-cedex-address", "search": {"query": "15 Avenue Jean Jaurès 93798 Villetaneuse Cedex 5"}, "expected": "93079_4735_00015"}
+{"category": "degraded-cedex-address", "search": {"query": "58 Rue des Loriots 34474 Sète Cedex 4"}, "expected": "34301_1085_00058"}
+{"category": "degraded-cedex-address", "search": {"query": "16 Rue Louis Jouvet 91754 Quincy-sous-Sénart CEDEX"}, "expected": "91514_0770_00016"}
+{"category": "degraded-cedex-address", "search": {"query": "3 Rue de l'Eglise 33234 Parempuyre CEDEX"}, "expected": "33312_0381_00003"}
+{"category": "degraded-cedex-address", "search": {"query": "1 Allée des Bouleaux 11231 Castelnaudary Cedex 7"}, "expected": "11076_0316_00001"}
+{"category": "degraded-cedex-address", "search": {"query": "13 Rue Jean Prévost 38908 Voreppe Cedex"}, "expected": "38565_0284_00013"}
+{"category": "degraded-cedex-address", "search": {"query": "101 Rue Louis Renault 83657 Saint-Raphaël CEDEX"}, "expected": "83118_2559_00101"}
+{"category": "degraded-cedex-address", "search": {"query": "26 Rue Louis Vannini 93968 Neuilly-sur-Marne Cedex 4"}, "expected": "93050_0667_00026"}
+{"category": "degraded-cedex-address", "search": {"query": "1 Allée Pierre Brossolette 91155 Fleury-Mérogis CEDEX"}, "expected": "91235_1873_00001"}
+{"category": "degraded-cedex-address", "search": {"query": "381 Rue Jean Moulin 38961 Crolles CEDEX"}, "expected": "38140_0320_00381"}
+{"category": "degraded-cedex-address", "search": {"query": "202 Rue des Madrepores 98955 Le Mont-Dore Cedex 3"}, "expected": "98817_8g7h12_00202"}
+{"category": "degraded-cedex-address", "search": {"query": "8 Rue Francois Villon 77146 Villeparisis Cedex 2"}, "expected": "77514_0566_00008"}
+{"category": "degraded-cedex-address", "search": {"query": "4 Rue de Saintonge 53395 Laval CEDEX"}, "expected": "53130_5030_00004"}
+{"category": "degraded-cedex-address", "search": {"query": "4 Rue du Talus 67162 Illkirch-Graffenstaden CEDEX"}, "expected": "67218_1420_00004"}
+{"category": "degraded-cedex-address", "search": {"query": "7 Grande Allée 54809 Malzéville CEDEX"}, "expected": "54339_0175_00007"}
+{"category": "degraded-cedex-address", "search": {"query": "1 Rue Saint Exupéry 38652 Grenoble Cedex 2"}, "expected": "38185_6148_00001"}
+{"category": "degraded-cedex-address", "search": {"query": "2 Avenue de la Sous-Préfecture 67696 Wissembourg Cedex 8"}, "expected": "67544_0880_00002"}
+{"category": "degraded-cedex-address", "search": {"query": "7 Rue de l’Ancienne Fonderie 28403 Chartres Cedex"}, "expected": "28085_0178_00007"}
+{"category": "degraded-cedex-address", "search": {"query": "62 Rue des Magnolias 31271 La Salvetat-Saint-Gilles Cedex 9"}, "expected": "31526_0130_00062"}
