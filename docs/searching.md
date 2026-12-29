@@ -73,6 +73,13 @@ tokens, adding tokens or removing tokens, to adjust the collect results.
 Addok calls the results collection a "bucket". It will try to fill in this bucket
 until it has enough results.
 
+```mermaid
+flowchart LR
+  collector["<b>Next collector</b><br>looks for some tokens"] --> bucket[("<b>Bucket</b>")] --> enough{"Good enough,<br>or last one?"}
+  enough -- no --> collector
+  enough -- yes --> rank["<b>Rank</b>"]
+```
+
 Meanwhile it collect those results, it will compute a score (see
 [how addok ranks the results](scoring.md)), in order to continue or not to collect, according to the "quality" of those
 results. The "quality" result is internally called the "cream" (like in a bucket
@@ -98,6 +105,15 @@ the tokens, more or less like this:
 
 Then Addok will ask Redis an intersect between those two sorted sets: `w|lilas` and
 `w|aucaleuc`. It will find one document id.
+
+```mermaid
+flowchart TD
+  query["rue des lilas aucaleuc"] --> lilas["<b>lilas</b><br>Rue des Lilas, Aucaleuc<br>Rue des Lilas, elsewhere"]
+  query --> aucaleuc["<b>aucaleuc</b><br>Rue des Lilas, Aucaleuc<br>Rue des Lauriers, Aucaleuc"]
+  query --> common["<b>rue, des</b><br>common tokens,<br>only used if needed"]
+  lilas --> both["<b>In both</b><br>Rue des Lilas, Aucaleuc"]
+  aucaleuc --> both
+```
 
 At this stage, the bucket contains one result (we know it's the "good" result,
 but Addok does not).

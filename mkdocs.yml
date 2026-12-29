@@ -23,5 +23,8 @@ nav:
   - Extending addok:
     - Search steps and plugins: extending.md
 theme: readthedocs
+extra_javascript:
+  - path: mermaid.mjs
+    type: module
 repo_url: https://github.com/addok/addok
 site_description: An open source geocoder, made for addresses.

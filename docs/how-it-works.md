@@ -2,6 +2,13 @@
 
 Addok is a [geocoder](https://en.wikipedia.org/wiki/Geocoding). It allows to look for structured geographical documents from an unstructured string.
 
+```mermaid
+flowchart LR
+  search["<b>Search</b><br>cut into tokens"] --> collect["<b>Collect</b><br>candidates"]
+  documents["<b>Documents</b><br>cut into tokens"] --> index[("<b>Index</b><br>in Redis")] --> collect
+  collect --> rank["<b>Rank</b><br>the best first"]
+```
+
 ## Indexing
 
 Each document goes through several processors defined in your [configuration file](config.md). There are two main steps to handle a document: strings preparation and indexes computation.
