@@ -49,6 +49,7 @@
 - An empty housenumber is ignored at import, with a message.
 - Reverse no longer fails in verbose mode.
 - `STRDISTANCE`, in the shell, shows the text score that searches use.
+- `CENTER lat lon` works in the shell, instead of stopping it.
 - Reverse skips a candidate whose document is missing, as search does, instead of failing.
 - An `AttributeError` raised in a plugin's hook is no longer swallowed.
 - The blocked plugin message names the plugin.
