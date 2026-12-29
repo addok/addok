@@ -1,19 +1,23 @@
 site_name: Addok
 nav:
-  - index.md
-  - Installation: install.md
-  - Tutorial: tutorial.md
-  - Configuration: config.md
-  - Tuning Redis: redis.md
-  - Plugins: plugins.md
-  - Import: import.md
-  - HTTP API: api.md
-  - Shell: shell.md
-  - Concepts: concepts.md
-  - Advanced: advanced.md
-  - Examples: examples.md
-  - FAQ: faq.md
-  - Changelog: changelog.md
+  - Home: index.md
+  - Getting started:
+    - Installation: install.md
+    - Tutorial: tutorial.md
+  - Using addok:
+    - HTTP API: api.md
+    - Examples: examples.md
+    - FAQ: faq.md
+  - Running an instance:
+    - Importing data: import.md
+    - Configuration: config.md
+    - Tuning Redis: redis.md
+    - Plugins: plugins.md
+    - Shell: shell.md
+    - Changelog: changelog.md
+  - How it works:
+    - Concepts: concepts.md
+    - Advanced: advanced.md
 theme: readthedocs
 repo_url: https://github.com/addok/addok
 site_description: Search engine for address. Only address.
