@@ -17,7 +17,9 @@ nav:
     - Changelog: changelog.md
   - How it works:
     - Concepts: concepts.md
-    - Advanced: advanced.md
+    - Indexing: indexing.md
+    - Searching: searching.md
+    - Ranking: scoring.md
   - Extending addok:
     - Search steps and plugins: extending.md
 theme: readthedocs

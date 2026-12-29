@@ -55,7 +55,7 @@ The collection process is controlled by a chain of "collectors" (see `RESULTS_CO
 - Presence of filters or geographical bias
 - Autocomplete mode vs exact match
 
-See the [advanced documentation](advanced.md#querying-the-index) for detailed examples.
+See [how addok searches](searching.md#querying-the-index) for detailed examples.
 
 ### The scoring phase
 
@@ -81,3 +81,8 @@ Even if Addok focuses on the particular problem of addresses — trying to do o
 
 See also this
 [presentation](https://speakerdeck.com/yohanboniface/addok-presentation) for more details.
+
+## Going further
+
+- [Addok presentation](https://speakerdeck.com/yohanboniface/addok-presentation)
+- [Sous le capot du géocodeur addok](https://cq94.medium.com/sous-le-capot-du-g%C3%A9ocodeur-addok-398ce9b2b1fa) (in French)

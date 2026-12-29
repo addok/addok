@@ -1,172 +1,6 @@
-# Advanced understanding of Addok engine
+# How addok searches
 
-## Foreword
-
-- [Addok presentation](https://speakerdeck.com/yohanboniface/addok-presentation)
-- [Sous le capot du géocodeur addok](https://cq94.medium.com/sous-le-capot-du-g%C3%A9ocodeur-addok-398ce9b2b1fa) (in French)
-- [Concepts](concepts.md)
-
-## Importing
-
-### Preparing
-
-Before indexing, for each document, Addok will iterate over the `BATCH_PROCESSORS`, which
-are by default:
-
-```python
-BATCH_PROCESSORS_PYPATHS = [
-    "addok.batch.to_json",
-    # Apply the string preprocessor to the housenumbers values, so they can be
-    # searched like any other string.
-    "addok.helpers.index.prepare_housenumbers",
-    # Asks to the documents store to actually store this given document.
-    "addok.ds.store_documents",
-    # Actually indexes the document.
-    "addok.helpers.index.index_documents",
-]
-```
-
-Those processors are to be used for preparing the data, before doing the index.
-One may for example add another processor to compute the document importance
-automatically based on another field (eg. population), or to derive from a json
-structure to the final structure Addok expects, etc.
-
-### Indexing
-
-The indexing process is controlled by the configuration key `INDEXERS`, which
-looks like:
-
-```python
-INDEXERS_PYPATHS = [
-    "addok.helpers.index.HousenumbersIndexer",
-    "addok.helpers.index.FieldsIndexer",
-    # Pairs indexer must be after `FieldsIndexer`.
-    "addok.pairs.PairsIndexer",
-    # Edge ngram indexer must be after `FieldsIndexer`.
-    "addok.autocomplete.EdgeNgramIndexer",
-    "addok.helpers.index.FiltersIndexer",
-    "addok.helpers.index.GeohashIndexer",
-]
-```
-
-What does "indexing" means in details ? This will create keys and values in the
-Redis database.
-
-The main indexer is the `FieldsIndexer`. It will break down each fields in tokens
-(small pieces of text, see "String processing" below) and create sorted sets in Redis.
-Basically, each token will become a sorted set key, where the value will be the
-document id, with a computed weight score (see "Computing weight" below).
-
-For example, indexing the example document shown above will create an index
-structure like this (non exhaustive; dumy score between parens):
-
-w\|rue | w\|des | w\|lilas | w\|aucaleuc
------ | ------ | ------- | -------
-22003_0120 (1.008)   | 22003_0120 (1.008)  | 22003_0120 (1.008) | 22003_0120 (1.032)
-
-Now if we also index a document `Rue des Lauriers` in the same city, the index
-will look like this:
-
-w\|rue | w\|des | w\|lilas | w\|aucaleuc | w\|lauriers
------ | ------ | ------- | -------| -------
-22003_0120 (1.008)   | 22003_0120 (1.008)  | 22003_0120 (1.008) | 22003_0120 (1.032) |
-22003_0100 (1.008)   | 22003_0100 (1.008)  |  | 22003_0100 (1.032) | 22003_0100 (1.032)
-
-The `HousenumbersIndexer` and `GeohashIndexer` will create geohash index
-entries, in order to perform geolocation bias and reverse search.
-
-The `FiltersIndexer` will create sets with the values of the `FILTERS` configuration
-key. Example with the previous documents:
-
-| f\|citycode\|22003
-| --------
-| 22003_0120
-| 22003_0100
-
-The `PairsIndexer` and the `EdgeNgramIndexer` will not create the same index
-structure: values will not be document ids. The `PairsIndexer` will index all
-tokens that have been seen with a given token. Still with the same example, it
-will looks like this:
-
-p\|rue   | p\|des   | p\|lilas | p\|aucaleuc | p\|lauriers
------    | ------   | -------  | -------     | -------
-des      | rue      | rue      | rue         | rue      |
-lilas    | lilas    | des      | des         | des      |
-lauriers | lauriers | aucaleuc | lilas       | aucaleuc |
-aucaleuc | aucaleuc |          | lauriers    |          |
-
-This index will be used to target relevant tokens when trying to compute autocomplete
-and fuzzy.
-
-The `EdgeNgramIndexer` will list all tokens that starts with a given token. For
-example:
-
-n\|lil | n\|lau   | n\|laur  | n\|lauri |
------  | ----     | ----     | ----     |
-lilas  | lauriers | lauriers | lauriers |
-
-
-### Computing weight
-
-When indexing, each document is associated to all the tokens (words) it contains.
-This relation is weighted. For example, in France, streets are often called
-`rue de Something`, but there is also a city called `Rue`. So if someone types
-`rue` without any other info (no location bias, no filter…), we want to find
-the city, and the thousands of streets are not relevant in this case.
-
-This is why addok uses `sorted set` and not simple `set`.
-
-This "boost" value is computed this way:
-- a given field (as in `FIELDS`) can have a boost (which can also be a callable
-  that takes the document as argument); so one may boost differently the `name`
-  field (higher) than the `state` (lower), for example. Also, using a callable
-  may allow to boost some field (eg. `citycode`) only for some document types
-  (eg. `city`)
-- a given document can have an importance (which is usually a property given
-  in the dataset); this importance may for example be related to the size of the
-  city, so a same street `rue des Lilas` (without any other context) will first
-  return the street of a big city instead of a random small town
-- those two first scores are added, then divided by the number of tokens in the
-  indexed field. So for example `lilas` with return first the city `les lilas`
-  than a street called `rue des lilas bleux`
-
-
-### String processing
-
-In Addok, each field value is splitted and reduced in small tokens, that are
-roughly words cleaned. Addok core does a part of this work, but given it's often
-language dependant, the most part is done in plugins (for French `addok-fr`).
-
-This part is controlled by the `PROCESSORS`, which is by default:
-
-```python
-PROCESSORS_PYPATHS = [
-    "addok.helpers.text.tokenize",
-    "addok.helpers.text.normalize",
-    "addok.helpers.text.flag_housenumber",
-    "addok.helpers.text.synonymize",
-]
-```
-
-The `tokenize` function will actually split the value in, say, actual instances
-of `addok.helpers.text.Token`, which is roughly an extension of the python `str`,
-with custom behaviour and properties (like the `position` in the initial string,
-the original string value (before any cleaning), or many helpers to compute the
-frequency in the index…).
-
-The `normalize` helper will remove any diacritics and lower case all the tokens.
-
-The `flag_housenumber` is a very minimal way of marking a token as a housenumber.
-It is supposed to be overriden with country specific rules (which is done for
-example in the `addok-france` plugin).
-
-The `synonymize` will replace tokens by others, using mapping files set in the
-configuration. This is also usually custom and business specific.
-
-
-## Searching
-
-### Cleaning the input
+## Cleaning the input
 
 Before trying to search in the index, Addok will clean the human input. While
 the document values during the import phase is supposed to be clean (eg. no useless
@@ -184,7 +18,7 @@ QUERY_PROCESSORS_PYPATHS = [
 ]
 ```
 
-### Preparing tokens
+## Preparing tokens
 
 As first step, Addok we'll qualify each token, in order to separate them in:
 - housenumber tokens
@@ -196,7 +30,7 @@ As first step, Addok we'll qualify each token, in order to separate them in:
 This first step is controlled by the configuration key `SEARCH_PREPROCESSORS`.
 
 
-### Querying the index
+## Querying the index
 
 Here is the core part of the "search".
 
@@ -239,13 +73,13 @@ tokens, adding tokens or removing tokens, to adjust the collect results.
 Addok calls the results collection a "bucket". It will try to fill in this bucket
 until it has enough results.
 
-Meanwhile it collect those results, it will compute a score (see "Scoring results"
-below), in order to continue or not to collect, according to the "quality" of those
+Meanwhile it collect those results, it will compute a score (see
+[how addok ranks the results](scoring.md)), in order to continue or not to collect, according to the "quality" of those
 results. The "quality" result is internally called the "cream" (like in a bucket
 of fresh milk).
 
-So let's take a very minimal example, still based on the same documents we've
-used before. Our index looks like this:
+So let's take a very minimal example, still based on the same documents as
+[in the index](indexing.md#indexing). Our index looks like this:
 
 w\|rue | w\|des | w\|lilas | w\|aucaleuc | w\|lauriers
 ----- | ------ | ------- | -------| -------
@@ -268,7 +102,7 @@ Then Addok will ask Redis an intersect between those two sorted sets: `w|lilas` 
 At this stage, the bucket contains one result (we know it's the "good" result,
 but Addok does not).
 
-As there are few results, Addok computes their score (see "Scoring results") to extract
+As there are few results, Addok computes [their score](scoring.md) to extract
 the "cream" from the bucket. The search is compared to the name of the document followed by
 its postcode and its city: "Rue des Lilas 22100 Aucaleuc" is not close enough to "rue des
 lilas Aucaleuc" for Addok to stop here. So it goes on: it looks for tokens that start with
@@ -325,7 +159,7 @@ Each collector has its own heuristic, for example:
   tokens
 - …
 
-### Filters
+## Filters
 
 Filters are also indexed as `set` in Redis, and are used in the intersect when
 collecting result.
@@ -334,17 +168,3 @@ Filters are fields that have been listed in the `FILTERS` configuration key.
 
 Unlike indexed fields, the filters are not processed at all, and only perfect
 match are considered.
-
-### Scoring results
-
-While collecting results, from time to time (when needing to know whether to
-continue collecting or not), Addok will compute a score for each result.
-
-This score is controlled by the `SEARCH_RESULT_PROCESSORS` configuration key.
-
-This score is composed by:
-
-- mainly, the string distance between the original searched string and some
-  computed labels for the result
-- a score based on importance of the document
-- if location bias is included in the search, a score based on geographical distance
