@@ -2,6 +2,14 @@ import pytest
 from addok.shell import Cmd
 
 
+@pytest.fixture(scope="module", autouse=True)
+def no_history():
+    # Do not change the history of the person who runs the tests.
+    with pytest.MonkeyPatch.context() as mp:
+        mp.setattr(Cmd, "_init_history_file", lambda self: None)
+        yield
+
+
 class TestShellFilterParsing:
     """Tests for shell filter parsing (_parse_filters method)."""
 
@@ -153,9 +161,7 @@ def test_strdistance_shows_the_text_score_of_searches(capsys):
     "CENTER 48.457 -2.126 LIMIT 1",
     "LIMIT 1 CENTER 48.457 -2.126 TYPE street",
 ])
-def test_search_with_a_center(options, factory, capsys, monkeypatch):
-    # Do not change the history of the person who runs the tests.
-    monkeypatch.setattr(Cmd, "_init_history_file", lambda self: None)
+def test_search_with_a_center(options, factory, capsys):
     factory(name="rue des lilas", city="Paris", type="street", lat=48.85, lon=2.35)
     factory(name="rue des lilas", city="Aucaleuc", type="street", lat=48.457, lon=-2.126)
     Cmd().onecmd(f"SEARCH rue des lilas {options}")
