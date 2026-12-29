@@ -89,9 +89,10 @@ Check out the [full documentation](http://addok.readthedocs.org/en/latest/) for 
 
 Extend Addok with plugins for your specific needs:
 
+- **[addok-france](https://github.com/addok/addok-france)**: French addresses support
 - **[addok-fr](https://github.com/addok/addok-fr)**: French language support
 - **[addok-csv](https://github.com/addok/addok-csv)**: Batch CSV geocoding via HTTP
-- **[addok-trigrams](https://github.com/addok/addok-trigrams)**: Trigram-based indexing
+- **[addok-trigrams](https://github.com/addok/addok-trigrams)**: Trigram-based indexing (experimental)
 - **[addok-sqlite-store](https://github.com/addok/addok-sqlite-store)**: SQLite storage backend
 
 [Discover all plugins](http://addok.readthedocs.io/en/latest/plugins/)
