@@ -8,6 +8,77 @@ Enter in the shell with command:
 
     addok shell
 
+## Examples
+
+Here is an example of running a simple search:
+
+```
+$ addok shell
+> rue des lilas
+Rue des Lilas 75019 Paris (pY2y1 | 0.8854609090909091)
+Rue des Lilas 77500 Chelles (DkoDx | 0.87906)
+Rue des Lilas 35510 Cesson-Sévigné (4xzMg | 0.876370909090909)
+Rue des Lilas 35136 Saint-Jacques-de-la-Lande (nyQW | 0.8752045454545454)
+Rue des Lilas 35400 Saint-Malo (rDO6 | 0.8715818181818181)
+Rue des Lilas 22190 Plérin (vDjM | 0.8705581818181817)
+Rue des Lilas 77330 Ozoir-la-Ferrière (31314 | 0.8701363636363636)
+Rue des Lilas 22400 Lamballe-Armor (VKRW | 0.8695254545454545)
+Rue des Lilas 35410 Châteaugiron (8263L | 0.8692618181818181)
+Rue des Lilas 22440 Ploufragan (WmvQ | 0.8690763636363636)
+8.3 ms — 1 run(s) — 10 results
+--------------------------------------------------------------------------------
+```
+
+Same search, but in EXPLAIN mode:
+
+```
+> EXPLAIN rue des lilas
+[1.345] Taken tokens: [<Token lilas>]
+[1.349] Common tokens: [<Token des>, <Token rue>]
+[1.350] Housenumbers token: []
+[1.352] Not found tokens: []
+[1.353] Filters: []
+[1.356] ** HOUSENUMBER_TYPE_BUT_NO_HOUSENUMBER_ABORT **
+[1.358] ** ONLY_COMMONS_BUT_GEOHASH_TRY_AUTOCOMPLETE_COLLECTOR **
+[1.358] ** NO_TOKENS_BUT_HOUSENUMBERS_AND_GEOHASH **
+[1.360] ** NO_AVAILABLE_TOKENS_ABORT **
+[1.361] ** ONLY_COMMONS **
+[1.363] ** NO_MEANINGFUL_BUT_COMMON_TRY_AUTOCOMPLETE_COLLECTOR **
+[1.364] ** ONLY_COMMONS_TRY_AUTOCOMPLETE_COLLECTOR **
+[1.367] ** MISSPELLED_AMONG_COMMONS_COLLECTOR **
+[1.368] ** BUCKET_WITH_MEANINGFUL **
+[1.378] New bucket with keys ['w|lilas', 'w|des'] and limit 0
+[1.870] 100 ids in bucket so far
+[1.874] ** REDUCE_WITH_OTHER_COMMONS **
+[1.878] Now considering also common token rue
+[1.880] New bucket with keys ['w|lilas', 'w|des', 'w|rue'] and limit 0
+[2.302] 92 ids in bucket so far
+[2.305] ** ENSURE_GEOHASH_RESULTS_ARE_INCLUDED_IF_CENTER_IS_GIVEN **
+[2.308] ** AUTOCOMPLETE_MEANINGFUL_COLLECTOR **
+[2.311] Autocompleting lilas
+[2.492] No candidates. Aborting.
+[2.495] ** FUZZY_COLLECTOR **
+[2.499] ** EXTEND_RESULTS_EXTRAPOLING_RELATIONS **
+[2.499] ** EXTEND_RESULTS_REDUCING_TOKENS **
+[2.502] Computing results
+[2.520] Done getting results data
+[5.795] Done computing results
+Rue des Lilas 75019 Paris (pY2y1 | importance: 0.074/0.1, str_distance: 0.9/1.0)
+Rue des Lilas 77500 Chelles (DkoDx | importance: 0.067/0.1, str_distance: 0.9/1.0)
+Rue des Lilas 35510 Cesson-Sévigné (4xzMg | importance: 0.064/0.1, str_distance: 0.9/1.0)
+Rue des Lilas 35136 Saint-Jacques-de-la-Lande (nyQW | importance: 0.0627/0.1, str_distance: 0.9/1.0)
+Rue des Lilas 35400 Saint-Malo (rDO6 | importance: 0.0587/0.1, str_distance: 0.9/1.0)
+Rue des Lilas 22190 Plérin (vDjM | importance: 0.0576/0.1, str_distance: 0.9/1.0)
+Rue des Lilas 77330 Ozoir-la-Ferrière (31314 | importance: 0.0572/0.1, str_distance: 0.9/1.0)
+Rue des Lilas 22400 Lamballe-Armor (VKRW | importance: 0.0565/0.1, str_distance: 0.9/1.0)
+Rue des Lilas 35410 Châteaugiron (8263L | importance: 0.0562/0.1, str_distance: 0.9/1.0)
+Rue des Lilas 22440 Ploufragan (WmvQ | importance: 0.056/0.1, str_distance: 0.9/1.0)
+5.9 ms — 1 run(s) — 10 results
+--------------------------------------------------------------------------------
+```
+
+## Commands
+
 Here are the available commands:
 
 #### AUTOCOMPLETE
