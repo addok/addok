@@ -1023,3 +1023,63 @@
 {"category": "housenumber-building", "search": {"query": "Appt n°3 villa Bellevue 14 Porte Saint-Jacques 86100 Châtellerault"}, "expected": "86066_l6ejnb_00014"}
 {"category": "housenumber-building", "search": {"query": "Bloc 2 allée des Pins 20 Porte d’Uzan Nord 32340 Miradoux"}, "expected": "32253_er4lqp_00020"}
 {"category": "housenumber-building", "search": {"query": "Immeuble 5 9 Porte Saint Martin 11560 Fleury"}, "expected": "11145_l7qfyf_00009"}
+{"category": "housenumber-two-numbers", "search": {"query": "6 4 Chemins Remouillé"}, "expected": "44142_0067_00006"}
+{"category": "housenumber-two-numbers", "search": {"query": "7 3 Arbres Lacapelle-del-Fraisse"}, "expected": "15087_0150_00007"}
+{"category": "housenumber-two-numbers", "search": {"query": "22 15 Septrees La Ferté-Imbault"}, "expected": "41084_0085_00022"}
+{"category": "housenumber-two-numbers", "search": {"query": "15 3 Mares Vert-le-Grand"}, "expected": "91648_0004_00015"}
+{"category": "housenumber-two-numbers", "search": {"query": "11 2 Gares Villebon-sur-Yvette"}, "expected": "91661_0730_00011"}
+{"category": "housenumber-two-numbers", "search": {"query": "10 9 Cartiers Saint-Maixent-l'École"}, "expected": "79270_0702_00010"}
+{"category": "housenumber-two-numbers", "search": {"query": "1 4 Vents Servian"}, "expected": "34300_0245_00001"}
+{"category": "housenumber-two-numbers", "search": {"query": "14 4 Vents Sainte-Scolasse-sur-Sarthe"}, "expected": "61454_0115_00014"}
+{"category": "housenumber-two-numbers", "search": {"query": "26 2 Lacs Kourou"}, "expected": "97304_0365_00026"}
+{"category": "housenumber-two-numbers", "search": {"query": "23 2e Db Épinal"}, "expected": "88160_0944_00023"}
+{"category": "housenumber-two-numbers", "search": {"query": "14 4e Hussard Clef Vallée d'Eure"}, "expected": "27191_8fol6s_00014"}
+{"category": "housenumber-two-numbers", "search": {"query": "8 2 Fontaines Cazavet"}, "expected": "09091_0030_00008"}
+{"category": "housenumber-two-numbers", "search": {"query": "12 3 Croix Lourdes"}, "expected": "65286_2450_00012"}
+{"category": "housenumber-two-numbers", "search": {"query": "6 2 Bouches Badaroux"}, "expected": "48013_0042_00006"}
+{"category": "housenumber-two-numbers", "search": {"query": "9 1er régiment étranger cavalerie Soultzmatt"}, "expected": "68318_0470_00009"}
+{"category": "housenumber-two-numbers", "search": {"query": "225 5 Noyers Dompierre-sur-Besbre"}, "expected": "03102_0089_00225"}
+{"category": "housenumber-two-numbers", "search": {"query": "31 24 Rts Aubigny"}, "expected": "80036_0096_00031"}
+{"category": "housenumber-two-numbers", "search": {"query": "9 2e Division Blindée Landivisiau"}, "expected": "29105_ypub4z_00009"}
+{"category": "housenumber-two-numbers", "search": {"query": "4 2 Ponts Bèze"}, "expected": "21071_0150_00004"}
+{"category": "housenumber-two-numbers", "search": {"query": "1 4 Vents Lamorville"}, "expected": "55274_0031_00001"}
+{"category": "housenumber-two-numbers", "search": {"query": "3 4 Vents Gençay"}, "expected": "86103_0129_00003"}
+{"category": "housenumber-two-numbers", "search": {"query": "12 19 Rue de la Loire Tours"}, "expected": "37261_3148_00012"}
+{"category": "housenumber-two-numbers", "search": {"query": "11 4 Cures Pierreville"}, "expected": "50401_0120_00011"}
+{"category": "housenumber-two-numbers", "search": {"query": "5 3 L Saint-Romain-au-Mont-d'Or"}, "expected": "69233_0500_00005"}
+{"category": "housenumber-two-numbers", "search": {"query": "2 4 Vents La Chapelle-Rablais"}, "expected": "77089_0047_00002"}
+{"category": "housenumber-two-numbers", "search": {"query": "3 3 Detours Challet"}, "expected": "28068_0125_00003"}
+{"category": "housenumber-two-numbers", "search": {"query": "2 2 Rues Canet"}, "expected": "11067_0032_00002"}
+{"category": "housenumber-two-numbers", "search": {"query": "3 3 Rives Grimaud"}, "expected": "83068_0272_00003"}
+{"category": "housenumber-two-numbers", "search": {"query": "3 3 Toulettes Fleurbaix"}, "expected": "62338_0207_00003"}
+{"category": "housenumber-two-numbers", "search": {"query": "11 11e Bataillon de Chasseurs Annecy"}, "expected": "74010_2619_00011"}
+{"category": "housenumber-two-numbers", "search": {"query": "7 7 îles Trégueux"}, "expected": "22360_0461_00007"}
+{"category": "housenumber-two-numbers", "search": {"query": "3 3 Moulins Armissan"}, "expected": "11014_9587_00003"}
+{"category": "housenumber-two-numbers", "search": {"query": "4 4 Vents Moragne"}, "expected": "17246_0087_00004"}
+{"category": "housenumber-two-numbers", "search": {"query": "7 7e Regiment d’Artillerie Nevers"}, "expected": "58194_5985_00007"}
+{"category": "housenumber-two-numbers", "search": {"query": "4 4 Vents Cordemais"}, "expected": "44045_0165_00004"}
+{"category": "housenumber-two-numbers", "search": {"query": "4 4 Saulx Rampillon"}, "expected": "77383_0240_00004"}
+{"category": "housenumber-two-numbers", "search": {"query": "3 3 Champs Lavault-Sainte-Anne"}, "expected": "03140_0250_00003"}
+{"category": "housenumber-two-numbers", "search": {"query": "3 3 Buissons Feuquières"}, "expected": "60233_0090_00003"}
+{"category": "housenumber-two-numbers", "search": {"query": "2 2e Regiment de Dragons Laon"}, "expected": "02408_smz1ye_00002"}
+{"category": "housenumber-two-numbers", "search": {"query": "4 4 Vents Ringendorf"}, "expected": "67403_0220_00004"}
+{"category": "housenumber-two-numbers", "search": {"query": "3 3 Marronniers Longvic"}, "expected": "21355_1980_00003"}
+{"category": "housenumber-two-numbers", "search": {"query": "3 3 Rois Romorantin-Lanthenay"}, "expected": "41194_2086_00003"}
+{"category": "housenumber-two-numbers", "search": {"query": "7 7 Iles Monterblanc"}, "expected": "56137_0192_00007"}
+{"category": "housenumber-two-numbers", "search": {"query": "5 5 Freres Signy-Signets"}, "expected": "77451_0025_00005"}
+{"category": "housenumber-two-numbers", "search": {"query": "6 6 Loups Breurey-lès-Faverney"}, "expected": "70095_0040_00006"}
+{"category": "housenumber-two-numbers", "search": {"query": "Residence Plein Sud 8/10 Av du Nord Merlimont"}, "expected": "62571_A080"}
+{"category": "housenumber-two-numbers", "search": {"query": "Place de la Victoire 14/18 Talence"}, "expected": "33522_lsrcgn"}
+{"category": "housenumber-two-numbers", "search": {"query": "Rue des Deportes 1940 45 Colombes"}, "expected": "92025_xbx188"}
+{"category": "housenumber-two-numbers", "search": {"query": "Place du 20-07-1850 Saint-Jean-la-Poterie"}, "expected": "56223_hsmyyi"}
+{"category": "housenumber-two-numbers", "search": {"query": "Rue Guy Rousseaud Maire 1989-2008 Cars"}, "expected": "33100_gzry7p"}
+{"category": "housenumber-two-numbers", "search": {"query": "Rue des Anciens Combattants 1914-1918 Les Bordes-sur-Arize"}, "expected": "09061_0021"}
+{"category": "housenumber-two-numbers", "search": {"query": "Cité Fosse 13 - 13/18 Sallaumines"}, "expected": "62771_01maad"}
+{"category": "housenumber-two-numbers", "search": {"query": "Rue Louis DE KERSAUZON (Maire de 1896-1909) Buléon"}, "expected": "56027_aqtmpp"}
+{"category": "housenumber-two-numbers", "search": {"query": "Rue Paul Laurent 1905-1989 Arles"}, "expected": "13004_pvy91e"}
+{"category": "housenumber-two-numbers", "search": {"query": "Route des Fusillés de la Résistance 1940-1944 Suresnes"}, "expected": "92073_mlq0kg"}
+{"category": "housenumber-two-numbers", "search": {"query": "Avenue du Bicentenaire 1789 1989 Bonneuil-sur-Marne"}, "expected": "94011_0103"}
+{"category": "housenumber-two-numbers", "search": {"query": "Place des combattants AFN 1952-1962 Montaigu-Vendée"}, "expected": "85146_qx8um6"}
+{"category": "housenumber-two-numbers", "search": {"query": "Rue de la 7-77 Olemps"}, "expected": "12174_xv59cj"}
+{"category": "housenumber-two-numbers", "search": {"query": "Allée du Xvème Corps Canal des Salines Bataille de Dieuze 1914 1918 Dieuze"}, "expected": "57177_3nv8i8"}
+{"category": "housenumber-two-numbers", "search": {"query": "Residence le Pin 1 313 Avenue du 8 Mai 1945 Septèmes-les-Vallons"}, "expected": "13106_vtlz4f"}
