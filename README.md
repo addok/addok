@@ -81,7 +81,7 @@ addok serve
 
 Your API is now running at `http://localhost:7878` 🎉
 
-Check out the [full documentation](http://addok.readthedocs.org/en/latest/) for detailed instructions, configuration options, and advanced features.
+Check out the [full documentation](https://addok.org/docs/) for detailed instructions, configuration options, and advanced features.
 
 ---
 
@@ -95,7 +95,7 @@ Extend Addok with plugins for your specific needs:
 - **[addok-trigrams](https://github.com/addok/addok-trigrams)**: Trigram-based indexing (experimental)
 - **[addok-sqlite-store](https://github.com/addok/addok-sqlite-store)**: SQLite storage backend
 
-[Discover all plugins](http://addok.readthedocs.io/en/latest/plugins/)
+[Discover all plugins](https://addok.org/docs/plugins/)
 
 ---
 
@@ -112,8 +112,8 @@ Addok powers the official French national address database with:
 
 ## 💡 Learn More
 
-- 📖 [Documentation](http://addok.readthedocs.org/en/latest/)
-- 🎓 [Installation](http://addok.readthedocs.org/en/latest/install/)
+- 📖 [Documentation](https://addok.org/docs/)
+- 🎓 [Installation](https://addok.org/docs/install/)
 - 💬 [Community Forum](https://forum.geocommuns.fr/c/adresses/addok-le-geocodeur/17) (French & English welcome)
 - 🐛 [Report an issue](https://github.com/addok/addok/issues)
 
