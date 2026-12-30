@@ -1,4 +1,4 @@
-## Unreleased
+## 1.4.0 (2026-12-30)
 
 Documents must be reindexed: see [how to upgrade](https://github.com/addok/addok/blob/main/docs/upgrading-1.4.md). The index takes about 4 % more memory in Redis.
 
