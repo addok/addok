@@ -1,6 +1,6 @@
 # 🏠 Addok
 
-**A blazing fast address search engine. Made for addresses, optimized for addresses, nothing but addresses.**
+**A blazing fast geocoder. Made for addresses, and for any place that has a name and coordinates.**
 
 Addok is a powerful geocoding engine that indexes your address data and exposes it through a clean HTTP API. Built with performance in mind, it handles typos, autocomplete, and filters with ease.
 
@@ -89,11 +89,11 @@ Check out the [full documentation](http://addok.readthedocs.org/en/latest/) for 
 
 Extend Addok with plugins for your specific needs:
 
+- **[addok-france](https://github.com/addok/addok-france)**: French addresses support
 - **[addok-fr](https://github.com/addok/addok-fr)**: French language support
 - **[addok-csv](https://github.com/addok/addok-csv)**: Batch CSV geocoding via HTTP
-- **[addok-trigrams](https://github.com/addok/addok-trigrams)**: Trigram-based indexing
+- **[addok-trigrams](https://github.com/addok/addok-trigrams)**: Trigram-based indexing (experimental)
 - **[addok-sqlite-store](https://github.com/addok/addok-sqlite-store)**: SQLite storage backend
-- **[addok-psql](https://github.com/addok/addok-psql)**: PostgreSQL storage backend
 
 [Discover all plugins](http://addok.readthedocs.io/en/latest/plugins/)
 
@@ -113,7 +113,7 @@ Addok powers the official French national address database with:
 ## 💡 Learn More
 
 - 📖 [Documentation](http://addok.readthedocs.org/en/latest/)
-- 🎓 [Tutorial](http://addok.readthedocs.org/en/latest/tutorial/)
+- 🎓 [Installation](http://addok.readthedocs.org/en/latest/install/)
 - 💬 [Community Forum](https://forum.geocommuns.fr/c/adresses/addok-le-geocodeur/17) (French & English welcome)
 - 🐛 [Report an issue](https://github.com/addok/addok/issues)
 

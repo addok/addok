@@ -1,67 +1,36 @@
 ## Unreleased
 
+Documents must be reindexed: see [how to upgrade](https://github.com/addok/addok/blob/main/docs/upgrading-1.4.md). The index takes about 4 % more memory in Redis.
+
 ### Breaking changes
 
-- Python 3.9 is no longer supported (end of life since October 2025).
-- `LOG_DIR` now defaults to the current directory instead of the directory of the addok package (`site-packages`). addok stops at startup if it cannot write there while `LOG_QUERIES`, `LOG_NOT_FOUND` or `SLOW_QUERIES` is on.
-- The experimental text score, `addok.helpers.results.score_by_str_distance`, is removed: addok does not start with a `SEARCH_RESULT_PROCESSORS_PYPATHS` that still lists it. Use the default one, `addok.helpers.results.score_by_ngram_distance`; the scores change.
-- addok stops at startup with a `GEOHASH_PRECISION` other than 7 or 8, unless `GEOHASH_COARSE_PRECISIONS` is set to match it.
-- `/reverse` orders its results by distance only: a score added by a custom function of `REVERSE_RESULT_PROCESSORS_PYPATHS` no longer changes their order.
-- `addok.helpers.results.adjust_scores` is removed: addok does not start with a `SEARCH_RESULT_PROCESSORS_PYPATHS` that still lists it. `IMPORTANCE_WEIGHT_WITH_CENTER` replaces it.
-- The answers of the API no longer have `version`, nor `attribution` and `licence` when they are not set: `ATTRIBUTION` and `LICENCE` have no default value any more.
+- Drop Python 3.9 support (end of life since October 2025) (#[928](https://github.com/addok/addok/pull/928))
+- `LOG_DIR` defaults to the current directory, instead of the one of the addok package. addok does not start if it cannot write its logs there (#[928](https://github.com/addok/addok/pull/928))
+- Remove `score_by_str_distance` and `adjust_scores` from `addok.helpers.results`. addok does not start if `SEARCH_RESULT_PROCESSORS_PYPATHS` still lists them: replace the first one with `score_by_ngram_distance`, and remove the second one (#[933](https://github.com/addok/addok/pull/933), #[934](https://github.com/addok/addok/pull/934))
+- Reverse geocoding orders its results by distance only: a score added by `REVERSE_RESULT_PROCESSORS_PYPATHS` no longer changes their order (#[932](https://github.com/addok/addok/pull/932))
+- A `GEOHASH_PRECISION` other than 7 or 8 requires setting `GEOHASH_COARSE_PRECISIONS` too (#[932](https://github.com/addok/addok/pull/932))
+- The API no longer returns `version`, and only returns `attribution` and `licence` if `ATTRIBUTION` and `LICENCE` are set: they have no default value (#[948](https://github.com/addok/addok/pull/948))
+
+### New features
+
+- Search with a center (`lat` and `lon`) finds and ranks nearby results better, also while typing. The scores change (#[933](https://github.com/addok/addok/pull/933), #[937](https://github.com/addok/addok/pull/937))
+- Reverse geocoding finds the nearest results up to 10 km away, and the nearest housenumbers even in the same street. The scores change (#[932](https://github.com/addok/addok/pull/932), #[933](https://github.com/addok/addok/pull/933))
+- Allow connecting to Redis as a user, with TLS and with a client certificate (#[942](https://github.com/addok/addok/pull/942))
 
 ### Changes
 
-- Python 3.15 is supported, and Redis 7.2 or later (was documented up to 8.0).
-- Accepted versions: falcon 4.0.2 to 5 excluded, redis-py 7.4.1 to 8 excluded (was 6.4.0), hiredis 3.4.1 to 4 excluded in the `perf` extra.
-- The ngram and editdistance libraries are no longer dependencies.
-- addok can connect to Redis as a user, with TLS and with a client certificate: `REDIS` takes `username`, `ssl`, `ssl_ca_certs`, `ssl_certfile` and `ssl_keyfile`.
-- The temporary `setuptools < 81` build pin is removed; building requires setuptools 77 or later.
-- Searches use less CPU, in addok and in Redis, with the same results.
-- A search with `type=housenumber` and no housenumber in the query returns at once.
-- `/reverse` finds the nearest results up to 10 km away, instead of a few hundred meters (`REVERSE_MAX_DISTANCE`, or `max_distance` in the request), and is faster. Documents must be reindexed.
-- With a center (`lat` and `lon`), `/search` ranks nearby results first; farther away, a street of a large city can still rank before one of a village a little nearer. `GEO_DISTANCE_SCALE` sets what is near, according to the density of the data, and `IMPORTANCE_WEIGHT_WITH_CENTER` how much the importance counts. Scores change with a center, and in `/reverse`, where they decrease faster with the distance.
-- With a center, `/search` also looks for the documents around it, up to about 20 km away (`GEOHASH_COARSE_PRECISIONS`), including while typing: a "rue de la mairie" or a locality nearby is found even when many others have the same name. Documents must be reindexed.
-- With a center and autocomplete, a nearby name that starts with the query can rank before the same words far away (`AUTOCOMPLETE_SCORE_WITH_CENTER`).
-- A misspelled word is corrected when all the others are frequent: "Rue de Tinseua" finds "Rue de Tinseau" (#[437](https://github.com/addok/addok/issues/437)). If you set `RESULTS_COLLECTORS_PYPATHS`, add `addok.fuzzy.misspelled_among_commons_collector` before `bucket_with_meaningful`.
-- Names made only of very frequent words, like "Rue de la Loire", are found much more often without their city, and most of the slowest searches, like "rue de la", are faster. When all the words are above `INTERSECT_LIMIT`, addok reads the most important documents and the names that are long enough to hold all the words, and only intersects the sets if this is not enough (#[437](https://github.com/addok/addok/issues/437)).
-- A filter above `INTERSECT_LIMIT` is no longer searched alone when no document has the words of the query: with `type=street`, this could take seconds.
-- With a `limit`, `/reverse` returns the nearest housenumbers, even of the same street, instead of one per street (#[545](https://github.com/addok/addok/issues/545)).
-- Documents are also indexed in wider geohash cells (`GEOHASH_COARSE_PRECISIONS`), which takes about 4 % more memory in Redis for the whole of France.
-
-### Removed
-
-- msgpack and CSV file loaders, which did not work with the default import chain.
-
-### Fixes
-
-- Boolean settings set by environment variables take `true`/`false`, `yes`/`no` or `on`/`off` (`ADDOK_LOG_QUERIES=False` turned the logs on); other words stop addok at startup.
-- `addok batch` clears the cache of multi-value and combined filters when done, so they see the imported documents.
-- Fuzzy searches running at the same time in one process (threads, gevent) could fail.
-- Every process returns results of equal score in the same order (#[927](https://github.com/addok/addok/issues/927)).
-- Every process returns the same results when a search falls back on groups of related words of the query.
-- A filtered search whose meaningful words find nothing tries its common words within the filters before the filters alone.
-- A latitude or longitude of 0 is taken into account.
-- `/health` answers 503, with the reason, when searches cannot work: Redis is unavailable or still loading its data, the index is empty, or the document store is unavailable or does not have the documents of the index. It answered 500 or 200.
-- `/search` and `/reverse` answer 400 to a `limit` outside 1..100.
-- `/search` and `/reverse` answer 400, instead of failing, to a latitude of 90 and to `nan` coordinates.
-- A document refused at import (no name, empty coordinates) no longer stays partly indexed, which made `/reverse` fail around it. If a valid version was already indexed, it is kept.
-- A document or a housenumber with a missing, null or out of range latitude or longitude makes the import refuse the document, instead of stopping or accepting it.
-- An empty housenumber is ignored at import, with a message.
-- Reverse no longer fails in verbose mode.
-- `STRDISTANCE`, in the shell, shows the text score that searches use.
-- `CENTER lat lon` works in the shell, instead of stopping it.
-- Reverse skips a candidate whose document is missing, as search does, instead of failing.
-- An `AttributeError` raised in a plugin's hook is no longer swallowed.
-- The blocked plugin message names the plugin.
-- `addok batch` exits instead of hanging when its input cannot be read.
-- addok starts when the number of CPUs is unknown.
-- pytest plugin: the `config` fixture removes the settings a test adds and supports `del`.
-
-### Development
-
-- Benchmark tool in `benchmarks/`.
-- CI lints with ruff.
+- Add Python 3.15 support, update `redis` to 7.4.1 and `hiredis` to 3.4.1, remove `ngram` and `editdistance` (#[929](https://github.com/addok/addok/pull/929), #[930](https://github.com/addok/addok/pull/930), #[934](https://github.com/addok/addok/pull/934))
+- Searches use less CPU, in addok and in Redis (#[930](https://github.com/addok/addok/pull/930), #[931](https://github.com/addok/addok/pull/931), #[944](https://github.com/addok/addok/pull/944))
+- Names made only of very frequent words, like "Rue de la Loire", are found much more often without their city (#[944](https://github.com/addok/addok/pull/944))
+- A misspelled word is corrected when all the others are frequent, as in "Rue de Tinseua". If you set `RESULTS_COLLECTORS_PYPATHS`, add `addok.fuzzy.misspelled_among_commons_collector` before `bucket_with_meaningful` (#[944](https://github.com/addok/addok/pull/944))
+- Every process returns the same results, in the same order (#[928](https://github.com/addok/addok/pull/928), #[930](https://github.com/addok/addok/pull/930))
+- Filtered searches see the documents that were just imported, and no longer ignore the frequent words of the query when the others find nothing (#[928](https://github.com/addok/addok/pull/928))
+- The health check answers 503, with the reason, when searches cannot work (#[943](https://github.com/addok/addok/pull/943))
+- The HTTP API answers 400 to a `limit` outside 1..100, and to coordinates that made it fail (#[928](https://github.com/addok/addok/pull/928), #[932](https://github.com/addok/addok/pull/932))
+- The import refuses a document without valid coordinates, instead of stopping or indexing a part of it (#[932](https://github.com/addok/addok/pull/932))
+- Boolean settings can be turned off by environment variables: `ADDOK_LOG_QUERIES=False` used to turn the logs on (#[928](https://github.com/addok/addok/pull/928))
+- Remove the msgpack and CSV file loaders, which did not work with the default settings (#[928](https://github.com/addok/addok/pull/928))
+- Fix errors in fuzzy searches with threads, reverse geocoding, the import, the shell and the hooks of plugins (#[928](https://github.com/addok/addok/pull/928), #[930](https://github.com/addok/addok/pull/930), #[932](https://github.com/addok/addok/pull/932), #[947](https://github.com/addok/addok/pull/947))
 
 ## 1.3.2 (2025-11-27)
 
@@ -191,7 +160,7 @@ The 1.0.0 has been a big rewrite, with main features:
   result postprocessing
 
 It contains many breaking changes. Best option when possible is to restart
-from scratch (see the [tutorial](http://addok.readthedocs.io/en/latest/tutorial/))
+from scratch (see the [installation](http://addok.readthedocs.io/en/latest/install/))
 and reindex everything.
 
 ### Breaking changes
@@ -214,9 +183,6 @@ and reindex everything.
 - added `quote` parameter for CSV endpoints (now in addok-csv plugin)
 - addok now tries to read config from `/etc/addok/addok.conf` as fallback
 - `SMALL_BUCKET_LIMIT` is now a setting
-
-Also check the new [FAQ](http://addok.readthedocs.io/en/latest/faq/) section
-in the documentation.
 
 
 ## 0.5.0
