@@ -151,7 +151,7 @@ sure to add manually `fuzzy` and `autocomplete` ones. Check the
 
 The 1.0.0 has been a big rewrite, with main features:
 
-- split in [plugins](http://addok.readthedocs.io/en/latest/plugins/)
+- split in [plugins](https://addok.org/docs/plugins/)
 - allow for external storage of documents (in SQLite, PostgreSQL, etc.)
 - use LUA scripting for performances
 - less RAM consumption
@@ -160,7 +160,7 @@ The 1.0.0 has been a big rewrite, with main features:
   result postprocessing
 
 It contains many breaking changes. Best option when possible is to restart
-from scratch (see the [installation](http://addok.readthedocs.io/en/latest/install/))
+from scratch (see the [installation](https://addok.org/docs/install/))
 and reindex everything.
 
 ### Breaking changes
